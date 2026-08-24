@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DistriBot — Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="/static/manifest.json" />
+  <meta name="theme-color" content="#f4a340" />
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/app.css" />
+  <link rel="stylesheet" href="/static/css/dashboard.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       SIDEBAR (se renderiza dinámicamente)
+  ══════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <span class="brand-mark">▦</span>
+        Distri<em>Bot</em>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle" title="Cerrar menú">✕</button>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <!-- Se llena desde dashboard.js -->
+      <div class="nav-loading">Cargando panel...</div>
+    </nav>
+
+    <!-- Card del agente activo -->
+    <div class="sidebar-agent" id="agentBadgeWrap" style="display:none">
+      <div class="sidebar-agent-top">
+        <span class="sidebar-agent-dot" id="agentBadgeDot"></span>
+        <span>Agente activo:</span>
+        <span class="sidebar-agent-name" id="agentBadgeLabel">—</span>
+      </div>
+      <div class="sidebar-agent-desc" id="agentBadgeDesc"></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="tenant-badge">
+        <div class="tenant-dot"></div>
+        <div>
+          <div class="tenant-name" id="sidebarUsername">—</div>
+          <div class="tenant-sub" id="sidebarTenantId">—</div>
+        </div>
+      </div>
+      <button class="btn-logout" id="btnLogout" title="Cerrar sesión">⏻</button>
+    </div>
+  </aside>
+
+  <!-- ══════════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════════ -->
+  <main class="main" id="main">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <div class="topbar-right">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          EN LÍNEA
+        </div>
+      </div>
+    </header>
+
+    <!-- ── ÁREA DE CONTENIDO PRINCIPAL ── -->
+    <div class="dashboard-content" id="dashboardContent">
+      <!-- KPI widgets (se renderizan dinámicamente) -->
+      <section class="kpi-row" id="kpiRow" style="display:none"></section>
+
+      <!-- Área de página activa -->
+      <div class="page-area" id="pageArea">
+        <div class="welcome-state" id="welcomeState">
+          <div class="welcome-icon">▦</div>
+          <div class="welcome-title" id="welcomeTitle">Cargando panel...</div>
+          <div class="welcome-sub" id="welcomeSub"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════
+       WIDGET DE CHAT FLOTANTE
+  ══════════════════════════════════════════ -->
+  <div class="chat-fab-btn" id="chatFabBtn" title="Abrir chat IA" style="display:none">
+    <span class="chat-fab-icon">◈</span>
+    <span class="chat-fab-label" id="chatFabLabel">Chat IA</span>
+    <span class="chat-fab-notif" id="chatFabNotif" style="display:none"></span>
+  </div>
+
+  <div class="chat-widget" id="chatWidget" style="display:none">
+    <div class="chat-widget-header" id="chatWidgetHeader">
+      <div class="chat-widget-agent">
+        <span class="chat-widget-agent-dot" id="chatAgentDot"></span>
+        <span class="chat-widget-agent-name" id="chatAgentName">Agente IA</span>
+      </div>
+      <div class="chat-widget-actions">
+        <button class="chat-widget-clear" id="chatClear" title="Limpiar historial">↺</button>
+        <button class="chat-widget-close" id="chatClose" title="Cerrar">✕</button>
+      </div>
+    </div>
+
+    <div class="chat-widget-messages" id="chatMessages">
+      <!-- mensajes se añaden dinámicamente -->
+    </div>
+
+    <div class="chat-typing" id="chatTyping" style="display:none">
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+    </div>
+
+    <div class="chat-widget-input-row">
+      <textarea
+        id="chatInput"
+        class="chat-widget-input"
+        placeholder="Escribe tu mensaje..."
+        rows="1"
+      ></textarea>
+      <button class="chat-widget-send" id="chatSend">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script type="module" src="/static/js/dashboard.js"></script>
+
+</body>
+</html>

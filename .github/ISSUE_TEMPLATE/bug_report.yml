@@ -1,0 +1,69 @@
+name: 🐛 Reporte de Bug
+description: Reportar un error o comportamiento inesperado en DistriBot
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportar el bug. Completa la información para que podamos reproducirlo y arreglarlo rápido.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Componente
+      description: ¿En qué parte del sistema ocurre?
+      options:
+        - Backend / API REST
+        - Agentes IA (chat / orquestador)
+        - Frontend / Dashboard
+        - Autenticación (login, JWT, sesión)
+        - Base de datos / Migraciones Alembic
+        - Agente Sync (Windows .exe)
+        - CI/CD / Deploy en Render
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción del bug
+      description: Qué pasó y qué esperabas que pasara.
+      placeholder: "Al hacer X, el sistema hace Y. Se esperaba Z."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo
+      placeholder: |
+        1. Ir a...
+        2. Hacer click en... / Enviar el mensaje...
+        3. Ver el error...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Stack trace
+      render: shell
+      placeholder: "Pega el mensaje de error o stack trace aquí"
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severidad
+      options:
+        - Bloqueante (producción caída o datos corruptos)
+        - Alta (feature rota sin workaround)
+        - Media (workaround posible)
+        - Baja (cosmético o edge case)
+    validations:
+      required: true
+
+  - type: input
+    id: tenant
+    attributes:
+      label: Tenant afectado (si aplica)
+      placeholder: "ej: demo_cliente / todos los tenants"

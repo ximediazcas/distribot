@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acuerdo de Nivel de Servicio (SLA) — DistriBot</title>
+  <meta name="description" content="Acuerdo de Nivel de Servicio de DistriBot: disponibilidad garantizada por plan, tiempos de respuesta de soporte, compensaciones, respaldos y retención de datos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ─── Reset ─────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#f6f1e8;color:#0b1f3a;font-size:16px;line-height:1.6;overflow-x:hidden}
+img,svg{display:block}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+
+/* ─── Variables ──────────────────────────── */
+:root{
+  --green:#c47c1a;
+  --green-dim:rgba(244,163,64,.10);
+  --dark:#f6f1e8;
+  --dark2:#ede7db;
+  --surface:#ffffff;
+  --surface2:#ede7db;
+  --border:rgba(11,31,58,.10);
+  --border-strong:rgba(11,31,58,.18);
+  --text:#0b1f3a;
+  --text-dim:#334155;
+  --text-muted:#64748b;
+  --font-head:'Sora',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+  --r:12px;
+}
+
+/* ─── Scrollbar ──────────────────────────── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(11,31,58,.15);border-radius:2px}
+
+/* ─── Scroll Reveal ──────────────────────── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+.reveal.up{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.08s}
+.reveal-d2{transition-delay:.16s}
+.reveal-d3{transition-delay:.24s}
+
+/* ─── Nav ────────────────────────────────── */
+.lp-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:68px;
+  transition:background .3s,border-bottom .3s,backdrop-filter .3s;
+}
+.lp-nav.scrolled{
+  background:rgba(246,241,232,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-size:20px;font-weight:700}
+.nav-icon{color:var(--green);font-size:24px;line-height:1}
+.nav-brand em{color:var(--green);font-style:normal}
+.nav-back{
+  font-family:var(--font-head);font-size:14px;font-weight:600;
+  color:var(--text-dim);
+  display:flex;align-items:center;gap:6px;
+  transition:color .15s;
+}
+.nav-back:hover{color:var(--green)}
+
+/* ─── Page Hero ──────────────────────────── */
+.page-hero{
+  position:relative;z-index:1;
+  padding:140px 5% 80px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+}
+.page-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green-dim);border:1px solid rgba(196,124,26,.25);
+  border-radius:999px;padding:6px 16px;
+  font-size:12px;font-weight:500;font-family:var(--font-head);color:var(--green);
+  letter-spacing:.3px;margin-bottom:24px;
+  animation:badgeIn .6s cubic-bezier(.22,.68,0,1.05) both;
+}
+.page-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+@keyframes badgeIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+.page-title{
+  font-family:var(--font-head);font-size:clamp(36px,5vw,60px);
+  font-weight:800;line-height:1.05;letter-spacing:-1.5px;
+  color:var(--text);margin-bottom:16px;
+  animation:titleIn .7s cubic-bezier(.22,.68,0,1.05) .1s both;
+}
+@keyframes titleIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.page-title em{color:var(--green);font-style:normal}
+
+.page-meta{
+  font-family:var(--font-mono);font-size:13px;color:var(--text-muted);
+  animation:titleIn .7s cubic-bezier(.22,.68,0,1.05) .2s both;
+  margin-top:8px;
+}
+
+/* ─── Legal Content ──────────────────────── */
+.legal-wrap{
+  position:relative;z-index:1;
+  padding:72px 5% 80px;
+}
+.legal-content{
+  max-width:760px;
+  margin:0 auto;
+}
+
+.legal-section{
+  margin-bottom:56px;
+  animation:titleIn .6s cubic-bezier(.22,.68,0,1.05) both;
+}
+
+.legal-section h2{
+  font-family:var(--font-head);font-size:20px;font-weight:700;
+  color:var(--text);margin-bottom:16px;
+  padding-left:16px;
+  border-left:3px solid var(--green);
+  line-height:1.3;
+}
+
+.legal-section p{
+  color:var(--text-dim);font-size:15px;line-height:1.75;font-weight:300;
+  margin-bottom:14px;
+}
+.legal-section p:last-child{margin-bottom:0}
+
+.legal-section strong{color:var(--text);font-weight:500}
+
+.legal-section a{
+  color:var(--green);text-decoration:underline;text-underline-offset:3px;
+  opacity:.85;transition:opacity .15s;
+}
+.legal-section a:hover{opacity:1}
+
+/* Lists */
+.legal-list{
+  list-style:none;display:flex;flex-direction:column;gap:10px;
+  margin-top:10px;margin-bottom:14px;padding:0;
+}
+.legal-list li{
+  display:flex;align-items:flex-start;gap:10px;
+  color:var(--text-dim);font-size:15px;line-height:1.7;font-weight:300;
+  padding-left:4px;
+}
+.legal-list li::before{
+  content:'✓';
+  color:var(--green);font-size:13px;font-weight:700;
+  flex-shrink:0;margin-top:3px;
+}
+
+/* Tablas del SLA */
+.sla-table{
+  background:var(--surface);border:1px solid var(--border-strong);
+  border-radius:var(--r);overflow:hidden;margin:20px 0;
+}
+.sla-row{
+  display:grid;grid-template-columns:1.1fr 1fr 1.6fr;
+  padding:12px 20px;border-bottom:1px solid var(--border);
+  font-size:14px;align-items:center;gap:12px;
+}
+.sla-row:last-child{border-bottom:none}
+.sla-row.header{
+  background:rgba(11,31,58,.03);
+  font-family:var(--font-head);font-size:11px;font-weight:700;
+  color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;
+}
+.sla-row .sla-key{font-family:var(--font-head);font-weight:700;color:var(--text);font-size:15px}
+.sla-row .sla-val{font-family:var(--font-mono);color:var(--green);font-size:15px}
+.sla-row .sla-desc{color:var(--text-dim);font-size:13px;font-weight:300}
+.sla-table.duo .sla-row{grid-template-columns:1.4fr 1fr}
+
+/* Callout box */
+.legal-callout{
+  background:var(--green-dim);border:1px solid rgba(196,124,26,.20);
+  border-radius:var(--r);padding:18px 22px;margin:20px 0;
+  display:flex;align-items:flex-start;gap:12px;
+}
+.legal-callout-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.legal-callout p{margin:0;font-size:14px;color:var(--text-dim);font-weight:300}
+.legal-callout strong{color:var(--green)}
+
+/* ─── Footer ─────────────────────────────── */
+.legal-footer{
+  position:relative;z-index:1;
+  border-top:1px solid var(--border);
+  padding:32px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.footer-copy{font-size:13px;color:var(--text-muted);font-family:var(--font-head);font-weight:500}
+.footer-copy em{color:var(--green);font-style:normal}
+.footer-legal-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-legal-links a{
+  font-size:13px;color:var(--text-muted);font-family:var(--font-head);font-weight:500;
+  transition:color .15s;
+}
+.footer-legal-links a:hover{color:var(--green)}
+
+@media(max-width:640px){
+  .legal-footer{flex-direction:column;align-items:flex-start}
+  .sla-row{grid-template-columns:1fr 1fr;row-gap:4px}
+  .sla-row .sla-desc{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="lp-nav" id="nav">
+  <a href="/" class="nav-brand">
+    <span class="nav-icon">◈</span>
+    Distri<em>Bot</em>
+  </a>
+  <a href="/" class="nav-back">← Inicio</a>
+</nav>
+
+<!-- Hero -->
+<section class="page-hero">
+  <div class="page-badge">
+    <span class="page-badge-dot"></span>
+    Documento Legal
+  </div>
+  <h1 class="page-title">Acuerdo de Nivel de <em>Servicio</em></h1>
+  <p class="page-meta">Última actualización: agosto 2026 &nbsp;·&nbsp; Versión 2.0 &nbsp;·&nbsp; SLA</p>
+</section>
+
+<!-- Content -->
+<main class="legal-wrap">
+  <div class="legal-content">
+
+    <div class="legal-section reveal">
+      <p>Este Acuerdo de Nivel de Servicio (en adelante, el <strong>"SLA"</strong>) define la disponibilidad, los tiempos de respuesta de soporte y las compensaciones aplicables al servicio DistriBot. Forma parte integrante del contrato de prestación de servicios y de los <a href="/terminos">Términos y Condiciones</a>.</p>
+    </div>
+
+    <div class="legal-section reveal reveal-d1">
+      <h2>1. Orden de prelación</h2>
+      <p>Este SLA se aplica junto con los demás documentos que regulan el servicio. En caso de discrepancia entre ellos, <strong>prevalece el de orden superior</strong>:</p>
+      <ul class="legal-list">
+        <li><strong>1.º</strong> El contrato de prestación de servicios firmado por ambas partes y sus anexos.</li>
+        <li><strong>2.º</strong> El presente SLA.</li>
+        <li><strong>3.º</strong> Los <a href="/terminos">Términos y Condiciones</a>.</li>
+        <li><strong>4.º</strong> La <a href="/privacidad">Política de Privacidad</a> y la <a href="/cookies">Política de Cookies</a>.</li>
+        <li><strong>5.º</strong> La página de precios y el resto del material comercial.</li>
+      </ul>
+      <p>Las cifras de disponibilidad, tiempos de respuesta, plazos de retención de datos y plazos de preaviso son <strong>únicas para todo el conjunto documental</strong>. Si un documento de orden inferior contuviera una cifra distinta, se entiende sustituida por la de este SLA.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>2. Disponibilidad garantizada</h2>
+      <p>El compromiso de disponibilidad mensual depende del plan contratado:</p>
+
+      <div class="sla-table">
+        <div class="sla-row header">
+          <span>Plan</span>
+          <span>Uptime mensual</span>
+          <span>Ventana de mantenimiento</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Starter</span>
+          <span class="sla-val">95%</span>
+          <span class="sla-desc">Sábados 22:00–02:00 hora Lima</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Comercial</span>
+          <span class="sla-val">95%</span>
+          <span class="sla-desc">Sábados 22:00–02:00 hora Lima</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Professional</span>
+          <span class="sla-val">97%</span>
+          <span class="sla-desc">Sábados 22:00–00:00 hora Lima</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Empresarial</span>
+          <span class="sla-val">99%</span>
+          <span class="sla-desc">Por coordinación previa con el cliente</span>
+        </div>
+      </div>
+
+      <p><strong>Cálculo:</strong> Uptime = (minutos totales del mes − minutos de caída) / minutos totales × 100.</p>
+      <p>Los períodos de mantenimiento programado y notificados con al menos 48 horas de anticipación <strong>no cuentan</strong> como tiempo de caída. Tampoco computan las interrupciones atribuibles a proveedores de infraestructura de terceros, a la conectividad del cliente o a causas de fuerza mayor.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>3. Tiempos de respuesta de soporte</h2>
+      <p>El tiempo de respuesta es el plazo máximo para el <strong>primer contacto humano</strong> tras recibir el reporte; no es un plazo de resolución.</p>
+
+      <div class="sla-table">
+        <div class="sla-row header">
+          <span>Severidad</span>
+          <span>Respuesta</span>
+          <span>Descripción</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Crítica</span>
+          <span class="sla-val">4 h hábiles</span>
+          <span class="sla-desc">Sistema completamente inaccesible</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Alta</span>
+          <span class="sla-val">8 h hábiles</span>
+          <span class="sla-desc">Funcionalidad principal afectada</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Media</span>
+          <span class="sla-val">24 h hábiles</span>
+          <span class="sla-desc">Funcionalidad secundaria afectada</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Baja</span>
+          <span class="sla-val">48 h hábiles</span>
+          <span class="sla-desc">Consultas, sugerencias y mejoras</span>
+        </div>
+      </div>
+
+      <p><strong>Horas hábiles:</strong> lunes a viernes, 9:00–18:00 hora Lima, excluidos los feriados nacionales del Perú.</p>
+
+      <p>La cobertura y el canal de atención varían según el plan:</p>
+
+      <div class="sla-table duo">
+        <div class="sla-row header">
+          <span>Plan</span>
+          <span>Cobertura de soporte</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Starter</span>
+          <span class="sla-desc">Email · 48 horas hábiles</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Comercial</span>
+          <span class="sla-desc">Email · 24 horas hábiles</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Professional</span>
+          <span class="sla-desc">Email prioritario · 12 horas hábiles</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Empresarial</span>
+          <span class="sla-desc">WhatsApp + email · 4 horas, de lunes a domingo de 9:00 a 21:00 hora Lima</span>
+        </div>
+      </div>
+
+      <p>Los tiempos por severidad de la primera tabla aplican a todos los planes; la cobertura del plan determina la ventana horaria dentro de la cual corren esos plazos.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>4. Compensaciones por incumplimiento</h2>
+      <p>Si el uptime mensual efectivo queda por debajo del nivel comprometido para el plan contratado:</p>
+
+      <div class="sla-table duo">
+        <div class="sla-row header">
+          <span>Déficit sobre el nivel comprometido</span>
+          <span>Compensación</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Menos de 2%</span>
+          <span class="sla-desc">Sin compensación</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Entre 2% y 5%</span>
+          <span class="sla-desc">10% de descuento en el mes siguiente</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Más de 5%</span>
+          <span class="sla-desc">25% de descuento en el mes siguiente</span>
+        </div>
+      </div>
+
+      <p>Para reclamar la compensación, el cliente debe notificarlo por escrito dentro de los <strong>5 días hábiles</strong> del mes siguiente al incumplimiento. En planes anuales prepagados la compensación se aplica como nota de crédito.</p>
+
+      <div class="legal-callout">
+        <span class="legal-callout-icon">⚠</span>
+        <p><strong>Alcance de la compensación:</strong> el descuento previsto en esta sección es el remedio pactado para el incumplimiento del nivel de disponibilidad. No excluye ni limita la responsabilidad de DistriBot por dolo o culpa inexcusable, ni los demás derechos del cliente previstos en el contrato.</p>
+      </div>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>5. Respaldo y recuperación</h2>
+
+      <div class="sla-table duo">
+        <div class="sla-row header">
+          <span>Concepto</span>
+          <span>Detalle</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Frecuencia de backups</span>
+          <span class="sla-desc">Diaria, automática (Supabase)</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Retención de backups</span>
+          <span class="sla-desc">7 días</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">RTO — tiempo de recuperación objetivo</span>
+          <span class="sla-desc">4 horas</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">RPO — punto de recuperación objetivo</span>
+          <span class="sla-desc">24 horas</span>
+        </div>
+      </div>
+
+      <p>En caso de pérdida de datos por falla del sistema —no por error del usuario— DistriBot restaurará la última copia de seguridad disponible.</p>
+      <p>Los backups implican que, tras una eliminación de datos, éstos pueden subsistir en copias de seguridad durante un máximo de <strong>7 días adicionales</strong> antes de desaparecer por rotación automática. Este detalle se refleja también en la <a href="/privacidad">Política de Privacidad</a>.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>6. Retención de datos</h2>
+      <p>Los plazos de retención son los siguientes, y coinciden con los de la <a href="/privacidad">Política de Privacidad</a> y el contrato:</p>
+
+      <div class="sla-table duo">
+        <div class="sla-row header">
+          <span>Tipo de dato</span>
+          <span>Retención</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Inventario, productos, movimientos y datos de cuenta</span>
+          <span class="sla-desc">Vigencia del contrato + 30 días de gracia para exportación</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Historial de conversaciones con la IA</span>
+          <span class="sla-desc">Vigencia del contrato</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Registros de autenticación y acceso</span>
+          <span class="sla-desc">365 días</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-key">Copias de seguridad</span>
+          <span class="sla-desc">7 días</span>
+        </div>
+      </div>
+
+      <p>La limpieza de los registros de autenticación es un procedimiento ejecutado periódicamente por DistriBot, no un borrado instantáneo al cumplirse el plazo. La eliminación de los datos del cliente al término del contrato se ejecuta a solicitud de éste y, en su defecto, dentro de los 30 días siguientes al vencimiento del plazo de gracia.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>7. Uso aceptable</h2>
+      <p>El cliente se compromete a no:</p>
+      <ul class="legal-list">
+        <li>Intentar acceder a los datos de otros clientes (tenants).</li>
+        <li>Realizar ataques de denegación de servicio (DoS) o pruebas de carga no autorizadas.</li>
+        <li>Subir contenido malicioso o ilegal.</li>
+        <li>Automatizar solicitudes de forma abusiva (más de 100 peticiones por minuto).</li>
+        <li>Revender o ceder el acceso al servicio a terceros sin autorización escrita.</li>
+      </ul>
+      <p>El incumplimiento grave y verificado de estas condiciones faculta a DistriBot a suspender el servicio, previa comunicación al cliente salvo que la naturaleza del incidente exija actuación inmediata para proteger la plataforma o a terceros.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>8. Cambios en el servicio</h2>
+      <p>DistriBot puede actualizar las funcionalidades del sistema. Los cambios que eliminen funciones existentes, modifiquen tarifas o alteren este SLA se notificarán con al menos <strong>30 días calendario de anticipación</strong>. Si el cliente no acepta las nuevas condiciones, puede resolver el contrato sin penalidad antes de su entrada en vigor.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>9. Facturación, pagos e impago</h2>
+      <ul class="legal-list">
+        <li>La facturación es mensual, el primer día de cada período, salvo en las modalidades anuales prepagadas.</li>
+        <li>El pago debe realizarse dentro de los 5 días hábiles del vencimiento.</li>
+        <li>Transcurridos <strong>30 días calendario</strong> de impago, el servicio puede suspenderse previo aviso por escrito con 3 días de anticipación.</li>
+        <li>Transcurridos <strong>60 días calendario</strong> de impago, el contrato queda resuelto; los datos se conservan durante el plazo de gracia de la sección 6.</li>
+      </ul>
+      <p>Todos los importes están expresados en Soles peruanos (S/) e <strong>incluyen el IGV del 18%</strong>.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>10. Soporte técnico</h2>
+      <p>Los canales de soporte vigentes y sus datos de contacto se comunican al cliente durante el alta del servicio y constan en el contrato firmado.</p>
+      <p>Para agilizar la atención, cada reporte debe incluir:</p>
+      <ul class="legal-list">
+        <li>Descripción del problema.</li>
+        <li>Pasos para reproducirlo.</li>
+        <li>Captura de pantalla, si aplica.</li>
+        <li>Hora aproximada en que ocurrió.</li>
+      </ul>
+    </div>
+
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="legal-footer">
+  <span class="footer-copy">© 2026 Distri<em>Bot</em> &nbsp;·&nbsp; Hecho en Perú 🇵🇪</span>
+  <nav class="footer-legal-links">
+    <a href="/terminos">Términos y Condiciones</a>
+    <a href="/privacidad">Política de Privacidad</a>
+    <a href="/cookies">Política de Cookies</a>
+    <a href="/">Inicio</a>
+  </nav>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('up'); io.unobserve(e.target); } });
+}, { threshold: 0.08 });
+reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>

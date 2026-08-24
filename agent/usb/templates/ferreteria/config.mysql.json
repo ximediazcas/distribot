@@ -1,0 +1,76 @@
+{
+  "_industria": "ferreteria",
+  "_sistemas_comunes": [
+    "Kontacom / KontaSoft (muy usado en ferreterías medianas Perú)",
+    "SIIGO Perú",
+    "FactuSol / FacturaPro",
+    "Excel con ODBC (Access backend) — ver config.access.json",
+    "Ferreterías grandes: SAP Business One o Defontana"
+  ],
+  "_comentario": "Template ferretería con conector MySQL. Sin tabla lotes — los productos no tienen vencimiento controlado. Las ferreterías con sistemas locales suelen tener MySQL/MariaDB como backend.",
+
+  "tenant_id": "TENANT_ID_AQUI",
+  "api_key":   "dbk_XXXXXXXXXXXXXXXXXXXX",
+  "api_url":   "https://distribot.onrender.com",
+  "interval_minutes": 15,
+
+  "connector": {
+    "type":     "mysql",
+    "host":     "localhost",
+    "port":     3306,
+    "database": "kontacom_db",
+    "_database_alternativas": "Kontacom puede llamarse 'kontadb', 'ferreteria_[nombre]', o usar el RUC. SHOW DATABASES para verificar.",
+    "user":     "distribot_reader",
+    "password": "CONTRASEÑA_AQUI",
+    "_nota_seguridad": "GRANT SELECT ON kontacom_db.* TO 'distribot_reader'@'localhost'; FLUSH PRIVILEGES;"
+  },
+
+  "tablas": {
+
+    "stock": {
+      "modo": "replace",
+      "_query_comentario": "Maestro de artículos activos con stock. En Kontacom: tabla 'articulos' o 'maestro_productos'.",
+      "query": "SELECT cod_articulo AS producto_id, descripcion AS nombre, familia AS categoria, stock_actual AS cantidad, precio_costo AS precio_compra, precio_venta_1 AS precio_venta, unidad AS unidad FROM articulos WHERE estado = 'A' AND stock_actual >= 0 ORDER BY cod_articulo",
+      "mapping": {
+        "producto_id":  "producto_id",
+        "nombre":       "nombre",
+        "categoria":    "categoria",
+        "cantidad":     "cantidad",
+        "precio_compra":"precio_compra",
+        "precio_venta": "precio_venta",
+        "unidad":       "unidad"
+      }
+    },
+
+    "entradas": {
+      "modo": "append",
+      "_query_comentario": "Órdenes de compra/recepciones últimos 90 días. Kontacom: tabla 'movimientos' con tipo='E' (entrada).",
+      "query": "SELECT m.fecha AS fecha, m.cod_articulo AS producto_id, a.descripcion AS nombre, m.cantidad, m.precio_unit, m.proveedor, m.nro_documento AS referencia FROM movimientos m INNER JOIN articulos a ON m.cod_articulo = a.cod_articulo WHERE m.tipo_movimiento = 'E' AND m.fecha >= DATE_SUB(NOW(), INTERVAL 90 DAY) ORDER BY m.fecha DESC",
+      "mapping": {
+        "fecha":       "fecha",
+        "producto_id": "producto_id",
+        "nombre":      "nombre",
+        "cantidad":    "cantidad",
+        "precio_unit": "precio_unit",
+        "proveedor":   "proveedor",
+        "referencia":  "referencia"
+      }
+    },
+
+    "salidas": {
+      "modo": "append",
+      "_query_comentario": "Ventas/despachos últimos 90 días. Tipo='S' (salida). 'cliente' desde tabla clientes con LEFT JOIN.",
+      "query": "SELECT m.fecha AS fecha, m.cod_articulo AS producto_id, a.descripcion AS nombre, m.cantidad, m.precio_unit, COALESCE(c.razon_social, 'VARIOS') AS cliente, m.nro_documento AS referencia FROM movimientos m INNER JOIN articulos a ON m.cod_articulo = a.cod_articulo LEFT JOIN clientes c ON m.cod_cliente = c.cod_cliente WHERE m.tipo_movimiento = 'S' AND m.fecha >= DATE_SUB(NOW(), INTERVAL 90 DAY) ORDER BY m.fecha DESC",
+      "mapping": {
+        "fecha":       "fecha",
+        "producto_id": "producto_id",
+        "nombre":      "nombre",
+        "cantidad":    "cantidad",
+        "precio_unit": "precio_unit",
+        "cliente":     "cliente",
+        "referencia":  "referencia"
+      }
+    }
+
+  }
+}

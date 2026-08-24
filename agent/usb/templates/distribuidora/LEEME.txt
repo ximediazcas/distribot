@@ -1,0 +1,160 @@
+==============================================================
+  DISTRIBOT — TEMPLATE DISTRIBUIDORA
+  Guía de instalación para técnicos
+==============================================================
+
+TIEMPO ESTIMADO DE INSTALACIÓN: 15-20 minutos
+
+
+--------------------------------------------------------------
+PASO 1 — ELEGIR EL TIPO DE CONECTOR
+--------------------------------------------------------------
+
+¿El cliente exporta a Excel?        → Usar config.excel.json
+¿El cliente tiene ERP con MySQL?    → Usar config.mysql.json
+¿El cliente tiene SQL Server?       → Usar agent/examples/config.sqlserver.json
+                                      como base, adaptando las queries del
+                                      config.mysql.json (cambiar DATE_SUB por
+                                      DATEADD y NOW() por GETDATE())
+
+Copia el archivo elegido como "config.json" en la carpeta del agente.
+
+
+--------------------------------------------------------------
+PASO 2 — IDENTIFICAR LAS HOJAS DEL EXCEL DEL CLIENTE
+--------------------------------------------------------------
+
+Las distribuidoras suelen exportar desde su ERP a Excel. Buscar:
+
+  STOCK    → "STOCK", "Inventario", "Maestro_SKU", "Productos", "KARDEX",
+              "Saldos", "Stock_Actual"
+  ENTRADAS → "ENTRADAS", "Recepciones", "Compras", "Ingresos_Alm",
+              "OC_Recibidas", "Guias_Ingreso"
+  SALIDAS  → "SALIDAS", "Despachos", "Ventas", "Pedidos_Atend",
+              "Guias_Emitidas", "Facturación"
+
+ATENCION — Distribuidoras con múltiples almacenes:
+  Muchas distribuidoras exportan TODO el stock de TODAS las sedes en una
+  sola hoja. En ese caso hay que filtrar por sede:
+  - Opción A: Pedir al cliente que exporte solo la sede/almacén del agente
+  - Opción B: Agregar campo "sede" en el mapping y usar el filtro de sede
+              en la configuración del tenant en DistriBot
+
+SKIP_ROWS para exportaciones ERP:
+  - SAP/Defontana exportan con 2-3 filas de cabecera → skip_rows: 2 o 3
+  - Excel manual → skip_rows: 0
+  - Excel con logo empresa → skip_rows: 1
+
+
+--------------------------------------------------------------
+PASO 3 — VERIFICAR EL MAPPING DE COLUMNAS
+--------------------------------------------------------------
+
+COLUMNAS TÍPICAS EN DISTRIBUIDORAS PERUANAS:
+
+  Hoja Stock:
+    CÓD.PROD, SKU, CODIGO, COD_PROD, EAN  → producto_id
+    PRODUCTO, DESCRIPCION, NOMBRE         → nombre
+    LINEA, MARCA, CATEGORIA, FAMILIA      → categoria
+    STK.ACTUAL, STOCK, CANTIDAD, SALDO    → cantidad
+    P.COMPRA, COSTO, COSTO_UNIT           → precio_compra
+    P.VENTA, P.DIST, PRECIO, TARIFA       → precio_venta
+    UND, UNIDAD, PRESENTAC, CAJA/PACK     → unidad
+
+  Hoja Entradas:
+    FECHA_ING, FECHA, F.RECEP             → fecha
+    CÓD.PROD, SKU, CODIGO                 → producto_id
+    UNIDADES, CANTIDAD, CANT              → cantidad
+    COSTO_UNIT, P.UNIT                    → precio_unit
+    PROVEEDOR, FABRICANTE, IMPORTADOR     → proveedor
+    ORDEN_COMPRA, OC, FACTURA, GUIA       → referencia
+
+  Hoja Salidas:
+    FECHA_SLD, FECHA, F.DESP              → fecha
+    CÓD.PROD, SKU                         → producto_id
+    UNIDADES, CANTIDAD                    → cantidad
+    P.DIST, P.UNIT, TARIFA                → precio_unit
+    CLIENTE, RAZON_SOCIAL, TIENDA         → cliente
+    PEDIDO, NRO_PEDIDO, GUIA, NRO_GR      → referencia
+
+CAMPOS MÍNIMOS REQUERIDOS:
+  stock:    producto_id, nombre, cantidad
+  entradas: fecha, producto_id, cantidad, referencia
+  salidas:  fecha, producto_id, cantidad, referencia
+
+CAMPOS OPCIONALES (borrar del mapping si no existen):
+  stock:    categoria, precio_compra, precio_venta, unidad
+  entradas: nombre, precio_unit, proveedor
+  salidas:  nombre, precio_unit, cliente
+
+
+--------------------------------------------------------------
+PASO 4 — CONFIGURAR CREDENCIALES
+--------------------------------------------------------------
+
+En config.json:
+  "tenant_id"  → ID del cliente (preguntar al admin DistriBot)
+  "api_key"    → Clave API del cliente
+  "path"       → Ruta al Excel  (usar / no \)
+
+Para MySQL adicional:
+  "host"     → IP del servidor de BD (no localhost si es servidor central)
+  "database" → Nombre de la BD del ERP
+  "user"     → Usuario de solo lectura
+  "password" → Contraseña
+
+SEGURIDAD MYSQL — Pasos para crear usuario de lectura:
+  1. Conectarse al MySQL como admin/root
+  2. Ejecutar:
+     CREATE USER 'distribot_reader'@'%' IDENTIFIED BY 'contraseña_segura';
+     GRANT SELECT ON erp_distribuidora.* TO 'distribot_reader'@'%';
+     FLUSH PRIVILEGES;
+  3. Si el agente está en la misma máquina, usar @'localhost' en vez de @'%'
+  4. Abrir el puerto 3306 en el firewall solo para la IP del servidor agente
+
+
+--------------------------------------------------------------
+ERRORES COMUNES Y SOLUCIONES
+--------------------------------------------------------------
+
+ERROR: "EAN/SKU duplicado en stock"
+  CAUSA:  La distribuidora tiene el mismo producto con distintos códigos
+          (código interno vs código de barras)
+  FIX:    Usar el código INTERNO del ERP como producto_id,
+          no el EAN/código de barras
+
+ERROR: "fecha_ingreso fuera de rango"
+  CAUSA:  El Excel incluye fechas futuras (pedidos anticipados)
+  FIX:    Agregar filtro en el Excel o pedir que el cliente exporte
+          solo recepciones confirmadas
+
+ERROR (MySQL): "query tarda más de 30 segundos"
+  CAUSA:  Las tablas son muy grandes sin índice en la columna fecha
+  FIX:    Agregar índice: CREATE INDEX idx_fecha ON compras(fecha_recepcion);
+          O reducir el rango de 90 a 30 días en la query
+
+ERROR: "stock negativo en algunos productos"
+  CAUSA:  El ERP permite stock negativo por ventas anticipadas
+  FIX:    Agregar AND stock_actual >= 0 en la query de stock,
+          o dejar pasar (DistriBot lo muestra como alerta de stock bajo)
+
+ERROR: "N° Pedido repetido en distintas guías"
+  CAUSA:  La distribuidora usa el mismo N° pedido para múltiples guías
+  FIX:    Cambiar el campo referencia a nro_guia (más único que nro_pedido)
+
+
+--------------------------------------------------------------
+VERIFICACIÓN FINAL
+--------------------------------------------------------------
+
+  distribot-agent.exe --config config.json --dry-run
+
+Verificar:
+  ✓ "Hoja STOCK: N filas leídas"
+  ✓ "Hoja ENTRADAS: N filas leídas"
+  ✓ "Hoja SALIDAS: N filas leídas"
+  ✓ "Sync completado — sin errores"
+
+==============================================================
+  Soporte: contactar al equipo DistriBot
+==============================================================

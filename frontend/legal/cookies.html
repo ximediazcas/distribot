@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Cookies — DistriBot</title>
+  <meta name="description" content="Política de cookies de DistriBot. Conoce qué datos almacenamos en tu navegador y cómo controlarlos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ─── Reset ─────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#f6f1e8;color:#0b1f3a;font-size:16px;line-height:1.6;overflow-x:hidden}
+img,svg{display:block}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+
+/* ─── Variables ──────────────────────────── */
+:root{
+  --green:#c47c1a;
+  --green-dim:rgba(244,163,64,.10);
+  --dark:#f6f1e8;
+  --dark2:#ede7db;
+  --surface:#ffffff;
+  --surface2:#ede7db;
+  --border:rgba(11,31,58,.10);
+  --border-strong:rgba(11,31,58,.18);
+  --text:#0b1f3a;
+  --text-dim:#334155;
+  --text-muted:#64748b;
+  --font-head:'Sora',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+  --r:12px;
+}
+
+/* ─── Scrollbar ──────────────────────────── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(11,31,58,.15);border-radius:2px}
+
+/* ─── Scroll Reveal ──────────────────────── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+.reveal.up{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.08s}
+.reveal-d2{transition-delay:.16s}
+.reveal-d3{transition-delay:.24s}
+
+/* ─── Nav ────────────────────────────────── */
+.lp-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:68px;
+  transition:background .3s,border-bottom .3s,backdrop-filter .3s;
+}
+.lp-nav.scrolled{
+  background:rgba(246,241,232,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-size:20px;font-weight:700}
+.nav-icon{color:var(--green);font-size:24px;line-height:1}
+.nav-brand em{color:var(--green);font-style:normal}
+.nav-back{
+  font-family:var(--font-head);font-size:14px;font-weight:600;
+  color:var(--text-dim);
+  display:flex;align-items:center;gap:6px;
+  transition:color .15s;
+}
+.nav-back:hover{color:var(--green)}
+
+/* ─── Page Hero ──────────────────────────── */
+.page-hero{
+  position:relative;z-index:1;
+  padding:140px 5% 80px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+}
+.page-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green-dim);border:1px solid rgba(196,124,26,.25);
+  border-radius:999px;padding:6px 16px;
+  font-size:12px;font-weight:500;font-family:var(--font-head);color:var(--green);
+  letter-spacing:.3px;margin-bottom:24px;
+  animation:badgeIn .6s cubic-bezier(.22,.68,0,1.05) both;
+}
+.page-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+@keyframes badgeIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+.page-title{
+  font-family:var(--font-head);font-size:clamp(36px,5vw,60px);
+  font-weight:800;line-height:1.05;letter-spacing:-1.5px;
+  color:var(--text);margin-bottom:16px;
+  animation:titleIn .7s cubic-bezier(.22,.68,0,1.05) .1s both;
+}
+@keyframes titleIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.page-title em{color:var(--green);font-style:normal}
+
+.page-meta{
+  font-family:var(--font-mono);font-size:13px;color:var(--text-muted);
+  animation:titleIn .7s cubic-bezier(.22,.68,0,1.05) .2s both;
+  margin-top:8px;
+}
+
+/* ─── Legal Content ──────────────────────── */
+.legal-wrap{
+  position:relative;z-index:1;
+  padding:72px 5% 80px;
+}
+.legal-content{
+  max-width:760px;
+  margin:0 auto;
+}
+
+.legal-section{
+  margin-bottom:56px;
+}
+
+.legal-section h2{
+  font-family:var(--font-head);font-size:20px;font-weight:700;
+  color:var(--text);margin-bottom:16px;
+  padding-left:16px;
+  border-left:3px solid var(--green);
+  line-height:1.3;
+}
+
+.legal-section p{
+  color:var(--text-dim);font-size:15px;line-height:1.75;font-weight:300;
+  margin-bottom:14px;
+}
+.legal-section p:last-child{margin-bottom:0}
+
+.legal-section strong{color:var(--text);font-weight:500}
+
+.legal-section a{
+  color:var(--green);text-decoration:underline;text-underline-offset:3px;
+  opacity:.85;transition:opacity .15s;
+}
+.legal-section a:hover{opacity:1}
+
+/* Lists */
+.legal-list{
+  list-style:none;display:flex;flex-direction:column;gap:10px;
+  margin-top:10px;margin-bottom:14px;padding:0;
+}
+.legal-list li{
+  display:flex;align-items:flex-start;gap:10px;
+  color:var(--text-dim);font-size:15px;line-height:1.7;font-weight:300;
+  padding-left:4px;
+}
+.legal-list li::before{
+  content:'✓';
+  color:var(--green);font-size:13px;font-weight:700;
+  flex-shrink:0;margin-top:3px;
+}
+
+/* Cookie detail table */
+.cookie-table{
+  background:var(--surface);border:1px solid var(--border-strong);
+  border-radius:var(--r);overflow:hidden;margin:20px 0;
+  width:100%;
+}
+.cookie-row{
+  display:grid;grid-template-columns:180px 100px 1fr 120px;
+  padding:12px 20px;border-bottom:1px solid var(--border);
+  font-size:13px;align-items:start;gap:12px;
+}
+.cookie-row:last-child{border-bottom:none}
+.cookie-row.header{
+  background:rgba(11,31,58,.03);
+  font-family:var(--font-head);font-size:11px;font-weight:700;
+  color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;
+  align-items:center;
+}
+.cookie-name{font-family:var(--font-mono);font-size:12px;color:var(--green);word-break:break-all}
+.cookie-storage{font-size:12px;color:var(--text-muted)}
+.cookie-desc{color:var(--text-dim);font-weight:300;line-height:1.55}
+.cookie-duration{font-family:var(--font-mono);font-size:12px;color:var(--text-dim)}
+.cookie-badge{
+  display:inline-block;
+  background:var(--green-dim);border:1px solid rgba(196,124,26,.25);
+  border-radius:999px;padding:2px 10px;
+  font-family:var(--font-head);font-size:10px;font-weight:700;color:var(--green);
+  text-transform:uppercase;letter-spacing:.5px;
+  white-space:nowrap;
+}
+
+/* No-tracking callout */
+.no-tracking{
+  background:var(--surface2);border:1px solid var(--border-strong);
+  border-radius:var(--r);padding:20px 24px;margin:20px 0;
+  display:flex;align-items:center;gap:16px;
+}
+.no-tracking-icon{font-size:28px;flex-shrink:0}
+.no-tracking-text{}
+.no-tracking-title{font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
+.no-tracking-desc{font-size:14px;color:var(--text-dim);font-weight:300;line-height:1.55}
+
+/* Browser instructions */
+.browser-list{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0;
+}
+.browser-item{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:14px 16px;
+  display:flex;align-items:center;gap:12px;
+}
+.browser-icon{font-size:22px;flex-shrink:0}
+.browser-info{}
+.browser-name{font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px}
+.browser-info a{
+  font-size:12px;color:var(--green);text-decoration:underline;text-underline-offset:2px;opacity:.8;
+  transition:opacity .15s;
+}
+.browser-info a:hover{opacity:1}
+
+/* Callout box */
+.legal-callout{
+  background:var(--green-dim);border:1px solid rgba(196,124,26,.20);
+  border-radius:var(--r);padding:18px 22px;margin:20px 0;
+  display:flex;align-items:flex-start;gap:12px;
+}
+.legal-callout-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.legal-callout p{margin:0;font-size:14px;color:var(--text-dim);font-weight:300}
+.legal-callout strong{color:var(--green)}
+
+/* ─── Footer ─────────────────────────────── */
+.legal-footer{
+  position:relative;z-index:1;
+  border-top:1px solid var(--border);
+  padding:32px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.footer-copy{font-size:13px;color:var(--text-muted);font-family:var(--font-head);font-weight:500}
+.footer-copy em{color:var(--green);font-style:normal}
+.footer-legal-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-legal-links a{
+  font-size:13px;color:var(--text-muted);font-family:var(--font-head);font-weight:500;
+  transition:color .15s;
+}
+.footer-legal-links a:hover{color:var(--green)}
+
+@media(max-width:640px){
+  .legal-footer{flex-direction:column;align-items:flex-start}
+  .cookie-row{grid-template-columns:1fr 1fr;row-gap:4px}
+  .cookie-row .cookie-desc{grid-column:1/-1}
+  .browser-list{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="lp-nav" id="nav">
+  <a href="/" class="nav-brand">
+    <span class="nav-icon">◈</span>
+    Distri<em>Bot</em>
+  </a>
+  <a href="/" class="nav-back">← Inicio</a>
+</nav>
+
+<!-- Hero -->
+<section class="page-hero">
+  <div class="page-badge">
+    <span class="page-badge-dot"></span>
+    Documento Legal
+  </div>
+  <h1 class="page-title">Política de <em>Cookies</em></h1>
+  <p class="page-meta">Última actualización: agosto 2026 &nbsp;·&nbsp; Versión 2.0</p>
+</section>
+
+<!-- Content -->
+<main class="legal-wrap">
+  <div class="legal-content">
+
+    <div class="legal-section reveal">
+      <p>Esta política explica qué datos guardamos en tu navegador —tanto en una cookie como en el almacenamiento local—, para qué los usamos y cómo puedes controlarlos. DistriBot almacena únicamente lo necesario para que la aplicación funcione: sin rastreo ni publicidad.</p>
+    </div>
+
+    <div class="legal-section reveal reveal-d1">
+      <h2>1. ¿Qué son las Cookies?</h2>
+      <p>Las cookies son pequeños archivos de texto que un sitio web guarda en tu navegador y que se envían de vuelta al servidor en cada petición. Sirven para recordar información entre visitas, mantener sesiones activas o personalizar la experiencia de uso.</p>
+      <p>DistriBot usa <strong>una sola cookie</strong>, destinada a mantener tu sesión iniciada, y además guarda algunos datos de preferencia en el <strong>almacenamiento local del navegador (localStorage)</strong>. La diferencia importa: la cookie de sesión sí viaja automáticamente al servidor en cada petición —es precisamente lo que permite autenticarte—, mientras que lo guardado en localStorage permanece en tu navegador y solo se envía cuando la aplicación lo incluye de forma explícita en una petición.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>2. Qué Almacenamos en tu Navegador</h2>
+      <p>Todos los elementos siguientes son estrictamente necesarios para la operación del servicio:</p>
+
+      <div class="cookie-table">
+        <div class="cookie-row header">
+          <span>Nombre</span>
+          <span>Almacén</span>
+          <span>Descripción</span>
+          <span>Duración</span>
+        </div>
+        <div class="cookie-row">
+          <span class="cookie-name">distribot_auth</span>
+          <span class="cookie-storage">Cookie HTTP</span>
+          <span class="cookie-desc">Token JWT de autenticación firmado digitalmente. Es la única cookie del servicio. Se emite con los atributos <strong>httpOnly</strong> (el JavaScript de la página no puede leerla), <strong>SameSite=Lax</strong> y <strong>Secure</strong> en producción (solo viaja por HTTPS). Se envía automáticamente al servidor en cada petición: así se mantiene tu sesión.</span>
+          <span class="cookie-duration">8 horas</span>
+        </div>
+        <div class="cookie-row">
+          <span class="cookie-name">distribot_tenant</span>
+          <span class="cookie-storage">localStorage</span>
+          <span class="cookie-desc">Identificador de la empresa (tenant) a la que perteneces. Necesario para el funcionamiento del sistema multi-tenant y para cargar los datos de inventario correctos.</span>
+          <span class="cookie-duration">Hasta cerrar sesión o borrar los datos del navegador</span>
+        </div>
+        <div class="cookie-row">
+          <span class="cookie-name">distribot_username</span>
+          <span class="cookie-storage">localStorage</span>
+          <span class="cookie-desc">Nombre del usuario con sesión iniciada, usado para mostrarlo en la interfaz.</span>
+          <span class="cookie-duration">Hasta cerrar sesión o borrar los datos del navegador</span>
+        </div>
+        <div class="cookie-row">
+          <span class="cookie-name">distribot_tenant_nombre</span>
+          <span class="cookie-storage">localStorage</span>
+          <span class="cookie-desc">Nombre comercial de la empresa, usado para mostrarlo en la interfaz.</span>
+          <span class="cookie-duration">Hasta cerrar sesión o borrar los datos del navegador</span>
+        </div>
+        <div class="cookie-row">
+          <span class="cookie-name">distribot_panel_url</span>
+          <span class="cookie-storage">localStorage</span>
+          <span class="cookie-desc">Panel que corresponde a tu rol, para dirigirte a la pantalla correcta tras iniciar sesión.</span>
+          <span class="cookie-duration">Hasta cerrar sesión o borrar los datos del navegador</span>
+        </div>
+        <div class="cookie-row">
+          <span class="cookie-name">distribot_nav_collapsed</span>
+          <span class="cookie-storage">localStorage</span>
+          <span class="cookie-desc">Preferencia de interfaz: qué secciones del menú lateral dejaste plegadas.</span>
+          <span class="cookie-duration">Hasta borrar los datos del navegador</span>
+        </div>
+      </div>
+
+      <div class="legal-callout">
+        <span class="legal-callout-icon">🔒</span>
+        <p><strong>Sobre la duración de la sesión:</strong> la cookie <code style="font-family:var(--font-mono);font-size:13px;color:var(--green)">distribot_auth</code> caduca a las <strong>8 horas</strong> de haber iniciado sesión, aunque el navegador permanezca abierto. Vencido ese plazo deberás autenticarte de nuevo. Puedes verificarlo tú mismo en las herramientas de desarrollador de tu navegador, en <strong>Aplicación → Cookies</strong>.</p>
+      </div>
+
+      <div class="no-tracking">
+        <span class="no-tracking-icon">🚫</span>
+        <div class="no-tracking-text">
+          <div class="no-tracking-title">Sin tracking ni publicidad</div>
+          <div class="no-tracking-desc">DistriBot no utiliza cookies de análisis, publicidad comportamental, redes sociales ni ningún tipo de rastreo de terceros. No hay Google Analytics, Facebook Pixel ni herramientas similares.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>3. Cookies de Terceros</h2>
+      <p>La única petición a un dominio externo que realiza DistriBot en el navegador es la carga de las tipografías desde <strong>Google Fonts</strong>:</p>
+      <ul class="legal-list">
+        <li>Las fuentes se cargan desde <code style="font-family:var(--font-mono);font-size:13px;color:var(--green)">fonts.googleapis.com</code> y <code style="font-family:var(--font-mono);font-size:13px;color:var(--green)">fonts.gstatic.com</code>.</li>
+        <li>Esta petición sirve exclusivamente para mostrar las tipografías del diseño. No implica seguimiento de tu actividad.</li>
+        <li>Google puede registrar la dirección IP de la solicitud según su propia política de privacidad. Consulta la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a> para más detalles.</li>
+      </ul>
+      <p>No integramos ningún otro servicio de terceros que tenga acceso a tu comportamiento de navegación.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>4. Control de Cookies</h2>
+      <p>Puedes borrar los datos almacenados por DistriBot en tu navegador en cualquier momento. El efecto inmediato es que se cerrará tu sesión y deberás iniciarla de nuevo.</p>
+      <p>Instrucciones para los navegadores más comunes:</p>
+
+      <div class="browser-list">
+        <div class="browser-item">
+          <span class="browser-icon">🌐</span>
+          <div class="browser-info">
+            <div class="browser-name">Google Chrome</div>
+            <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener">Ver instrucciones →</a>
+          </div>
+        </div>
+        <div class="browser-item">
+          <span class="browser-icon">🦊</span>
+          <div class="browser-info">
+            <div class="browser-name">Mozilla Firefox</div>
+            <a href="https://support.mozilla.org/es/kb/cookies-informacion-que-los-sitios-web-guardan-en-" target="_blank" rel="noopener">Ver instrucciones →</a>
+          </div>
+        </div>
+        <div class="browser-item">
+          <span class="browser-icon">🧭</span>
+          <div class="browser-info">
+            <div class="browser-name">Apple Safari</div>
+            <a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener">Ver instrucciones →</a>
+          </div>
+        </div>
+        <div class="browser-item">
+          <span class="browser-icon">🔷</span>
+          <div class="browser-info">
+            <div class="browser-name">Microsoft Edge</div>
+            <a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener">Ver instrucciones →</a>
+          </div>
+        </div>
+      </div>
+
+      <p>También puedes borrar manualmente los datos desde las herramientas de desarrollador de tu navegador: <strong>Aplicación → Cookies</strong> para la cookie de sesión, y <strong>Aplicación → Almacenamiento local</strong> (Chrome/Edge) o <strong>Almacenamiento → Almacenamiento local</strong> (Firefox) para el resto.</p>
+      <p>Cerrar sesión desde la propia aplicación elimina la cookie <code style="font-family:var(--font-mono);font-size:13px;color:var(--green)">distribot_auth</code> en el servidor y en tu navegador.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>5. Cookies Estrictamente Necesarias</h2>
+      <p>Todos los elementos descritos en la sección 2 son <strong>estrictamente necesarios</strong> para el funcionamiento del servicio: no hay entre ellos ninguna cookie de análisis, publicidad ni perfilado.</p>
+
+      <div class="legal-callout">
+        <span class="legal-callout-icon">⚙</span>
+        <p><strong>No se pueden desactivar:</strong> Sin estos datos almacenados en tu navegador, la aplicación no puede identificarte ni mostrarte la información correcta de tu empresa. No existe una versión funcional del servicio sin ellos. Por este motivo, no se solicita consentimiento para estas cookies — son inherentes al servicio que contratas.</p>
+      </div>
+
+      <p>Si decides bloquear las cookies o el almacenamiento local en tu navegador, no podrás utilizar DistriBot. En ese caso, te recomendamos revisar la configuración de permisos de tu navegador para este sitio.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>6. Actualizaciones</h2>
+      <p>Podemos actualizar esta política si cambia la forma en que almacenamos datos en el navegador (por ejemplo, al agregar nuevas funcionalidades). Los cambios relevantes se comunicarán con al menos <strong>30 días calendario de anticipación</strong>, por correo electrónico o mediante un aviso en la plataforma.</p>
+      <p>Si tienes dudas sobre esta política, contáctanos a través del soporte de la plataforma.</p>
+    </div>
+
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="legal-footer">
+  <span class="footer-copy">© 2026 Distri<em>Bot</em> &nbsp;·&nbsp; Hecho en Perú 🇵🇪</span>
+  <nav class="footer-legal-links">
+    <a href="/terminos">Términos y Condiciones</a>
+    <a href="/privacidad">Política de Privacidad</a>
+    <a href="/sla">SLA</a>
+    <a href="/">Inicio</a>
+  </nav>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('up'); io.unobserve(e.target); } });
+}, { threshold: 0.08 });
+reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>

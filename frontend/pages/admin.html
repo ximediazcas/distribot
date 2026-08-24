@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DistriBot — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/admin.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ── Login ── -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="brand">
+        <div class="brand-icon">▦</div>
+        <div class="brand-name">Distri<em>Bot</em></div>
+        <div class="brand-sub">Panel de Administración</div>
+      </div>
+      <div class="divider"></div>
+      <div class="field">
+        <label>Usuario admin</label>
+        <input type="text" id="adm-user" placeholder="admin" autocomplete="username" autofocus />
+      </div>
+      <div class="field">
+        <label>Contraseña</label>
+        <div class="input-wrap">
+          <input type="password" id="adm-pass" placeholder="••••••••" autocomplete="current-password" />
+          <button class="btn-toggle-pass" id="btn-adm-toggle" type="button" tabindex="-1" title="Mostrar contraseña">
+            <svg id="adm-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="adm-eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btn-adm-login">Ingresar</button>
+      <div class="error-box" id="login-error"></div>
+    </div>
+  </div>
+
+  <!-- ── Dashboard ── -->
+  <div id="dashboard-screen">
+    <div class="topbar">
+      <div class="topbar-brand">Distri<em>Bot</em> <span class="topbar-section">/ admin</span></div>
+      <div class="topbar-right">
+        <span class="topbar-badge">▦ ADMIN</span>
+        <button class="btn-logout" id="btn-logout">Salir</button>
+      </div>
+    </div>
+
+    <div class="main">
+
+      <!-- Tenants list -->
+      <div class="section-header">
+        <span class="section-title">Tenants</span>
+        <button class="btn btn-sm btn-ghost" id="btn-new-tenant">+ Nuevo tenant</button>
+      </div>
+      <div class="tenant-grid" id="tenant-grid">
+        <div class="loading-placeholder"><span class="spinner"></span>Cargando...</div>
+      </div>
+
+      <!-- Tenant detail -->
+      <div id="tenant-detail">
+        <div class="detail-header">
+          <div>
+            <div class="detail-title" id="detail-nombre">—</div>
+            <div class="detail-id" id="detail-id">—</div>
+          </div>
+          <div class="detail-actions">
+            <button class="btn btn-sm btn-ghost" id="btn-new-user">+ Usuario</button>
+            <button class="btn btn-sm btn-ghost" id="btn-new-key">+ API Key</button>
+            <button class="btn btn-sm btn-danger" id="btn-toggle-tenant">Desactivar</button>
+          </div>
+        </div>
+
+        <!-- Sync status -->
+        <div class="subsection">
+          <div class="subsection-title">Sincronización del agente</div>
+          <div class="sync-kpis" id="sync-kpis"></div>
+        </div>
+
+        <!-- Users -->
+        <div class="subsection">
+          <div class="subsection-title">Usuarios del chatbot</div>
+          <table class="data-table" id="users-table">
+            <thead><tr><th>Usuario</th><th>Nombre</th><th>Último login</th><th>Estado</th><th></th></tr></thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- API Keys -->
+        <div class="subsection">
+          <div class="subsection-title">API Keys del agente</div>
+          <table class="data-table" id="keys-table">
+            <thead><tr><th>Descripción</th><th>Creada</th><th>Último uso (heartbeat)</th><th>Estado</th><th></th></tr></thead>
+            <tbody id="keys-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Sedes -->
+        <div class="subsection">
+          <div class="subsection-title" style="display:flex;align-items:center;justify-content:space-between">
+            <span>Sedes</span>
+            <button class="btn btn-sm btn-ghost" id="btn-new-sede">+ Sede</button>
+          </div>
+          <table class="data-table" id="sedes-table">
+            <thead><tr><th>Nombre</th><th>Dirección</th><th>Creada</th><th>Estado</th><th></th></tr></thead>
+            <tbody id="sedes-tbody"><tr><td colspan="5" style="color:var(--ink-mute);text-align:center;padding:16px">Cargando...</td></tr></tbody>
+          </table>
+        </div>
+
+        <!-- Proveedores -->
+        <div class="subsection">
+          <div class="subsection-title" style="display:flex;align-items:center;justify-content:space-between">
+            <span>Proveedores</span>
+            <button class="btn btn-sm btn-ghost" id="btn-new-proveedor">+ Proveedor</button>
+          </div>
+          <table class="data-table" id="proveedores-table">
+            <thead><tr><th>Nombre</th><th>RUC</th><th>Contacto</th><th>Teléfono</th><th>Estado</th><th></th></tr></thead>
+            <tbody id="proveedores-tbody"><tr><td colspan="6" style="color:var(--ink-mute);text-align:center;padding:16px">Cargando...</td></tr></tbody>
+          </table>
+        </div>
+
+        <!-- Costos IA -->
+        <div class="subsection" id="costos-section">
+          <div class="subsection-title">Costos IA (tokens de chat)</div>
+          <div id="costos-kpis" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"></div>
+          <table class="data-table" id="costos-table">
+            <thead><tr><th>Mes</th><th>Mensajes</th><th>Tokens entrada</th><th>Tokens salida</th><th>Total tokens</th></tr></thead>
+            <tbody id="costos-tbody"><tr><td colspan="5" style="color:var(--ink-mute);text-align:center;padding:16px">Cargando...</td></tr></tbody>
+          </table>
+        </div>
+
+        <!-- Plan del tenant -->
+        <div class="subsection" id="plan-section">
+          <div class="subsection-title">Plan de suscripción</div>
+          <p style="color: var(--ink-mute); font-size: 0.9em; margin: 0 0 0.75rem;">
+            Cambia el plan del cliente. El nuevo plan se aplica de inmediato en el siguiente login o refresco de token.
+          </p>
+          <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+            <select id="plan-select" style="flex: 1; min-width: 180px; max-width: 240px;">
+              <option value="starter">Starter</option>
+              <option value="comercial">Comercial</option>
+              <option value="professional">Professional</option>
+              <option value="empresarial">Empresarial</option>
+            </select>
+            <button class="btn btn-sm btn-ghost" onclick="savePlan()">Guardar plan</button>
+          </div>
+          <div id="plan-status" style="margin-top: 0.5rem; font-size: 0.85em;"></div>
+        </div>
+
+        <!-- Referencia publica en la landing -->
+        <div class="subsection" id="referencia-section">
+          <div class="subsection-title">Referencia en la landing</div>
+          <p style="color: var(--ink-mute); font-size: 0.9em; margin: 0 0 0.75rem;">
+            Publica el nombre del cliente como referencia en la web. La Ley 29733 exige
+            consentimiento demostrable: para activarlo hay que indicar quién lo autorizó y
+            dónde consta. Cada cambio queda registrado en el audit log.
+          </p>
+          <label style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.6rem;">
+            <input type="checkbox" id="ref-permite" />
+            <span>Autorizado a aparecer como referencia</span>
+          </label>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <input id="ref-por" style="flex: 2; min-width: 240px;"
+                   placeholder="Quién autorizó: nombre, cargo y dónde consta" />
+            <input id="ref-ciudad" style="flex: 1; min-width: 140px;" placeholder="Ciudad" />
+            <button class="btn btn-sm btn-ghost" onclick="saveReferencia()">Guardar</button>
+          </div>
+          <div id="ref-status" style="margin-top: 0.5rem; font-size: 0.85em;"></div>
+        </div>
+
+        <!-- Email Alertas Stock (Resend) -->
+        <div class="subsection" id="alert-email-section">
+          <div class="subsection-title">Email de Alertas (por empresa)</div>
+          <p style="color: var(--ink-mute); font-size: 0.9em; margin: 0 0 0.75rem;">
+            Email del cliente que recibirá alertas de bajo stock. Requiere <code>RESEND_API_KEY</code> configurado en el servidor. Máximo 1 email por hora.
+          </p>
+          <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+            <input type="email" id="alert-email-input" placeholder="cliente@empresa.com"
+                   style="flex: 1; min-width: 260px;" />
+            <button class="btn btn-sm btn-ghost" onclick="saveAlertEmail()">Guardar</button>
+            <button class="btn btn-sm btn-danger" onclick="clearAlertEmail()">Limpiar</button>
+          </div>
+          <div id="alert-email-status" style="margin-top: 0.5rem; font-size: 0.85em;"></div>
+        </div>
+
+        <!-- Webhook Alertas Stock -->
+        <div class="subsection" id="webhook-section">
+          <div class="subsection-title">Webhook Alertas Stock</div>
+          <p style="color: var(--ink-mute); font-size: 0.9em; margin: 0 0 0.75rem;">
+            URL HTTPS que recibirá un POST cuando el stock caiga por debajo del mínimo.
+            Máximo 1 alerta por hora por empresa (cooldown compartido con email).
+          </p>
+          <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+            <input type="url" id="webhook-url-input" placeholder="https://hooks.ejemplo.com/stock"
+                   style="flex: 1; min-width: 280px;" />
+            <button class="btn btn-sm btn-ghost" onclick="saveWebhookUrl()">Guardar URL</button>
+            <button class="btn btn-sm btn-danger" onclick="clearWebhookUrl()">Limpiar</button>
+          </div>
+          <div id="webhook-status" style="margin-top: 0.5rem; font-size: 0.85em;"></div>
+        </div>
+      </div>
+
+    </div><!-- /main -->
+  </div><!-- /dashboard -->
+
+</div><!-- /app -->
+
+<!-- ── Modal genérico ── -->
+<div id="modal" class="modal-overlay" style="display:none">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">—</div>
+    <div id="modal-body"></div>
+    <div class="key-reveal" id="key-reveal">
+      <div class="key-reveal-label">⚠ Copia esta key ahora — no se puede recuperar</div>
+      <div class="key-reveal-value" id="key-reveal-value"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-sm btn-ghost" id="modal-cancel">Cancelar</button>
+      <button class="btn btn-sm btn-primary" id="modal-confirm" style="width:auto">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Toast ── -->
+<div id="toast"></div>
+
+<script>
+  // Toggle contraseña en el login del admin
+  document.getElementById("btn-adm-toggle").addEventListener("click", function() {
+    const input = document.getElementById("adm-pass");
+    const open  = document.getElementById("adm-eye-open");
+    const closed = document.getElementById("adm-eye-closed");
+    const show  = input.type === "password";
+    input.type       = show ? "text" : "password";
+    open.style.display  = show ? "none"  : "block";
+    closed.style.display = show ? "block" : "none";
+  });
+</script>
+<script src="/static/js/admin.js"></script>
+</body>
+</html>

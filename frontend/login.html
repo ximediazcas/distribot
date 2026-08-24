@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DistriBot — Ingresar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="/static/manifest.json" />
+  <meta name="theme-color" content="#f4a340" />
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/login.css" />
+</head>
+<body>
+
+<div class="login-wrap">
+  <div class="login-card">
+
+    <div class="login-brand">
+      <div class="brand">
+        <span class="brand-mark">▦</span>
+        Distri<em>Bot</em>
+      </div>
+      <p class="login-brand-sub">Asistente de almacén con IA</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PASO 1: usuario + contraseña -->
+    <div id="step-credenciales">
+      <div class="field">
+        <label class="label">Usuario</label>
+        <input class="input" type="text" id="username" placeholder="tu usuario" autocomplete="username" autofocus />
+      </div>
+
+      <div class="field">
+        <label class="label">Contraseña</label>
+        <div class="input-wrap">
+          <input class="input" type="password" id="password" placeholder="••••••••" autocomplete="current-password" />
+          <button class="btn-toggle-pass" id="btn-toggle-pass" type="button" tabindex="-1" title="Mostrar contraseña">
+            <svg id="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-login" id="btn-login">Ingresar</button>
+
+      <div class="error-box" id="error-msg"></div>
+      <div class="warning-box" id="warning-msg"></div>
+    </div>
+
+    <!-- PASO 2: selección de empresa (si hay ambigüedad) -->
+    <div id="step-empresa" style="display:none">
+      <div class="step-2-header">
+        <div class="step-2-icon">▦</div>
+        <div class="step-2-title">Selecciona tu empresa</div>
+        <div class="step-2-sub">Tu usuario pertenece a más de una empresa</div>
+      </div>
+      <div class="empresa-list" id="empresa-list"></div>
+      <button class="btn-back" id="btn-back">← Volver</button>
+      <div class="error-box" id="error-empresa"></div>
+    </div>
+
+    <!-- PASO 3: post-login — ir al panel o configurar agente -->
+    <div id="step-bienvenida" style="display:none">
+      <div class="bienvenida-header">
+        <div class="bienvenida-check">✓</div>
+        <div class="bienvenida-title">¡Bienvenido, <span id="bienvenida-nombre"></span>!</div>
+        <div class="bienvenida-sub">¿Qué quieres hacer ahora?</div>
+      </div>
+      <div class="bienvenida-opciones">
+        <button class="btn-opcion btn-opcion-primary" id="btn-ir-panel">
+          <span class="opcion-icon">▦</span>
+          <div>
+            <div class="opcion-titulo">Ir al Panel</div>
+            <div class="opcion-desc">Consulta stock, movimientos y chat IA</div>
+          </div>
+          <span class="opcion-arrow">→</span>
+        </button>
+        <button class="btn-opcion btn-opcion-secondary" id="btn-ir-wizard">
+          <span class="opcion-icon">⚙</span>
+          <div>
+            <div class="opcion-titulo">Configurar Agente</div>
+            <div class="opcion-desc">Conecta tu Excel, ERP o base de datos</div>
+          </div>
+          <span class="opcion-arrow">→</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="login-footer">DistriBot v1.0 · Distribuidoras Perú</div>
+  </div>
+</div>
+
+<script src="/static/js/login.js"></script>
+</body>
+</html>

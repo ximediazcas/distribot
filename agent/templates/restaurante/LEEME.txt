@@ -1,0 +1,178 @@
+==============================================================
+  DISTRIBOT — TEMPLATE RESTAURANTE
+  Guía de instalación para técnicos
+==============================================================
+
+TIEMPO ESTIMADO DE INSTALACIÓN: 15-20 minutos
+
+IMPORTANTE ANTES DE EMPEZAR:
+  En restaurantes, DistriBot controla INSUMOS (ingredientes del almacén),
+  NO las ventas de platos al cliente.
+  - "Stock"   = ingredientes en almacén (pollo, arroz, aceite, etc.)
+  - "Entradas" = compras al mercado o proveedor
+  - "Salidas"  = consumo de cocina (cuánto se usó para producir)
+  Si el cliente quiere también las ventas de platos, eso es un módulo
+  separado — consultar con el equipo DistriBot.
+
+
+--------------------------------------------------------------
+PASO 1 — ELEGIR EL TIPO DE CONECTOR
+--------------------------------------------------------------
+
+¿El cliente usa Excel de almacén?   → Usar config.excel.json
+¿El cliente usa Poster POS u otro
+  sistema con BD MySQL?              → Usar config.mysql.json
+
+Copia el archivo elegido como "config.json" en la carpeta del agente.
+
+
+--------------------------------------------------------------
+PASO 2 — IDENTIFICAR LAS HOJAS DEL EXCEL DEL CLIENTE
+--------------------------------------------------------------
+
+Los restaurantes nombran sus hojas de muchas maneras:
+
+  STOCK     → "INVENTARIO", "Almacen", "Insumos", "Stock_Cocina",
+               "Ingredientes", "Productos_Almacen"
+  ENTRADAS  → "COMPRAS", "Ingresos", "Recepciones", "Pedidos_Prov",
+               "Compras_Mercado"
+  SALIDAS   → "CONSUMOS", "Salidas", "Despachos_Coc", "Consumo_Diario",
+               "Mermas", "Uso_Cocina"
+
+TRUCO — Fila de título:
+  Los restaurantes SIEMPRE tienen el nombre del local o la fecha
+  en la fila 1 del Excel (ej: "RESTAURANTE EL BUEN SABOR — INVENTARIO MARZO 2026")
+  → skip_rows: 1 en casi todos los casos
+
+  Si la fila 1 son directamente los encabezados (CODIGO, INSUMO...)
+  → skip_rows: 0
+
+
+--------------------------------------------------------------
+PASO 3 — VERIFICAR EL MAPPING DE COLUMNAS
+--------------------------------------------------------------
+
+COLUMNAS TÍPICAS EN RESTAURANTES PERUANOS:
+
+  Hoja Inventario/Stock:
+    COD, CODIGO, ID_PROD, N°               → producto_id
+    INSUMO, PRODUCTO, INGREDIENTE, DESC    → nombre
+    GRUPO, CATEGORIA, AREA, TIPO           → categoria
+    STOCK, CANT_ACT, INVENTARIO, SALDO     → cantidad
+    P.COMPRA, COSTO, C.UNIT                → precio_compra
+    UND, MEDIDA, UNIDAD, KG/LT/UND        → unidad
+
+  Hoja Compras/Entradas:
+    FECHA, F.COMPRA, F.RECEP               → fecha
+    COD, CODIGO                            → producto_id
+    INSUMO, INGREDIENTE                    → nombre
+    CANT, KG, LT, UNIDADES                 → cantidad
+    C.UNIT, COSTO_UNIT, P.UNIT             → precio_unit
+    PROVEEDOR, DISTRIBUIDORA, MERCADO      → proveedor
+    FACTURA, GUIA, DOC, NRO_DOC            → referencia
+
+  Hoja Consumos/Salidas:
+    FECHA, F.CONSUMO, F.USO                → fecha
+    COD, CODIGO                            → producto_id
+    INSUMO, INGREDIENTE                    → nombre
+    CANT, KG, LT, USADO                    → cantidad
+    C.UNIT, COSTO_UNIT                     → precio_unit
+    AREA_CONSUMO, DESTINO, COCINA, SECCION → cliente
+    VALE, TICKET, NRO_VALE, REFERENCIA     → referencia
+
+ATENCIÓN — Unidades de medida:
+  Los restaurantes mezclan kg, lt, und, docena en el mismo inventario.
+  El campo "unidad" es MUY IMPORTANTE aquí. Verificar que la columna
+  exista y tenga valores (kg, lt, und, docena, etc.).
+  Si no existe, DistriBot no podrá alertar correctamente sobre consumo.
+
+CAMPOS MÍNIMOS REQUERIDOS:
+  stock:    producto_id, nombre, cantidad, unidad
+  entradas: fecha, producto_id, cantidad, referencia
+  salidas:  fecha, producto_id, cantidad
+
+CAMPOS OPCIONALES (borrar del mapping si no existen):
+  stock:    categoria, precio_compra
+  entradas: nombre, precio_unit, proveedor
+  salidas:  nombre, precio_unit, cliente (área), referencia
+
+
+--------------------------------------------------------------
+PASO 4 — CONFIGURAR CREDENCIALES
+--------------------------------------------------------------
+
+En config.json:
+  "tenant_id"  → ID del restaurante en DistriBot
+  "api_key"    → Clave API del cliente
+  "path"       → Ruta completa al Excel (ej: "C:/Restaurante/Inventario.xlsx")
+
+Para Excel compartido por red (restaurantes con múltiples locales):
+  "path": "\\\\192.168.1.10\\Compartido\\Inventario.xlsx"
+  Nota: la ruta de red puede ser lenta — considerar copiar el archivo
+  a local con un script antes de la sync.
+
+Para MySQL (Poster POS):
+  "host":     IP del servidor POS
+  "database": "poster_[nombre_local]"
+  "user":     "distribot_reader"
+  "password": contraseña del usuario de lectura
+
+
+--------------------------------------------------------------
+ERRORES COMUNES Y SOLUCIONES
+--------------------------------------------------------------
+
+ERROR: "producto_id vacío"
+  CAUSA:  Filas de subtotales o grupos en el Excel (ej: "--- CARNES ---")
+  FIX:    El agente salta filas con producto_id vacío.
+          Las filas de subtotales con texto en COD columna
+          pueden causar error → limpiar esas filas del Excel.
+
+ERROR: "cantidad con texto 'agotado' o 'sin stock'"
+  CAUSA:  El encargado escribe texto en lugar de 0 cuando no hay stock
+  FIX:    Capacitar al encargado para usar 0 (cero) cuando no hay stock.
+          Temporalmente: en Excel hacer Buscar/Reemplazar "agotado" → "0"
+
+ERROR: "fecha en formato de texto (ej: '15 de marzo de 2026')"
+  CAUSA:  El encargado escribe la fecha en formato largo en español
+  FIX:    En Excel: seleccionar columna → Formato de celdas → Fecha
+          Elegir formato DD/MM/AAAA o AAAA-MM-DD
+
+ERROR: "consumos de cocina no aparecen (hoja Consumos vacía)"
+  CAUSA:  El restaurante no registra consumos diarios en Excel
+  FIX:    Capacitar al personal para registrar salidas de almacén.
+          Si el sistema POS tiene explosión de recetas, usar
+          el config.mysql.json con la query alternativa de
+          "vw_consumo_recetas" (ver comentario en config.mysql.json)
+
+ERROR: "proveedor siempre es 'Mercado'"
+  CAUSA:  El restaurante compra en mercados sin registro de proveedor
+  FIX:    Es válido. DistriBot acepta "Mercado", "Mercado Central", etc.
+          Sugerir al cliente diferenciar por mercado o abastecedor.
+
+ERROR (MySQL/Poster): "tabla 'consumos_cabecera' no existe"
+  CAUSA:  Poster POS almacena consumos de forma diferente según versión
+  FIX:    Ejecutar SHOW TABLES en la BD de Poster para ver las tablas.
+          Buscar tablas con nombres como: supply, consumption, waste,
+          ingredient_usage. Ajustar la query en config.mysql.json.
+
+
+--------------------------------------------------------------
+VERIFICACIÓN FINAL
+--------------------------------------------------------------
+
+  distribot-agent.exe --config config.json --dry-run
+
+Verificar:
+  ✓ "Hoja INVENTARIO: N filas leídas"
+  ✓ "Hoja COMPRAS: N filas leídas"
+  ✓ "Hoja CONSUMOS: N filas leídas"
+  ✓ "Sync completado — sin errores"
+
+Si la hoja CONSUMOS da 0 filas y el restaurante no lleva ese registro:
+  → Eliminar la sección "salidas" del config.json (es opcional)
+  → DistriBot funcionará solo con stock y entradas
+
+==============================================================
+  Soporte: contactar al equipo DistriBot
+==============================================================

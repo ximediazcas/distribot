@@ -1,0 +1,25 @@
+# Datos reales de clientes — nunca commitear
+staging/*.csv
+staging/*.xlsx
+staging/*.xls
+
+# Archivos fuente de clientes que puedan estar en el directorio
+*.xlsx
+*.xls
+*.csv
+!examples/
+!templates/
+
+# Config con credenciales reales
+config.json
+!config.template.json
+usb/config.json
+
+# Build
+dist/
+build/
+*.spec
+__pycache__/
+*.pyc
+*.pyo
+.env

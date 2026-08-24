@@ -1,0 +1,28 @@
+# CODEOWNERS — DistriBot
+# El propietario listado recibe un review request automático cuando su área cambia.
+# Sintaxis: patrón_de_archivo   @usuario_github
+
+# Propietario por defecto (todo lo que no matchea abajo)
+*                                   @Dezbx
+
+# Agentes IA — lógica de negocio crítica, siempre requiere review
+backend/agents/                     @Dezbx
+backend/services/ai_service.py      @Dezbx
+
+# Base de datos y migraciones — cambios de esquema son irreversibles en prod
+backend/database/                   @Dezbx
+alembic/                            @Dezbx
+
+# Auth y seguridad — no tocar sin review explícito
+backend/api/routes_auth.py          @Dezbx
+backend/middleware/                 @Dezbx
+backend/services/auth_service.py    @Dezbx
+
+# Nuevas features del roadmap (Fase 0 en adelante)
+backend/repositories/               @Dezbx
+backend/events/                     @Dezbx
+backend/features/                   @Dezbx
+backend/dtos/                       @Dezbx
+
+# CI/CD y configuración del repo
+.github/                            @Dezbx

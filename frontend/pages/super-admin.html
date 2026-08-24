@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DistriBot · Super-Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/base.css">
+    <link rel="stylesheet" href="/static/css/super-admin.css">
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="login-logo">▦</div>
+                <h1>DISTRIBOT</h1>
+                <p>Super-Admin Control</p>
+                <span class="badge badge-ink" style="margin-top:10px">INTERNO</span>
+            </div>
+
+            <form class="login-form" id="login-form">
+                <div class="field">
+                    <label>Contraseña Super-Admin</label>
+                    <input type="password" id="secret-input" placeholder="••••••••••••••••" autocomplete="off">
+                </div>
+                <button type="button" id="login-btn" class="btn btn-primary btn-block">Acceder →</button>
+                <div id="login-error" class="login-error" style="display: none;"></div>
+            </form>
+
+            <div class="login-footer">
+                <span class="login-footer-text">Gestión centralizada de suscripciones y clientes</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD SCREEN -->
+    <div id="dashboard-screen" style="display: none;" class="dashboard-layout">
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <div class="topbar-brand">
+                <span class="topbar-logo">▦</span>
+                <h1>SUPER-ADMIN</h1>
+            </div>
+            <div class="topbar-actions">
+                <button id="logout-btn" class="btn btn-sm btn-ghost">Salir</button>
+            </div>
+        </div>
+
+        <!-- Metrics Hero -->
+        <section class="metrics-hero">
+            <div class="metrics-grid">
+                <div class="metric-card metric-card-mrr">
+                    <div class="metric-label">MRR (Ingresos Mensuales)</div>
+                    <div class="metric-value" id="mrr-value">—</div>
+                    <div class="metric-suffix">Soles</div>
+                </div>
+                <div class="metric-card metric-card-arr">
+                    <div class="metric-label">ARR (Ingresos Anuales)</div>
+                    <div class="metric-value" id="arr-value">—</div>
+                    <div class="metric-suffix">Soles</div>
+                </div>
+                <div class="metric-card metric-card-active">
+                    <div class="metric-label">Clientes Activos</div>
+                    <div class="metric-value" id="activos-value">—</div>
+                    <div class="metric-suffix">Suscripciones</div>
+                </div>
+                <!-- Clic filtra la tabla por estado "vencido" -->
+                <div class="metric-card metric-card-warn" data-filter="vencido" id="metric-vencidos" title="Clic para filtrar vencidas">
+                    <div class="metric-label">Vencidas</div>
+                    <div class="metric-value" id="vencidos-value">—</div>
+                    <div class="metric-suffix">Suscripciones</div>
+                </div>
+                <div class="metric-card metric-card-error">
+                    <div class="metric-label">Suspendidas</div>
+                    <div class="metric-value" id="suspendidos-value">—</div>
+                    <div class="metric-suffix">Suscripciones</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alerts Section -->
+        <section class="alerts-section">
+            <div class="section-header">
+                <h2>Próximos a vencer (7 días)</h2>
+            </div>
+            <div id="alerts-list" class="alerts-carousel"></div>
+        </section>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <input
+                type="search"
+                id="filter-search"
+                class="filter-search"
+                placeholder="Buscar empresa…"
+                autocomplete="off"
+            >
+            <div class="filter-chips">
+                <button class="filter-chip is-active" data-status="">Todos</button>
+                <button class="filter-chip" data-status="activo">Activos</button>
+                <button class="filter-chip" data-status="trial">Trial</button>
+                <button class="filter-chip" data-status="vencido">Vencidos</button>
+                <button class="filter-chip" data-status="suspendido">Suspendidos</button>
+            </div>
+            <span class="filter-count" id="filter-count"></span>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-grid">
+            <!-- Tenants Panel -->
+            <section class="tenants-panel">
+                <div class="section-header">
+                    <h2>Clientes</h2>
+                </div>
+                <div id="tenant-grid" class="tenant-grid"></div>
+            </section>
+
+            <!-- Detail Panel -->
+            <aside id="tenant-detail-panel" class="detail-panel" style="display: none;">
+                <div class="detail-header">
+                    <h2 id="detail-tenant-name">—</h2>
+                    <button id="close-detail-btn" class="btn btn-sm btn-ghost">✕</button>
+                </div>
+
+                <div class="detail-tabs">
+                    <button class="tab-btn active" data-tab="info">Info</button>
+                    <button class="tab-btn" data-tab="subscription">Suscripción</button>
+                    <button class="tab-btn" data-tab="consumption">Consumo</button>
+                    <button class="tab-btn" data-tab="addons">Add-ons</button>
+                </div>
+
+                <!-- Tab: Info -->
+                <div class="tab-content active" id="tab-info">
+                    <div class="info-grid">
+                        <div class="info-row">
+                            <span class="info-label">ID</span>
+                            <span id="detail-tenant-id" class="info-value">—</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Estado</span>
+                            <span id="detail-activo" class="info-value">—</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Plan</span>
+                            <span id="detail-plan-name" class="info-value">—</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Usuarios</span>
+                            <span id="detail-usuarios" class="info-value">—</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Sedes</span>
+                            <span id="detail-sedes" class="info-value">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Subscription -->
+                <div class="tab-content" id="tab-subscription">
+                    <div class="field">
+                        <label>Plan</label>
+                        <select id="plan-select"></select>
+                    </div>
+                    <div class="field">
+                        <label>Precio Pactado</label>
+                        <input type="number" id="precio-input" step="0.01" min="0" placeholder="0.00">
+                    </div>
+                    <div class="field">
+                        <label>Ciclo</label>
+                        <select id="ciclo-select">
+                            <option value="mensual">Mensual</option>
+                            <option value="anual">Anual</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Notas</label>
+                        <textarea id="notas-input" rows="3" placeholder="Notas internas..."></textarea>
+                    </div>
+
+                    <div class="subscription-info">
+                        <div class="info-row">
+                            <span class="info-label">Renovación</span>
+                            <span id="detail-renovacion" class="info-value">—</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Estado</span>
+                            <span id="detail-estado" class="info-value">—</span>
+                        </div>
+                    </div>
+
+                    <div class="action-group">
+                        <button id="save-subscription-btn" class="btn btn-primary btn-block">Guardar</button>
+                        <button id="suspend-btn" class="btn btn-danger btn-block">Suspender</button>
+                        <button id="activate-btn" class="btn btn-success btn-block">Activar</button>
+                    </div>
+                </div>
+
+                <!-- Tab: Consumption -->
+                <div class="tab-content" id="tab-consumption">
+                    <div class="consumption-box">
+                        <div class="consumption-label">Consultas IA este mes</div>
+                        <div id="consumption-bar" class="consumption-bar">
+                            <div class="consumption-fill"></div>
+                        </div>
+                        <div class="consumption-text" id="consumption-text">—</div>
+                    </div>
+                    <div id="consumption-chart" class="consumption-chart"></div>
+                </div>
+
+                <!-- Tab: Add-ons -->
+                <div class="tab-content" id="tab-addons">
+                    <div id="addons-list" class="addons-list"></div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="sa-toast"></div>
+
+    <!-- Modal de confirmación destructiva -->
+    <div id="sa-modal" class="modal-overlay" style="display:none">
+        <div class="modal">
+            <div class="modal-title" id="sa-modal-title">Confirmar acción</div>
+            <p id="sa-modal-body" style="color:var(--ink-2);font-size:14px;margin-bottom:4px"></p>
+            <div class="modal-actions">
+                <button class="btn btn-sm btn-ghost" id="sa-modal-cancel">Cancelar</button>
+                <button class="btn btn-sm btn-danger" id="sa-modal-confirm">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/super-admin.js"></script>
+</body>
+</html>

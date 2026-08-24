@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uvicorn backend.main:app*)",
+      "Bash(python -m pytest*)",
+      "Bash(python scripts/*.py*)",
+      "Bash(git status)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(.venv/Scripts/python.exe -m alembic heads)",
+      "Bash(git checkout *)",
+      "Bash(curl -s http://localhost:8000/api/auth/me)",
+      "Bash(curl -s -X POST http://localhost:8000/api/auth/login -H 'Content-Type: application/json' -d '{\"username\": \"leo_ventas\", \"password\": \"Ventas123!\"}')",
+      "Bash(python -m json.tool)",
+      "Bash(git pull *)",
+      "Bash(xargs git *)",
+      "Bash(git push *)"
+    ]
+  }
+}

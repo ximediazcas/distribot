@@ -1,0 +1,76 @@
+{
+  "_industria": "distribuidora",
+  "_casos_de_uso": [
+    "Distribuidora de consumo masivo (bebidas, snacks, limpieza)",
+    "Distribuidora de alimentos con rutas de reparto",
+    "Mayorista con múltiples líneas de producto y sedes"
+  ],
+  "_comentario": "Template distribuidora — columnas típicas de Perú. Las distribuidoras suelen manejar volúmenes altos con Excel estructurado. Sin lotes (a menos que sean productos con vencimiento controlado — en ese caso usar template farmacia como base).",
+
+  "tenant_id": "TENANT_ID_AQUI",
+  "api_key":   "dbk_XXXXXXXXXXXXXXXXXXXX",
+  "api_url":   "https://distribot.onrender.com",
+  "interval_minutes": 10,
+  "_interval_comentario": "10 min: balance entre carga y frescura del dato. Distribuidoras con rutas de reparto activas pueden bajar a 5.",
+
+  "connector": {
+    "type":      "excel",
+    "path":      "C:/Distribuidora/Inventario.xlsx",
+    "_path_dinamico": "C:/Distribuidora/stock_%d.%m.%y.xlsx",
+    "_path_glob":    "C:/Distribuidora/INV_*.xlsx",
+    "skip_rows": 0,
+    "_skip_rows_comentario": "La mayoría de distribuidoras tienen encabezado en fila 1. Si exportan desde SAP/ERP pueden tener 2-3 filas de cabecera → ajustar a 2 o 3."
+  },
+
+  "tablas": {
+
+    "stock": {
+      "_comentario": "Maestro de SKUs. 'LINEA' o 'MARCA' suele ser la categoría en distribuidoras de consumo masivo.",
+      "hoja": "STOCK",
+      "_hoja_alternativas": "Otros nombres: 'Inventario', 'Maestro_SKU', 'Productos', 'KARDEX', 'Saldos'",
+      "modo": "replace",
+      "mapping": {
+        "CÓD.PROD|SKU|CODIGO|COD_PROD|EAN":            "producto_id",
+        "PRODUCTO|DESCRIPCION|NOMBRE|DESC_PROD":        "nombre",
+        "LINEA|MARCA|CATEGORIA|FAMILIA|GRUPO":          "categoria",
+        "STK.ACTUAL|STOCK|CANTIDAD|SALDO|EXISTENCIA":   "cantidad",
+        "P.COMPRA|COSTO|COSTO_UNIT|P.COST":            "precio_compra",
+        "P.VENTA|P.DIST|PRECIO|P.CLIENT|TARIFA":       "precio_venta",
+        "UND|UNIDAD|PRESENTAC|CAJA/PACK/UND":          "unidad"
+      }
+    },
+
+    "entradas": {
+      "_comentario": "Recepciones de mercadería. 'referencia' = N° Orden de Compra o Guía de Remisión.",
+      "hoja": "ENTRADAS",
+      "_hoja_alternativas": "Otros nombres: 'Recepciones', 'Compras', 'Ingresos_Alm', 'OC_Recibidas'",
+      "modo": "append",
+      "mapping": {
+        "FECHA_ING|FECHA|F.RECEP|F.INGRESO":           "fecha",
+        "CÓD.PROD|SKU|CODIGO|COD_PROD":                "producto_id",
+        "PRODUCTO|DESCRIPCION|NOMBRE":                  "nombre",
+        "UNIDADES|CANTIDAD|CANT|QTY":                  "cantidad",
+        "COSTO_UNIT|P.UNIT|C.UNIT|PRECIO_UNIT":        "precio_unit",
+        "PROVEEDOR|FABRICANTE|IMPORTADOR|MARCA_PROV":  "proveedor",
+        "ORDEN_COMPRA|OC|FACTURA|GUIA|NRO_OC|NRO_GR": "referencia"
+      }
+    },
+
+    "salidas": {
+      "_comentario": "Despachos a clientes. 'referencia' = N° Pedido o Guía de Remisión de salida.",
+      "hoja": "SALIDAS",
+      "_hoja_alternativas": "Otros nombres: 'Despachos', 'Ventas', 'Pedidos_Atend', 'Guias_Emitidas'",
+      "modo": "append",
+      "mapping": {
+        "FECHA_SLD|FECHA|F.DESP|F.SALIDA":             "fecha",
+        "CÓD.PROD|SKU|CODIGO":                         "producto_id",
+        "PRODUCTO|DESCRIPCION|NOMBRE":                  "nombre",
+        "UNIDADES|CANTIDAD|CANT|QTY":                  "cantidad",
+        "P.DIST|P.UNIT|PRECIO_UNIT|TARIFA":            "precio_unit",
+        "CLIENTE|RAZON_SOCIAL|NOMBRE_CLI|TIENDA":      "cliente",
+        "PEDIDO|NRO_PEDIDO|GUIA|NRO_GR|NRO_DOC":      "referencia"
+      }
+    }
+
+  }
+}

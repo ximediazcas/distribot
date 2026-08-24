@@ -1,0 +1,90 @@
+{
+  "_industria": "farmacia",
+  "_casos_de_uso": [
+    "Botica independiente con Excel propio",
+    "Cadena pequeña (2-5 locales) con hoja compartida por sede",
+    "Farmacia que migra de cuaderno a sistema digital"
+  ],
+  "_comentario": "Template farmacia — columnas típicas de Perú. Farmacias suelen tener 1 fila de logo/título antes del encabezado → skip_rows:1. Lotes OBLIGATORIOS por Ley 29459 (DIGEMID exige trazabilidad de lotes y vencimientos).",
+
+  "tenant_id": "TENANT_ID_AQUI",
+  "api_key":   "dbk_XXXXXXXXXXXXXXXXXXXX",
+  "api_url":   "https://distribot.onrender.com",
+  "interval_minutes": 5,
+  "_interval_comentario": "5 min: farmacias con alta rotación. Si es botica pequeña con poco movimiento, subir a 15.",
+
+  "connector": {
+    "type":      "excel",
+    "path":      "C:/Farmacia/Inventario.xlsx",
+    "_path_alternativo": "C:/Farmacia/stock_*.xlsx",
+    "skip_rows": 1,
+    "_skip_rows_comentario": "La mayoría de farmacias tienen logo o título en fila 1. Si el encabezado está en fila 1, cambiar a 0."
+  },
+
+  "tablas": {
+
+    "stock": {
+      "_comentario": "Kardex de productos — reemplaza completo en cada sync. Columnas más comunes en farmacias peruanas.",
+      "hoja": "STOCK",
+      "_hoja_alternativas": "Otros nombres frecuentes: 'Inventario', 'Kardex', 'Productos', 'MAESTRO'",
+      "modo": "replace",
+      "skip_rows": 1,
+      "mapping": {
+        "CODIGO|COD_PROD|COD|SKU|REGISTRO":            "producto_id",
+        "DESCRIPCION|MEDICAMENTO|PRODUCTO|NOMBRE":     "nombre",
+        "CATEGORIA|TIPO|GRUPO|FAMILIA|LINEA":          "categoria",
+        "STOCK|CANT|CANTIDAD|UNID_DISP|EXISTENCIA":    "cantidad",
+        "P.COMPRA|COSTO|P.COST|PRECIO_COMPRA":        "precio_compra",
+        "P.VENTA|PRECIO|P.VENTA_UNIT|PRECIO_VENTA":   "precio_venta",
+        "UM|UNIDAD|UND|PRESENTACION|FRASCO/CAJA/UND": "unidad"
+      }
+    },
+
+    "entradas": {
+      "_comentario": "Compras a laboratorios/distribuidoras. Campo 'referencia' = N° Guía o Factura del proveedor (dedup).",
+      "hoja": "ENTRADAS",
+      "_hoja_alternativas": "Otros nombres: 'Compras', 'Ingresos', 'Recepciones', 'KARDEX_ING'",
+      "modo": "append",
+      "mapping": {
+        "FECHA|FECHA_ING|F.INGRESO":                       "fecha",
+        "CODIGO|COD_PROD|COD|SKU":                         "producto_id",
+        "DESCRIPCION|MEDICAMENTO|PRODUCTO":                "nombre",
+        "CANT|CANTIDAD|UNIDADES|UNID_ING":                 "cantidad",
+        "P.UNIT|P.COMPRA|COSTO_UNIT|PRECIO_UNIT":         "precio_unit",
+        "PROVEEDOR|LABORATORIO|DISTRIBUIDOR|DROGUERIA":    "proveedor",
+        "FACTURA|GUIA|NRO_DOC|NRO_FACT|N_GUIA|REFERENCIA":"referencia"
+      }
+    },
+
+    "salidas": {
+      "_comentario": "Ventas al mostrador. Campo 'referencia' = N° Boleta/Ticket (dedup). 'cliente' puede ser 'VARIOS' si no se registra.",
+      "hoja": "SALIDAS",
+      "_hoja_alternativas": "Otros nombres: 'Ventas', 'Despachos', 'KARDEX_SAL'",
+      "modo": "append",
+      "mapping": {
+        "FECHA|FECHA_VTA|F.VENTA":                         "fecha",
+        "CODIGO|COD_PROD|COD":                             "producto_id",
+        "DESCRIPCION|MEDICAMENTO|PRODUCTO":                "nombre",
+        "CANT|CANTIDAD|UNID_VTA":                          "cantidad",
+        "P.VENTA|P.UNIT|PRECIO_UNIT|TARIFA":              "precio_unit",
+        "PACIENTE|CLIENTE|COMPRADOR|DNI_PACIENTE":         "cliente",
+        "BOLETA|TICKET|NRO_VENTA|NRO_BOLETA|REFERENCIA":  "referencia"
+      }
+    },
+
+    "lotes": {
+      "_comentario": "OBLIGATORIO en farmacias — DIGEMID exige control de lotes. Alertas de vencimiento < 90 días activas en DistriBot.",
+      "hoja": "LOTES",
+      "_hoja_alternativas": "Otros nombres: 'Vencimientos', 'Control_Lotes', 'LOTES_VENC', 'Vencim'",
+      "modo": "append",
+      "mapping": {
+        "CODIGO|COD_PROD|COD|SKU":                         "producto_id",
+        "DESCRIPCION|MEDICAMENTO|PRODUCTO":                "nombre",
+        "LOTE|NRO_LOTE|N_LOTE|COD_LOTE|BATCH":           "lote_codigo",
+        "CANT|CANTIDAD|UNIDADES_LOTE":                     "cantidad",
+        "VENCIMIENTO|FCH_VENC|F.VENC|FECHA_VENC|EXPIRA":  "fecha_venc"
+      }
+    }
+
+  }
+}

@@ -1,0 +1,143 @@
+==============================================================
+  DISTRIBOT — TEMPLATE FARMACIA
+  Guía de instalación para técnicos
+==============================================================
+
+TIEMPO ESTIMADO DE INSTALACIÓN: 15-20 minutos
+
+
+--------------------------------------------------------------
+PASO 1 — ELEGIR EL TIPO DE CONECTOR
+--------------------------------------------------------------
+
+¿El cliente usa Excel?   → Usar config.excel.json
+¿El cliente usa Farmawin/Sisfarma/MedSoft con BD MySQL?
+                         → Usar config.mysql.json
+
+Copia el archivo elegido como "config.json" en la carpeta
+del agente DistriBot.
+
+
+--------------------------------------------------------------
+PASO 2 — IDENTIFICAR LAS HOJAS DEL EXCEL DEL CLIENTE
+--------------------------------------------------------------
+
+Abrir el Excel del cliente y buscar las pestañas (hojas):
+
+  STOCK    → Buscar: "STOCK", "Inventario", "Kardex", "Productos", "MAESTRO"
+  ENTRADAS → Buscar: "ENTRADAS", "Compras", "Ingresos", "Recepciones"
+  SALIDAS  → Buscar: "SALIDAS", "Ventas", "Despachos"
+  LOTES    → Buscar: "LOTES", "Vencimientos", "Control_Lotes", "Vencim"
+             *** LOTES ES OBLIGATORIO EN FARMACIAS (Ley 29459 DIGEMID) ***
+
+Si los nombres son diferentes, actualizar el campo "hoja" en config.json.
+
+TRUCO: Fijarse en la fila 1 del Excel.
+  - Si la fila 1 tiene el LOGO o NOMBRE de la farmacia → skip_rows: 1
+  - Si la fila 1 tiene directamente los títulos (CODIGO, DESCRIPCION...)
+    → skip_rows: 0
+
+
+--------------------------------------------------------------
+PASO 3 — VERIFICAR EL MAPPING DE COLUMNAS
+--------------------------------------------------------------
+
+Abrir la hoja STOCK del Excel. Los títulos de columna pueden ser:
+  CODIGO, COD_PROD, SKU, REGISTRO, CÓD      → mapea a producto_id
+  DESCRIPCION, MEDICAMENTO, PRODUCTO, NOMBRE → mapea a nombre
+  STOCK, CANT, CANTIDAD, UNID_DISP           → mapea a cantidad
+  P.COMPRA, COSTO, PRECIO_COMPRA             → mapea a precio_compra
+  P.VENTA, PRECIO, PRECIO_VENTA              → mapea a precio_venta
+  UM, UNIDAD, PRESENTACION                   → mapea a unidad
+
+Si el nombre exacto de la columna no está en los aliases del config,
+AGREGAR el nombre real con | al mapping. Ejemplo:
+  Antes: "CODIGO|COD_PROD|COD|SKU":  "producto_id"
+  Después: "CODIGO|COD_PROD|COD|SKU|REGISTRO_SANITARIO": "producto_id"
+
+CAMPOS MÍNIMOS REQUERIDOS:
+  stock:    producto_id, nombre, cantidad     (precio y unidad: opcionales)
+  entradas: fecha, producto_id, cantidad, referencia
+  salidas:  fecha, producto_id, cantidad, referencia
+  lotes:    producto_id, lote_codigo, cantidad, fecha_venc  ← TODOS obligatorios
+
+CAMPOS OPCIONALES (si no existen en el Excel, borrar esa línea del mapping):
+  stock:    categoria, precio_compra, precio_venta, unidad
+  entradas: nombre, precio_unit, proveedor
+  salidas:  nombre, precio_unit, cliente
+
+
+--------------------------------------------------------------
+PASO 4 — CONFIGURAR CREDENCIALES
+--------------------------------------------------------------
+
+En config.json, rellenar:
+  "tenant_id"  → ID del cliente en DistriBot (preguntar al administrador)
+  "api_key"    → Clave API del cliente (preguntar al administrador)
+  "path"       → Ruta completa al Excel (usar / no \)
+                 Ejemplo: "C:/Farmacia/Inventario.xlsx"
+
+IMPORTANTE - Rutas de archivo en Windows:
+  ✓ Correcto:  "C:/Farmacia/Inventario.xlsx"
+  ✓ Correcto:  "C:\\Farmacia\\Inventario.xlsx"
+  ✗ Incorrecto: "C:\Farmacia\Inventario.xlsx"  ← la \ simple rompe el JSON
+
+
+--------------------------------------------------------------
+ERRORES COMUNES Y SOLUCIONES
+--------------------------------------------------------------
+
+ERROR: "Hoja 'STOCK' no encontrada"
+  CAUSA:  El nombre de la hoja en config.json no coincide con el Excel
+  FIX:    Abrir el Excel, ver el nombre exacto de la pestaña,
+          actualizar "hoja": "NOMBRE_EXACTO" en config.json
+
+ERROR: "Columna 'CODIGO' no encontrada en el mapping"
+  CAUSA:  La columna del Excel tiene un nombre diferente al esperado
+  FIX:    Abrir el Excel, copiar el nombre EXACTO de la columna
+          (cuidado con espacios al inicio/fin y tildes),
+          agregarlo como alias en el mapping
+
+ERROR: "fecha_venc formato incorrecto"
+  CAUSA:  El Excel tiene fechas en formato DD/MM/AAAA o texto
+  FIX:    Verificar que la columna de vencimiento en Excel tenga
+          formato Fecha (no texto). En Excel: seleccionar columna
+          → Formato de celdas → Fecha → DD/MM/AAAA
+
+ERROR: "referencia duplicada — registro omitido"
+  CAUSA:  Normal. El agente deduplica por N° de factura/boleta.
+  FIX:    No es un error, es el funcionamiento correcto.
+
+ERROR: "skip_rows incorrecto — encabezado no detectado"
+  CAUSA:  El número de filas a saltar es incorrecto
+  FIX:    Contar cuántas filas hay ANTES de los títulos de columna.
+          Fila 1 = logo → skip_rows: 1
+          Filas 1 y 2 = logo + título → skip_rows: 2
+
+ERROR (MySQL): "Access denied for user 'distribot_reader'"
+  CAUSA:  El usuario MySQL no tiene permisos o no existe
+  FIX:    Ejecutar en MySQL como root:
+          CREATE USER 'distribot_reader'@'localhost' IDENTIFIED BY 'contraseña';
+          GRANT SELECT ON farmawin_db.* TO 'distribot_reader'@'localhost';
+          FLUSH PRIVILEGES;
+
+
+--------------------------------------------------------------
+VERIFICACIÓN FINAL
+--------------------------------------------------------------
+
+Ejecutar el agente manualmente una vez:
+  distribot-agent.exe --config config.json --dry-run
+
+Verificar en la consola:
+  ✓ "Conectado al archivo: Inventario.xlsx"
+  ✓ "Hoja STOCK: 150 filas leídas"
+  ✓ "Hoja LOTES: 80 filas leídas"
+  ✓ "Sync completado — sin errores"
+
+Si todo está OK, iniciar el agente en modo daemon:
+  distribot-agent.exe --config config.json
+
+==============================================================
+  Soporte: contactar al equipo DistriBot
+==============================================================

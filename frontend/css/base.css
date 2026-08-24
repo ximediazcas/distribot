@@ -1,0 +1,196 @@
+/* ═══════════════════════════════════════════════
+   DISTRIBOT — BASE · Paper Edition (tema claro único)
+   Fuente de verdad de tokens: tokens.css
+═══════════════════════════════════════════════ */
+
+@import './tokens.css';
+@import './components.css';
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Alias legacy → paleta papel ─────────────────
+   Mantienen sobre el sistema nuevo a las páginas que
+   todavía usan los nombres viejos. Elimina un alias
+   solo cuando ningún archivo lo referencie ya. */
+:root {
+  --bg:          var(--paper);
+  --bg2:         var(--paper-2);
+  --bg-3:        var(--paper-3);
+  --surface:     var(--paper-card);
+  --surface2:    var(--paper-3);
+  --border:      var(--line);
+  --border-strong: var(--line-strong);
+  --border2:     var(--line-strong);
+
+  --green:       var(--ok);
+  --green-dim:   var(--ok-wash);
+  --green-glow:  var(--ok-wash);
+  --red:         var(--warn);
+  --red-dim:     var(--warn-wash);
+  --yellow:      var(--amber-deep);
+  --yellow-dim:  var(--amber-wash);
+  --blue:        var(--info);
+
+  --text:        var(--ink);
+  --text-dim:    var(--ink-2);
+  --text-muted:  var(--ink-mute);
+
+  --grid-color:  rgba(11,31,58,.05);
+
+  --sidebar-w:   224px;
+  --topbar-h:    56px;
+  --radius:      var(--r);
+
+  --font-ui:     var(--font-body);
+  --font-head:   var(--font-display);
+  --font-brand:  var(--font-serif);
+}
+
+/* ── Base ──────────────────────────────────── */
+html, body {
+  height: 100%;
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; border: 2px solid var(--paper); }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-faint); }
+
+/* ── Formulario ────────────────────────────── */
+.field { margin-bottom: 18px; }
+
+label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 7px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--paper-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+input::placeholder, textarea::placeholder { color: var(--ink-faint); }
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(11,31,58,.08);
+}
+
+/* ── Botones ───────────────────────────────── */
+/* .btn, .btn-primary, .btn-ghost, .btn-sm vienen de components.css */
+button { font-family: var(--font-body); }
+.btn-block { width: 100%; }
+
+.btn-danger {
+  background: var(--warn-wash);
+  color: var(--warn);
+  border: 1px solid rgba(196,57,47,.3);
+}
+.btn-danger:hover {
+  background: rgba(196,57,47,.16);
+  border-color: var(--warn);
+}
+
+/* ── Badges (aliases semánticos) ───────────── */
+.badge-green  { background: var(--ok-wash);   color: var(--ok);         border: 1px solid rgba(31,122,69,.25); }
+.badge-red    { background: var(--warn-wash);  color: var(--warn);       border: 1px solid rgba(196,57,47,.25); }
+.badge-yellow { background: var(--amber-wash); color: var(--amber-deep); border: 1px solid rgba(244,163,64,.3); }
+
+/* ── Error box ─────────────────────────────── */
+.error-box {
+  background: var(--warn-wash);
+  border: 1px solid rgba(196,57,47,.3);
+  color: var(--warn);
+  border-radius: var(--r);
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-top: 14px;
+  display: none;
+  letter-spacing: .2px;
+}
+.error-box.show { display: block; }
+
+/* ── Toast ─────────────────────────────────── */
+#toast {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  z-index: 300;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 13px;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(80px);
+  opacity: 0;
+  transition: transform .35s var(--ease-out), opacity .3s;
+}
+#toast.show { transform: translateY(0); opacity: 1; }
+#toast strong { color: var(--amber); }
+
+/* ── Spinner ───────────────────────────────── */
+.spinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--amber-deep);
+  border-radius: 50%;
+  animation: spin .65s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Modal ─────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(11,31,58,.35);
+  backdrop-filter: blur(6px);
+  z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+/* .modal      → markup estatico (admin, super-admin, entradas, salidas)
+   .modal-box  → caja que genera createModal() en js/dashboard/shared/modal.js */
+.modal,
+.modal-box {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 28px 30px;
+  box-shadow: var(--shadow-xl);
+  max-height: 100%;
+  overflow-y: auto;
+}
+.modal { width: 100%; max-width: 440px; }
+/* createModal() recibe contenido que ya trae su propio max-width, asi que la
+   caja se ajusta al contenido en vez de forzar un ancho fijo. */
+.modal-box { min-width: 0; max-width: 100%; }
+.modal-title   { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 20px; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+
+/* ── Brand ─────────────────────────────────── */
+.brand-icon { line-height: 1; color: var(--ink-2); }
+.brand-name { font-family: var(--font-serif); color: var(--ink); letter-spacing: -.3px; }
+.brand-name em { color: var(--amber-deep); font-style: italic; }
+.brand-sub  { color: var(--ink-mute); letter-spacing: .4px; }

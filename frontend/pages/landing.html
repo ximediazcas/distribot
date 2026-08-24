@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DistriBot — Distribuir no debería ser tan complicado</title>
+  <meta name="description" content="Gestiona tu inventario, pedidos y facturas con un asistente IA en español. Hecho para distribuidoras peruanas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/landing.css" />
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav class="lp-nav" id="lp-nav">
+  <div class="nav-brand">
+    <span class="nav-icon">▦</span>
+    Distri<em>Bot</em>
+  </div>
+  <div class="nav-links">
+    <a href="#features">Funciones</a>
+    <a href="#demo">Demo</a>
+    <a href="#precios">Precios</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <a href="/login" class="nav-cta">Iniciar sesión <span>→</span></a>
+  <button class="nav-mobile-btn" aria-label="Menú">☰</button>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="inicio">
+  <div class="hero-left">
+    <span class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Hecho en Perú · Para distribuidoras peruanas
+    </span>
+
+    <h1 class="hero-title" id="heroTitle">
+      <span class="hi">Distribuir</span> no debería<br />
+      ser <span class="serif-it">tan complicado.</span>
+    </h1>
+
+    <p class="hero-sub">
+      DistriBot maneja tu inventario, pedidos, facturas y órdenes de compra.
+      Pregúntale en español de toda la vida y toma decisiones en segundos.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#demo" class="btn-primary">Ver demo gratis <span class="arrow">→</span></a>
+      <a href="#precios" class="btn-ghost">Ver precios</a>
+    </div>
+  </div>
+
+  <div class="hero-mockup">
+    <div class="mockup-frame">
+      <div class="mockup-bar">
+        <span class="mockup-dot r"></span>
+        <span class="mockup-dot y"></span>
+        <span class="mockup-dot g"></span>
+        <div class="mockup-url">distribot.pe / dashboard</div>
+      </div>
+      <div class="mockup-body">
+        <div class="mockup-sidebar">
+          <div class="mockup-sidebar-label">Operación</div>
+          <div class="mockup-nav-item active">◈ Chat IA</div>
+          <div class="mockup-nav-item">▤ Stock <span class="count">1,247</span></div>
+          <div class="mockup-nav-item">↓ Entradas</div>
+          <div class="mockup-nav-item">↑ Salidas</div>
+          <div class="mockup-sidebar-label" style="margin-top:8px">Análisis</div>
+          <div class="mockup-nav-item">◧ Reportes</div>
+          <div class="mockup-nav-item">⚐ Alertas</div>
+        </div>
+        <div class="mockup-content">
+          <div class="mockup-kpis">
+            <div class="mockup-kpi">
+              <div class="mockup-kpi-label">Stock total</div>
+              <div class="mockup-kpi-val">1,247</div>
+            </div>
+            <div class="mockup-kpi">
+              <div class="mockup-kpi-label">Entradas hoy</div>
+              <div class="mockup-kpi-val up">+48</div>
+            </div>
+            <div class="mockup-kpi">
+              <div class="mockup-kpi-label">Alertas</div>
+              <div class="mockup-kpi-val warn">3</div>
+            </div>
+          </div>
+          <div class="mockup-chat">
+            <div class="mockup-msg">
+              <div class="mockup-avatar">▦</div>
+              <div class="mockup-bubble">¡Hola Juan! Tu almacén está en orden. ¿Necesitas ver algo en particular?</div>
+            </div>
+            <div class="mockup-msg user">
+              <div class="mockup-avatar">JR</div>
+              <div class="mockup-bubble">¿Qué productos están bajo el mínimo?</div>
+            </div>
+            <div class="mockup-msg">
+              <div class="mockup-avatar">▦</div>
+              <div class="mockup-bubble"><strong>3 productos bajo el mínimo:</strong> Inca Kola 500ml (37/40), Agua San Luis (18/30), Sprite 1.5L (12/24)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ REFERENCIAS ══════════ -->
+<!-- Se llena desde GET /api/publico/landing con los clientes que autorizaron
+     aparecer. Arranca oculto y solo se revela si el endpoint trae nombres:
+     sin datos no hay bloque, nunca placeholders. -->
+<div class="marquee-wrap" id="referenciasWrap" hidden>
+  <div class="marquee-label">Confían en DistriBot</div>
+  <div class="marquee">
+    <div class="marquee-track" id="referenciasTrack"></div>
+  </div>
+</div>
+
+<!-- ══════════ FEATURES ══════════ -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Funcionalidades</span>
+      <h2 class="section-title">Todo lo que tu distribuidora<br />necesita <span class="serif-it">— y nada más.</span></h2>
+      <p class="section-sub">Diseñado para el día a día del mercado peruano. Sin curva de aprendizaje, sin Excel partido, sin contadores externos.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card reveal reveal-d1">
+        <div class="feature-icon">↺</div>
+        <div class="feature-title">Gestión completa</div>
+        <div class="feature-desc">Entradas, salidas, pedidos, facturas y órdenes de compra en un solo lugar. Control total en tiempo real.</div>
+        <div class="connector-pills">
+          <span class="connector-pill">Entradas</span>
+          <span class="connector-pill">Salidas</span>
+          <span class="connector-pill">Pedidos</span>
+          <span class="connector-pill">Facturas</span>
+          <span class="connector-pill">OC</span>
+        </div>
+      </div>
+      <div class="feature-card reveal reveal-d2">
+        <div class="feature-icon">◈</div>
+        <div class="feature-title">Chat con IA</div>
+        <div class="feature-desc">Pregunta en español natural: <em>"¿Cuánto Inca Kola me queda?"</em> y obtén respuestas instantáneas con datos reales.</div>
+      </div>
+      <div class="feature-card reveal reveal-d3">
+        <div class="feature-icon">⚐</div>
+        <div class="feature-title">Alertas inteligentes</div>
+        <div class="feature-desc">Nunca te quedes sin stock. DistriBot detecta automáticamente los productos por debajo del mínimo y te avisa por WhatsApp.</div>
+      </div>
+      <div class="feature-card reveal reveal-d1">
+        <div class="feature-icon">▤</div>
+        <div class="feature-title">Multi-sede</div>
+        <div class="feature-desc">Gestiona todas tus tiendas y almacenes desde un solo panel. Movimientos entre sedes en dos clics.</div>
+      </div>
+      <div class="feature-card reveal reveal-d2">
+        <div class="feature-icon">◧</div>
+        <div class="feature-title">Reportes instantáneos</div>
+        <div class="feature-desc">Reporte diario, mensual, top productos, margen, rotación. Exporta a Excel, CSV o PDF en un clic.</div>
+      </div>
+      <div class="feature-card reveal reveal-d3">
+        <div class="feature-icon">⛨</div>
+        <div class="feature-title">Tus datos, protegidos</div>
+        <div class="feature-desc">Cada distribuidora con datos aislados, acceso por roles, sesiones seguras y respaldo automático en la nube.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ STATS ══════════ -->
+<section class="stats-section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-label">En números</span>
+      <h2 class="section-title">Resultados <span class="serif-it">concretos.</span></h2>
+    </div>
+    <div class="stats-grid">
+      <!-- Las dos primeras tarjetas se pintan con datos reales del endpoint
+           público. Ocultas por defecto: si el valor es 0 o el fetch falla, no
+           se muestran y la grilla queda con las dos tarjetas fijas. -->
+      <div class="stat-card reveal reveal-d1" id="statDistribuidoras" hidden>
+        <div><span class="stat-number" data-target="0">0</span></div>
+        <div class="stat-label">Distribuidoras activas</div>
+      </div>
+      <div class="stat-card accented reveal reveal-d2" id="statProductos" hidden>
+        <div><span class="stat-number" data-target="0">0</span></div>
+        <div class="stat-label">Productos monitoreados</div>
+      </div>
+      <div class="stat-card reveal reveal-d3">
+        <div><span class="stat-suffix" style="font-size:clamp(28px,3.5vw,40px)">&lt;</span><span class="stat-number" data-target="3">0</span><span class="stat-suffix">seg</span></div>
+        <div class="stat-label">Respuesta del chat IA</div>
+      </div>
+      <div class="stat-card accented reveal reveal-d4">
+        <div><span class="stat-number" data-target="100">0</span><span class="stat-suffix">%</span></div>
+        <div class="stat-label">En español peruano</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ HOW IT WORKS ══════════ -->
+<section class="how-section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-label">Cómo funciona</span>
+      <h2 class="section-title">Tres pasos para <span class="serif-it">empezar.</span></h2>
+      <p class="section-sub">Sin instalaciones complicadas, sin conocimientos técnicos. Lo configuramos contigo en menos de una hora.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal reveal-d1">
+        <div class="step-num">01</div>
+        <span class="step-arrow">→</span>
+        <div class="step-title">Configura tu cuenta</div>
+        <div class="step-desc">Crea tu cuenta, registra productos, sedes y usuarios. Migramos tu inventario inicial desde Excel o tu sistema anterior.</div>
+      </div>
+      <div class="step reveal reveal-d2">
+        <div class="step-num">02</div>
+        <span class="step-arrow">→</span>
+        <div class="step-title">Pregúntale a la IA</div>
+        <div class="step-desc">Escribe en español: <em>"¿Cuánto stock de Pepsi tengo?"</em> o <em>"¿Qué debo reponer?"</em> Recibe respuestas precisas con datos en vivo.</div>
+      </div>
+      <div class="step reveal reveal-d3">
+        <div class="step-num">03</div>
+        <div class="step-title">Toma decisiones</div>
+        <div class="step-desc">Con alertas automáticas, reportes y análisis histórico, decide qué comprar, qué vender y a qué precio — con confianza.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DEMO ══════════ -->
+<section class="demo-section" id="demo">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Demo interactivo</span>
+      <h2 class="section-title">Pruébalo <span class="serif-it">ahora mismo.</span></h2>
+      <p class="section-sub">Haz clic en una pregunta y ve cómo DistriBot responde con datos reales de un inventario de ejemplo.</p>
+    </div>
+
+    <div class="demo-wrap reveal">
+      <div class="demo-questions">
+        <div class="demo-q-label">Preguntas de ejemplo</div>
+        <button class="demo-btn active" data-q="stock">
+          <span class="demo-btn-icon">📦</span>
+          <span>¿Cuánto stock de Inca Kola tengo?</span>
+          <span class="demo-btn-arrow">→</span>
+        </button>
+        <button class="demo-btn" data-q="alertas">
+          <span class="demo-btn-icon">⚐</span>
+          <span>¿Qué productos están bajo el mínimo?</span>
+          <span class="demo-btn-arrow">→</span>
+        </button>
+        <button class="demo-btn" data-q="ventas">
+          <span class="demo-btn-icon">📈</span>
+          <span>¿Cuánto vendí esta semana?</span>
+          <span class="demo-btn-arrow">→</span>
+        </button>
+        <button class="demo-btn" data-q="top">
+          <span class="demo-btn-icon">★</span>
+          <span>¿Cuál es mi producto más vendido?</span>
+          <span class="demo-btn-arrow">→</span>
+        </button>
+      </div>
+
+      <div class="demo-chat">
+        <div class="demo-chat-bar">
+          <div class="demo-chat-icon">▦</div>
+          <div>
+            <div class="demo-chat-title">DistriBot</div>
+            <div class="demo-chat-sub">Asistente · en línea</div>
+          </div>
+          <span class="demo-chat-status"></span>
+        </div>
+        <div class="demo-messages" id="demoMessages">
+          <div class="demo-msg bot">
+            <div class="demo-msg-avatar">▦</div>
+            <div class="demo-msg-bubble">¡Hola! Soy <strong>DistriBot</strong>. Haz clic en una pregunta para ver cómo funciono con datos en vivo.</div>
+          </div>
+        </div>
+        <div class="demo-typing-wrap" id="demoTyping">
+          <div class="demo-msg-avatar" style="background:var(--ink);color:var(--amber)">▦</div>
+          <div class="demo-typing"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PRICING ══════════ -->
+<section class="pricing-section" id="precios">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-label">Precios</span>
+      <h2 class="section-title">Claros, <span class="serif-it">sin sorpresas.</span></h2>
+      <p class="section-sub">Sin contratos ni letras chicas. Cancela cuando quieras. Si eres distribuidor pequeño con presupuesto ajustado, <a href="https://wa.me/51999999999" style="color:var(--amber-deep);font-weight:600;border-bottom:1px solid currentColor">conversemos por WhatsApp</a> — tenemos descuentos hasta de 30%.</p>
+    </div>
+
+    <div class="install-banner reveal">
+      <div class="install-banner-head">
+        <div class="install-banner-intro">
+          <div class="install-icon">🚀</div>
+          <div>
+            <div class="install-title">Migración de datos · <strong>S/ 300</strong> pago único</div>
+            <div class="install-sub">Nos llevamos tu Excel, CSV o sistema anterior y lo dejamos adentro, limpio y ordenado. Incluye configuración del sistema, carga del historial completo, 1 hora de capacitación y 7 días de soporte. Aplica a cualquier plan y se paga una sola vez.</div>
+          </div>
+        </div>
+        <a href="https://wa.me/51999999999" class="install-cta">Agendar migración →</a>
+      </div>
+    </div>
+    <div class="pricing-trial">
+      <span class="pricing-trial-text">✓ 14 días de prueba gratis en cualquier plan · Sin tarjeta de crédito</span>
+    </div>
+
+    <div class="pricing-toggle-wrap reveal">
+      <span class="pricing-toggle-label active" id="label-mensual">Mensual</span>
+      <div class="toggle-switch" id="pricingToggle">
+        <div class="toggle-knob"></div>
+      </div>
+      <span class="pricing-toggle-label" id="label-anual">Anual</span>
+      <span class="annual-badge" id="annualBadge">↓ Ahorra 20%</span>
+    </div>
+
+    <div class="pricing-igv reveal">
+      <span class="pricing-igv-tag">IGV incluido</span>
+      <span class="pricing-igv-text">Todos los precios ya incluyen el IGV del 18%. Si ves <strong>S/ 179</strong>, pagas <strong>S/ 179</strong>.</span>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Ruta de entrada: una tarjeta con dos caras, ambas escritas en el HTML.
+           En modalidad mensual se vende Starter (S/ 179, máximo 3 meses); en
+           anual se vende DESPEGUE 12 (S/ 275 parejos, 12 meses prepagados).
+           Starter no tiene precio anual — un plan que dura 3 meses no puede
+           tener contrato de 12 — así que el toggle intercambia el producto, no
+           el número. El JS solo alterna `hidden`: los precios son estáticos. -->
+      <div class="pricing-card pricing-card-entrada reveal reveal-d1">
+        <div class="plan-variant" data-variante="mensual">
+          <div class="pricing-entry-badge">Plan de entrada · hasta 3 meses</div>
+          <div class="pricing-plan">Starter</div>
+          <div class="pricing-price">
+            <span class="pricing-currency">S/</span>
+            <span class="pricing-amount" data-plan="starter" data-monthly="179">179</span>
+          </div>
+          <div class="pricing-period">/mes · facturación mensual</div>
+          <div class="pricing-savings"></div>
+          <div class="pricing-desc">Tus primeros 3 meses ordenando el almacén. Después das el salto a Comercial.</div>
+          <ul class="pricing-features">
+            <li>1 sede / almacén</li>
+            <li>2 usuarios</li>
+            <li>1 agente IA · 200 consultas / mes</li>
+            <li>SUNAT incluido · 100 comprobantes / mes</li>
+            <li>Stock, entradas y salidas en tiempo real</li>
+            <li>Alertas básicas</li>
+            <li>Reportes diario + mensual</li>
+            <li>Soporte por email · 48h</li>
+            <li class="upgrade-note">A los 3 meses continúas en Comercial, con tus datos y tu historial intactos</li>
+          </ul>
+          <button class="btn-pricing btn-pricing-ghost">Empezar gratis 14 días</button>
+        </div>
+
+        <div class="plan-variant" data-variante="anual" hidden>
+          <div class="pricing-entry-badge">Ruta de entrada · 12 meses prepagados</div>
+          <div class="pricing-plan">Despegue 12</div>
+          <div class="pricing-price">
+            <span class="pricing-currency">S/</span>
+            <span class="pricing-amount" data-plan-anual="despegue-12">275</span>
+          </div>
+          <div class="pricing-period">/mes · los 12 meses, sin variación</div>
+          <div class="pricing-savings">El mismo monto del mes 1 al mes 12</div>
+          <div class="pricing-desc">Toda la ruta de entrada pagada por adelantado: S/ 3,300 al año, sin salto de precio en el mes 4.</div>
+          <ul class="pricing-features">
+            <li>Meses 1 a 3 · límites de Starter: 1 sede, 2 usuarios, 200 consultas IA</li>
+            <li>Meses 4 a 12 · límites de Comercial: 2 sedes, 5 usuarios, 600 consultas IA</li>
+            <li>El cambio de tramo es automático y sin cargo</li>
+            <li>SUNAT incluido · 100 comprobantes / mes, 500 desde el mes 4</li>
+            <li>Pagas S/ 275 en el mes 1 y S/ 275 en el mes 12</li>
+            <li class="upgrade-note">El mismo año mes a mes cuesta S/ 4,128 — con Despegue 12 son S/ 3,300</li>
+          </ul>
+          <button class="btn-pricing btn-pricing-ghost">Empezar con Despegue 12</button>
+        </div>
+      </div>
+
+      <div class="pricing-card reveal reveal-d2">
+        <div class="pricing-plan">Comercial</div>
+        <div class="pricing-price">
+          <span class="pricing-currency">S/</span>
+          <span class="pricing-amount" data-plan="comercial" data-monthly="399" data-annual="319">399</span>
+        </div>
+        <div class="pricing-period">/mes · facturación <span data-period="comercial">mensual</span></div>
+        <div class="pricing-savings" data-savings="comercial"></div>
+        <div class="pricing-desc">Para distribuidoras con varias sedes y equipo de ventas.</div>
+        <ul class="pricing-features">
+          <li>2 sedes / almacenes</li>
+          <li>5 usuarios (logística + ventas)</li>
+          <li>2 agentes IA · 600 consultas / mes</li>
+          <li>SUNAT incluido · 500 comprobantes / mes</li>
+          <li>Migración de historial (Excel · CSV · MySQL)</li>
+          <li>Reportes avanzados</li>
+          <li>Audit log 30 días</li>
+          <li>Soporte prioritario · 24h</li>
+        </ul>
+        <button class="btn-pricing btn-pricing-ghost">Empezar con Comercial</button>
+      </div>
+
+      <div class="pricing-card popular reveal reveal-d3">
+        <div class="pricing-popular-badge">★ MÁS POPULAR</div>
+        <div class="pricing-plan">Professional</div>
+        <div class="pricing-price">
+          <span class="pricing-currency">S/</span>
+          <span class="pricing-amount" data-plan="professional" data-monthly="699" data-annual="559">699</span>
+        </div>
+        <div class="pricing-period">/mes · facturación <span data-period="professional">mensual</span></div>
+        <div class="pricing-savings" data-savings="professional"></div>
+        <div class="pricing-desc">Visión 360° para distribuidoras medianas. Panel gerencia y los 4 agentes IA incluidos.</div>
+        <ul class="pricing-features">
+          <li>5 sedes / almacenes</li>
+          <li>12 usuarios (todos los roles)</li>
+          <li>4 agentes IA · 2,000 consultas / mes</li>
+          <li>SUNAT incluido · 2,000 comprobantes / mes</li>
+          <li>Panel gerencia: KPIs, margen, top productos</li>
+          <li>Exportación Excel · CSV · PDF</li>
+          <li>Audit log 90 días</li>
+          <li>Soporte prioritario · 12h</li>
+        </ul>
+        <button class="btn-pricing btn-pricing-primary">Empezar con Professional</button>
+      </div>
+
+      <div class="pricing-card reveal reveal-d4">
+        <div class="pricing-plan">Empresarial</div>
+        <div class="pricing-price">
+          <span class="pricing-currency">S/</span>
+          <span class="pricing-amount" data-plan="empresarial" data-monthly="1299" data-annual="1039">1,299</span>
+        </div>
+        <div class="pricing-period">/mes · facturación <span data-period="empresarial">mensual</span></div>
+        <div class="pricing-savings" data-savings="empresarial"></div>
+        <div class="pricing-desc">Automatiza decisiones e integra sistemas a escala empresarial.</div>
+        <ul class="pricing-features">
+          <li>Multi-empresa · sedes y usuarios ilimitados</li>
+          <li>5 agentes IA + Orquestador Admin</li>
+          <li>5,000 consultas IA / mes · excedente por bloques de 500</li>
+          <li>SUNAT incluido · comprobantes <strong>ilimitados</strong></li>
+          <li>Dashboards ejecutivos (CEO view)</li>
+          <li>API REST + webhooks</li>
+          <li>Audit log ilimitado</li>
+          <li>Consultoría mensual + onboarding personalizado</li>
+          <li><a href="/sla">SLA</a> 99% · Soporte 4h, L&ndash;D 9:00&ndash;21:00 (WhatsApp + email)</li>
+        </ul>
+        <button class="btn-pricing btn-pricing-ghost">Hablar con ventas</button>
+      </div>
+    </div>
+
+    <!-- ── Comparativa ──────────────────────────────────────────────────────
+         Responde "¿qué me da Professional que no me da Comercial?" sin abrir
+         dos tarjetas. HTML estático a propósito: una landing que pinta sus
+         precios con JS se queda en blanco ante cualquier error y se indexa
+         peor. La sincronía con frontend/js/data/planes.js NO la garantiza el
+         runtime sino tests/frontend/landing-planes.test.js, que compara celda
+         por celda usando los atributos data-fila / data-plan de abajo. Si
+         mueves un número aquí y no allá (o al revés), el CI falla. -->
+    <div class="cmp reveal">
+      <div class="cmp-head">
+        <div class="cmp-title">Compara los planes <span class="serif-it">fila por fila.</span></div>
+        <p class="cmp-hint">En pantallas chicas la tabla se desliza de lado para mostrar los cuatro planes.</p>
+      </div>
+
+      <div class="cmp-scroll" tabindex="0" role="region" aria-label="Tabla comparativa de planes, desplazable horizontalmente">
+        <table class="cmp-table">
+          <caption class="cmp-caption">Límites y precios de los cuatro planes de DistriBot. Todos los montos están en soles (S/) e incluyen el IGV del 18%.</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="cmp-corner">Plan</th>
+              <th scope="col" class="cmp-plan" data-plan="starter">
+                Starter <span class="cmp-plan-note">hasta 3 meses</span>
+              </th>
+              <th scope="col" class="cmp-plan" data-plan="comercial">Comercial</th>
+              <th scope="col" class="cmp-plan is-ancla" data-plan="professional">
+                Professional <span class="cmp-plan-note">★ más popular</span>
+              </th>
+              <th scope="col" class="cmp-plan" data-plan="empresarial">Empresarial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-fila="precio-mensual">
+              <th scope="row">Precio mensual</th>
+              <td>S/ 179</td>
+              <td>S/ 399</td>
+              <td class="is-ancla">S/ 699</td>
+              <td>S/ 1,299</td>
+            </tr>
+            <tr data-fila="precio-anual">
+              <th scope="row">Precio anual (por mes)</th>
+              <td>Despegue 12 · S/ 275</td>
+              <td>S/ 319</td>
+              <td class="is-ancla">S/ 559</td>
+              <td>S/ 1,039</td>
+            </tr>
+            <tr data-fila="sedes">
+              <th scope="row">Sedes / almacenes</th>
+              <td>1</td>
+              <td>2</td>
+              <td class="is-ancla">5</td>
+              <td>Ilimitadas</td>
+            </tr>
+            <tr data-fila="usuarios">
+              <th scope="row">Usuarios</th>
+              <td>2</td>
+              <td>5</td>
+              <td class="is-ancla">12</td>
+              <td>Ilimitados</td>
+            </tr>
+            <tr data-fila="agentes-ia">
+              <th scope="row">Agentes IA</th>
+              <td>1 (Logístico)</td>
+              <td>2 (+Comercial)</td>
+              <td class="is-ancla">4 (todos)</td>
+              <td>5 (+Orquestador)</td>
+            </tr>
+            <tr data-fila="consultas-ia">
+              <th scope="row">Consultas IA / mes</th>
+              <td>200</td>
+              <td>600</td>
+              <td class="is-ancla">2,000</td>
+              <td>5,000</td>
+            </tr>
+            <tr data-fila="cpe-sunat">
+              <th scope="row">Comprobantes SUNAT / mes</th>
+              <td>100</td>
+              <td>500</td>
+              <td class="is-ancla">2,000</td>
+              <td>Ilimitado</td>
+            </tr>
+            <tr data-fila="audit-log">
+              <th scope="row">Audit log</th>
+              <td>7 días</td>
+              <td>30 días</td>
+              <td class="is-ancla">90 días</td>
+              <td>Ilimitado</td>
+            </tr>
+            <tr data-fila="soporte">
+              <th scope="row">Soporte</th>
+              <td>Email · 48h</td>
+              <td>Email · 24h</td>
+              <td class="is-ancla">Email prioritario · 12h</td>
+              <td>WhatsApp + email · 4h</td>
+            </tr>
+            <tr data-fila="uptime">
+              <th scope="row">Uptime comprometido</th>
+              <td>95%</td>
+              <td>95%</td>
+              <td class="is-ancla">97%</td>
+              <td>99%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="cmp-foot">
+        Los excedentes de consultas y comprobantes, las condiciones de uso y la política de
+        reembolsos se detallan en los <a href="/terminos">Términos y Condiciones</a>. El uptime
+        comprometido, los tiempos de soporte y las compensaciones aplicables constan en el
+        <a href="/sla">Acuerdo de Nivel de Servicio</a>.
+      </p>
+    </div>
+
+    <div class="addons-section reveal">
+      <div class="addons-title">¿Necesitas algo más? <span class="serif-it">Agrega solo lo que usas.</span></div>
+      <div class="addons-sub">Complementa tu plan sin cambiar de categoría. <strong>La facturación electrónica SUNAT ya viene incluida en todos los planes.</strong></div>
+      <div class="addons-grid">
+        <div class="addon-card">
+          <div class="addon-name">+500 consultas IA / mes</div>
+          <div class="addon-price">S/ 29</div>
+          <div class="addon-price-sub">/ mes</div>
+        </div>
+        <div class="addon-card">
+          <div class="addon-name">+1 sede adicional</div>
+          <div class="addon-price">S/ 39</div>
+          <div class="addon-price-sub">/ mes</div>
+        </div>
+        <div class="addon-card">
+          <div class="addon-name">+5 usuarios</div>
+          <div class="addon-price">S/ 25</div>
+          <div class="addon-price-sub">/ mes</div>
+        </div>
+        <div class="addon-card">
+          <div class="addon-name">Upgrade a Sonnet IA <span class="addon-tag">solo Professional</span></div>
+          <div class="addon-price">S/ 150</div>
+          <div class="addon-price-sub">/ mes</div>
+        </div>
+        <div class="addon-card">
+          <div class="addon-name">Google Sheets sync</div>
+          <div class="addon-price">S/ 50</div>
+          <div class="addon-price-sub">/ mes</div>
+        </div>
+        <div class="addon-card">
+          <div class="addon-name">Capacitación extra (1 hora)</div>
+          <div class="addon-price">S/ 80</div>
+          <div class="addon-price-sub">pago único</div>
+        </div>
+        <div class="addon-card">
+          <div class="addon-name">Comprobante SUNAT adicional</div>
+          <div class="addon-price">S/ 0.50</div>
+          <div class="addon-price-sub">c/u</div>
+        </div>
+      </div>
+      <div class="addons-cta">
+        ¿Tu negocio necesita algo específico? Armamos un plan a tu medida. <a href="https://wa.me/51999999999" target="_blank">Conversemos →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ VIDEO ══════════ -->
+<section class="video-section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-label">Demo en video</span>
+      <h2 class="section-title">Míralo <span class="serif-it">en acción.</span></h2>
+      <p class="section-sub">Desde el registro del inventario hasta el chat con IA — en menos de 3 minutos.</p>
+    </div>
+    <div class="video-wrap reveal" onclick="alert('Próximamente · video demo en producción')">
+      <button class="video-play-btn" aria-label="Reproducir">▶</button>
+      <div class="video-play-label">Ver demo · 3:24 min</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<section class="cta-section" id="contacto">
+  <div class="cta-inner">
+    <div class="reveal">
+      <h2 class="cta-title">¿Listo para que tu almacén<br />funcione <span class="serif-it">solo?</span></h2>
+      <p class="cta-sub">Configuración en menos de 30 minutos. 14 días gratis, sin tarjeta. Sin contrato.</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/51999999999" class="btn-cta-primary" target="_blank">Pedir demo por WhatsApp</a>
+        <a href="mailto:hola@distribot.pe" class="btn-cta-secondary">Enviar correo →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="container" style="padding:0">
+    <div class="footer-grid">
+      <div>
+        <div class="nav-brand">
+          <span class="nav-icon">▦</span>
+          Distri<em>Bot</em>
+        </div>
+        <p class="footer-tagline">Distribuir no debería ser tan complicado. Hecho en Perú para distribuidoras peruanas.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Producto</div>
+        <ul class="footer-links">
+          <li><a href="#features">Funciones</a></li>
+          <li><a href="#precios">Precios</a></li>
+          <li><a href="#demo">Demo</a></li>
+          <li><a href="/login">Ingresar</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contacto</div>
+        <ul class="footer-links">
+          <li><a href="https://wa.me/51999999999" target="_blank">WhatsApp</a></li>
+          <li><a href="mailto:hola@distribot.pe">hola@distribot.pe</a></li>
+          <li><a href="#contacto">Pedir demo</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <ul class="footer-links">
+          <li><a href="/terminos">Términos de uso</a></li>
+          <li><a href="/sla">SLA</a></li>
+          <li><a href="/privacidad">Privacidad</a></li>
+          <li><a href="/cookies">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DistriBot · Hecho en Perú 🇵🇪</span>
+      <span style="font-family:var(--font-mono);font-size:12px">v2.0 · paper edition</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Interactivity -->
+<script>
+(function(){
+  // Nav scroll
+  const nav = document.getElementById('lp-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 24);
+  });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('up'); });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Stat number counter
+  const counterIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting || e.target.dataset.counted) return;
+      e.target.dataset.counted = '1';
+      const target = +e.target.dataset.target;
+      const dur = 1500;
+      const start = performance.now();
+      const step = (t) => {
+        const p = Math.min(1, (t - start)/dur);
+        const eased = 1 - Math.pow(1-p, 3);
+        e.target.textContent = Math.floor(target * eased).toLocaleString();
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }, {threshold:.5});
+  document.querySelectorAll('.stat-number').forEach(el => counterIO.observe(el));
+
+  // Pricing toggle
+  const toggle = document.getElementById('pricingToggle');
+  const labelM = document.getElementById('label-mensual');
+  const labelA = document.getElementById('label-anual');
+  const badge = document.getElementById('annualBadge');
+  // El ahorro anual se deriva del propio data-monthly/data-annual de cada
+  // tarjeta: (mensual - anual) x 12. Antes era una tabla escrita a mano y se
+  // desincronizó de los precios reales al reempaquetar los planes.
+  const savings = {};
+  document.querySelectorAll('[data-plan]').forEach(el => {
+    const ahorro = (Number(el.dataset.monthly) - Number(el.dataset.annual)) * 12;
+    if (Number.isFinite(ahorro) && ahorro > 0) {
+      savings[el.dataset.plan] = 'Ahorras S/ ' + ahorro.toLocaleString('es-PE') + ' / año';
+    }
+  });
+
+  toggle.addEventListener('click', () => {
+    const annual = toggle.classList.toggle('annual');
+    labelM.classList.toggle('active', !annual);
+    labelA.classList.toggle('active', annual);
+    badge.classList.toggle('show', annual);
+    document.querySelectorAll('[data-plan]').forEach(el => {
+      const v = annual ? el.dataset.annual : el.dataset.monthly;
+      el.textContent = Number(v).toLocaleString();
+    });
+    document.querySelectorAll('[data-period]').forEach(el => el.textContent = annual ? 'anual' : 'mensual');
+    document.querySelectorAll('[data-savings]').forEach(el => {
+      el.textContent = annual ? (savings[el.dataset.savings] || '') : '';
+    });
+  });
+
+  // Demo interactive
+  const answers = {
+    stock: {
+      q: '¿Cuánto stock de Inca Kola tengo?',
+      a: '<strong>Inca Kola</strong> — stock actual:<table><tr><th>Presentación</th><th>Stock</th></tr><tr><td>500ml</td><td>37 unidades ⚠️</td></tr><tr><td>1L</td><td>124 unidades</td></tr><tr><td>1.5L</td><td>89 unidades</td></tr><tr><td>2.25L</td><td>56 unidades</td></tr></table>La presentación 500ml está bajo el mínimo (40). ¿Te genero una orden de compra?'
+    },
+    alertas: {
+      q: '¿Qué productos están bajo el mínimo?',
+      a: '<strong>3 productos bajo el mínimo:</strong><table><tr><th>Producto</th><th>Stock</th></tr><tr><td>Inca Kola 500ml</td><td>37 / 40</td></tr><tr><td>Agua San Luis 625ml</td><td>18 / 30</td></tr><tr><td>Sprite 1.5L</td><td>12 / 24</td></tr></table>Recomiendo generar OC al proveedor habitual. ¿Procedo?'
+    },
+    ventas: {
+      q: '¿Cuánto vendí esta semana?',
+      a: 'Esta semana (lun 12 — dom 18 may):<table><tr><td>Total vendido</td><td><strong>S/ 47,820</strong></td></tr><tr><td>Pedidos</td><td>318</td></tr><tr><td>Ticket promedio</td><td>S/ 150</td></tr><tr><td>vs. semana anterior</td><td><strong>+12%</strong> 📈</td></tr></table>El crecimiento viene principalmente de la sede Trujillo.'
+    },
+    top: {
+      q: '¿Cuál es mi producto más vendido?',
+      a: 'Top 5 este mes:<table><tr><th>#</th><th>Producto</th><th>Unidades</th></tr><tr><td>1</td><td>Inca Kola 1L</td><td>842</td></tr><tr><td>2</td><td>Coca-Cola 1.5L</td><td>716</td></tr><tr><td>3</td><td>Agua San Luis 625ml</td><td>598</td></tr><tr><td>4</td><td>Pilsen Callao 305ml</td><td>432</td></tr><tr><td>5</td><td>Sprite 1.5L</td><td>389</td></tr></table>'
+    }
+  };
+  const msgs = document.getElementById('demoMessages');
+  const typing = document.getElementById('demoTyping');
+  function addMsg(role, html){
+    const m = document.createElement('div');
+    m.className = 'demo-msg ' + role;
+    const avatar = document.createElement('div');
+    avatar.className = 'demo-msg-avatar';
+    avatar.textContent = role === 'user' ? 'JR' : '▦';
+    const bubble = document.createElement('div');
+    bubble.className = 'demo-msg-bubble';
+    // Guion fijo de la demo definido en `answers`: HTML propio, nunca datos
+    // del usuario ni del endpoint publico.
+    bubble.innerHTML = html;
+    m.append(avatar, bubble);
+    msgs.appendChild(m);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+  document.querySelectorAll('.demo-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.demo-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const key = btn.dataset.q;
+      const {q,a} = answers[key];
+      addMsg('user', q);
+      typing.classList.add('show');
+      setTimeout(() => {
+        typing.classList.remove('show');
+        addMsg('bot', a);
+      }, 900);
+    });
+  });
+
+  /* ── Datos reales de la landing ────────────────────────────────────────
+     GET /api/publico/landing (sin auth) devuelve {success, data, message}.
+     Todo lo dinámico arranca oculto en el HTML y solo se revela con datos
+     reales: sin clientes que autoricen, sin cifras > 0 o con el backend
+     caído, esas secciones simplemente no existen. Nada de placeholders,
+     nada de spinners, nada de mensajes de error: es material comercial.
+     Los nodos se construyen con textContent, nunca con innerHTML, porque
+     los nombres vienen de fuera. */
+  const GLIFOS = ['◐','◢','◑','◣','◒','◤','◓','◥'];
+  const MIN_LOGOS = 6;      // mínimo de piezas por riel para que el bucle no deje huecos
+  const MIN_ANIMAR = 3;     // con menos referencias el bucle repetiría el mismo nombre
+
+  function crearLogo(ref, i){
+    const item = document.createElement('div');
+    item.className = 'marquee-logo';
+
+    const glifo = document.createElement('span');
+    glifo.className = 'glyph';
+    glifo.setAttribute('aria-hidden', 'true'); // adorno, no aporta al lector de pantalla
+    glifo.textContent = GLIFOS[i % GLIFOS.length];
+    item.appendChild(glifo);
+
+    const nombre = document.createElement('span');
+    nombre.textContent = ref.nombre;
+    item.appendChild(nombre);
+
+    if (ref.ciudad) {
+      const ciudad = document.createElement('span');
+      ciudad.className = 'marquee-city';
+      ciudad.textContent = ref.ciudad;
+      item.appendChild(ciudad);
+    }
+    return item;
+  }
+
+  function pintarReferencias(referencias){
+    const refs = (Array.isArray(referencias) ? referencias : []).filter(
+      r => r && typeof r.nombre === 'string' && r.nombre.trim() !== ''
+    );
+    if (refs.length === 0) return; // sin referencias el bloque queda oculto
+
+    const wrap = document.getElementById('referenciasWrap');
+    const track = document.getElementById('referenciasTrack');
+    if (!wrap || !track) return;
+
+    if (refs.length < MIN_ANIMAR) {
+      // Uno o dos clientes: el carrusel repetiría el mismo nombre sin parar.
+      // Se muestran centrados y quietos, que es más digno y igual de honesto.
+      refs.forEach((ref, i) => track.appendChild(crearLogo(ref, i)));
+      track.parentNode.classList.add('is-static');
+    } else {
+      // El riel debe ser más ancho que la pantalla o el bucle deja un hueco:
+      // se repite la misma lista real (no se inventan nombres). Las
+      // repeticiones no se anuncian ni se ven si el usuario pidió menos motion.
+      const pasadas = Math.ceil(MIN_LOGOS / refs.length);
+      for (let p = 0; p < pasadas; p++) {
+        refs.forEach((ref, i) => {
+          const logo = crearLogo(ref, i);
+          if (p > 0) {
+            logo.classList.add('is-repeat');
+            logo.setAttribute('aria-hidden', 'true');
+          }
+          track.appendChild(logo);
+        });
+      }
+      // El scroll infinito necesita el riel duplicado; la copia es decorativa.
+      const copia = track.cloneNode(true);
+      copia.removeAttribute('id');
+      copia.setAttribute('aria-hidden', 'true');
+      track.parentNode.appendChild(copia);
+    }
+
+    wrap.hidden = false;
+  }
+
+  function pintarStat(id, valor, singular, plural){
+    const n = Number(valor);
+    if (!Number.isFinite(n) || n <= 0) return; // 0 o dato ausente: tarjeta oculta
+
+    const card = document.getElementById(id);
+    if (!card) return;
+    const numero = card.querySelector('.stat-number');
+    const label = card.querySelector('.stat-label');
+    if (!numero || !label) return;
+
+    numero.dataset.target = String(n);
+    label.textContent = n === 1 ? singular : plural;
+    card.hidden = false;
+    // Se registran ahora: cuando se instalaron los observers la tarjeta estaba
+    // oculta. observe() es idempotente sobre un elemento ya observado.
+    io.observe(card);
+    counterIO.observe(numero);
+  }
+
+  fetch('/api/publico/landing', { headers: { 'Accept': 'application/json' } })
+    .then(r => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+    .then(res => {
+      if (!res || res.success !== true || !res.data) return;
+      pintarReferencias(res.data.referencias);
+      const stats = res.data.stats || {};
+      pintarStat('statDistribuidoras', stats.distribuidoras, 'Distribuidora activa', 'Distribuidoras activas');
+      pintarStat('statProductos', stats.productos, 'Producto monitoreado', 'Productos monitoreados');
+    })
+    .catch(() => { /* silencio deliberado: la landing nunca muestra un error */ });
+})();
+</script>
+
+</body>
+</html>

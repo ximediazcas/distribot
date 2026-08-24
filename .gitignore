@@ -1,0 +1,78 @@
+# ══════════════════════════════════════
+#  DistriBot — .gitignore
+# ══════════════════════════════════════
+
+# ── Python ──────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+ENV/
+
+# ── Base de datos ────────────────────
+#*.db
+#*.sqlite
+#*.sqlite3
+
+
+# ── Variables de entorno (¡NUNCA subir!) ──
+.env
+.env.*
+!.env.example
+
+# ── Logs ────────────────────────────
+*.log
+logs/
+
+# ── Data / Excel / CSV temporales ───
+*.xlsx
+*.xls
+data/cliente_*/     ← ignora data real de clientes
+!data/demo_cliente/ ← pero mantiene los de demo
+
+# ── OS ──────────────────────────────
+.DS_Store
+.DS_Store?
+Thumbs.db
+desktop.ini
+
+# ── Editores ────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Node / Vite (frontend bundling) ──
+node_modules/
+chatbot/web/dist/
+chatbot/web/node_modules/
+.next/
+.nuxt/
+
+# ── Tenants (data sensible de clientes) ──
+backend/tenants/*/data/
+backend/tenants/*/.env
+
+# ── Agent (logs y data temporal) ──
+agent/config.json
+agent/agent_state.json
+agent/distribot_agent.log
+
+# ── Claude Code (local config) ──
+.claude/settings.local.json
+CLAUDE.local.md
+.claudeignore

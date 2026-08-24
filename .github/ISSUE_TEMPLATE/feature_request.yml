@@ -1,0 +1,57 @@
+name: ✨ Feature Request
+description: Proponer una nueva funcionalidad o mejora para DistriBot
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de abrir este issue, revisa si la feature ya está en el [roadmap del plan](../blob/main/c:/Users/Usuario/.claude/plans/you-are-a-senior-hazy-ladybug.md).
+
+  - type: dropdown
+    id: roadmap_feature
+    attributes:
+      label: Feature del roadmap (si aplica)
+      options:
+        - Fase 0 — Fundacional (BaseRepository, EventBus, DTOs)
+        - Feature 1 — Integración SUNAT (facturación electrónica)
+        - Feature 2 — POS Punto de Venta
+        - Feature 3 — Crédito a Clientes
+        - Feature 4 — Comprobantes Digitales
+        - Feature 5 — Órdenes de Compra Automáticas
+        - Feature 6 — Analytics Predictivo
+        - Feature 7 — CRM + Historial de Clientes
+        - Feature 8 — Reportes Exportables + Dashboards
+        - Feature 9 — Trazabilidad Mejorada de Lotes
+        - Nueva idea (fuera del roadmap actual)
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema que resuelve
+      description: Qué dolor tiene el usuario hoy. Cuanto más concreto, mejor.
+      placeholder: "Cuando un vendedor quiere X, tiene que hacer Y manualmente, lo que toma Z minutos..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solución propuesta
+      description: Cómo imaginas que debería funcionar. Puede ser un boceto, un flujo, o una descripción.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+      placeholder: "Otras formas de resolver el problema (si las hay)"
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Prioridad sugerida
+      options:
+        - Alta — bloquea ventas o onboarding
+        - Media — mejora flujos existentes
+        - Baja — nice-to-have

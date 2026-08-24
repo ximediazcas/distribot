@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DistriBot — Asistente de Almacén</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="/static/manifest.json" />
+  <meta name="theme-color" content="#f4a340" />
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/app.css" />
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/static/sw.js").catch(() => {});
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       SIDEBAR
+  ══════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+      <div class="brand">
+        <span class="brand-mark">▦</span>
+        Distri<em>Bot</em>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle" title="Cerrar menú">✕</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="chat">
+        <span class="nav-icon">◈</span>
+        <span>Chat IA</span>
+      </a>
+      <a href="#" class="nav-item" data-page="stock">
+        <span class="nav-icon">▤</span>
+        <span>Stock</span>
+      </a>
+      <a href="#" class="nav-item" data-page="entradas">
+        <span class="nav-icon">↓</span>
+        <span>Entradas</span>
+      </a>
+      <a href="#" class="nav-item" data-page="salidas">
+        <span class="nav-icon">↑</span>
+        <span>Salidas</span>
+      </a>
+      <a href="#" class="nav-item" data-page="transferencias">
+        <span class="nav-icon">⇄</span>
+        <span>Transferencias</span>
+      </a>
+      <a href="#" class="nav-item" data-page="lotes">
+        <span class="nav-icon">⊞</span>
+        <span>Lotes</span>
+      </a>
+      <a href="#" class="nav-item" data-page="reportes">
+        <span class="nav-icon">◧</span>
+        <span>Reportes</span>
+      </a>
+      <a href="#" class="nav-item" data-page="historial">
+        <span class="nav-icon">☰</span>
+        <span>Historial</span>
+      </a>
+    </nav>
+
+    <!-- Selector de sede (visible solo si el tenant tiene más de 1 sede) -->
+    <div class="sede-selector-wrap" id="sedeSelectorWrap" style="display:none">
+      <div class="sede-label">Sede activa</div>
+      <select class="sede-select" id="sedeSelect">
+        <option value="">Todas las sedes</option>
+      </select>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="tenant-badge">
+        <div class="tenant-dot"></div>
+        <div>
+          <div class="tenant-name" id="sidebarTenantName">—</div>
+          <div class="tenant-sub" id="sidebarTenantId">—</div>
+        </div>
+      </div>
+      <button class="btn-logout" id="btnLogout" title="Cerrar sesión">⏻</button>
+    </div>
+
+  </aside>
+
+  <!-- ══════════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════════ -->
+  <main class="main" id="main">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <div class="topbar-title" id="topbarTitle">Chat IA</div>
+      <div class="topbar-right">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          EN LÍNEA
+        </div>
+        <div class="date-chip" id="dateChip">— / — / —</div>
+      </div>
+    </header>
+
+    <!-- ── KPI CARDS ── -->
+    <section class="kpi-row" id="kpiRow">
+
+      <div class="kpi-card">
+        <div class="kpi-label">Stock Total</div>
+        <div class="kpi-value" id="kpiStock">—</div>
+        <div class="kpi-sub">unidades</div>
+        <div class="kpi-trend" id="kpiTrendStock"></div>
+      </div>
+
+      <div class="kpi-card kpi-green">
+        <div class="kpi-label">Entradas Hoy</div>
+        <div class="kpi-value" id="kpiEntradas">—</div>
+        <div class="kpi-sub">unidades</div>
+        <div class="kpi-trend" id="kpiTrendEntradas"></div>
+      </div>
+
+      <div class="kpi-card kpi-red">
+        <div class="kpi-label">Salidas Hoy</div>
+        <div class="kpi-value" id="kpiSalidas">—</div>
+        <div class="kpi-sub">unidades</div>
+        <div class="kpi-trend" id="kpiTrendSalidas"></div>
+      </div>
+
+      <div class="kpi-card kpi-yellow">
+        <div class="kpi-label">Alertas</div>
+        <div class="kpi-value" id="kpiAlertas">—</div>
+        <div class="kpi-sub">bajo mínimo</div>
+        <div class="kpi-trend" id="kpiTrendAlertas"></div>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════
+         PAGES
+    ══════════════════════ -->
+
+    <!-- PAGE: CHAT -->
+    <section class="page active" id="page-chat">
+      <div class="chat-wrap">
+
+        <div class="messages" id="messages">
+          <!-- Mensaje de bienvenida -->
+          <div class="msg bot">
+            <div class="msg-avatar">▦</div>
+            <div class="msg-bubble">
+              ¡Hola! Soy <strong>DistriBot</strong>, tu asistente de almacén. 
+              Tengo acceso a tu inventario en tiempo real.<br/><br/>
+              Puedes preguntarme cosas como:<br/>
+              — ¿Cuál es el stock actual de Inca Kola?<br/>
+              — Muéstrame las entradas de esta semana<br/>
+              — ¿Qué productos están bajo el mínimo?<br/>
+              — ¿Cuál fue el producto más vendido este mes?
+            </div>
+          </div>
+        </div>
+
+        <!-- Sugerencias -->
+        <div class="suggestions" id="suggestions">
+          <button class="sug-btn">Stock actual por categoría</button>
+          <button class="sug-btn">Productos bajo mínimo</button>
+          <button class="sug-btn">Entradas de esta semana</button>
+          <button class="sug-btn">¿Qué producto más rotó?</button>
+        </div>
+
+        <!-- Input -->
+        <div class="chat-input-row">
+          <textarea
+            id="userInput"
+            placeholder="Pregunta sobre stock, fechas, productos…"
+            rows="1"
+          ></textarea>
+          <button class="send-btn" id="sendBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAGE: STOCK -->
+    <section class="page" id="page-stock">
+      <div class="page-header">
+        <h2 class="page-title">Stock Actual</h2>
+        <div class="page-actions">
+          <input type="text" class="search-input" placeholder="Buscar producto…" id="stockSearch" />
+          <select class="select-input" id="stockCat">
+            <option value="">Todas las categorías</option>
+            <!-- Se llenará con JS -->
+          </select>
+          <button class="btn-export" data-export="stock" title="Descargar CSV">↓ CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="stockTable">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th>Stock</th>
+              <th>Mínimo</th>
+              <th>Unidad</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="stockBody">
+            <tr><td colspan="6" class="empty-row">Sin data cargada</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGE: ENTRADAS -->
+    <section class="page" id="page-entradas">
+      <div class="page-header">
+        <h2 class="page-title">Entradas</h2>
+        <div class="page-actions">
+          <input type="date" class="date-input" id="entradaDesde" />
+          <input type="date" class="date-input" id="entradaHasta" />
+          <input type="text" class="search-input" placeholder="Buscar…" id="entradaSearch" />
+          <button class="btn-export" data-export="entradas" title="Descargar CSV">↓ CSV</button>
+          <button class="btn btn-primary btn-sm" id="btnNuevaEntrada">+ Nueva Entrada</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="entradasTable">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th>Cantidad</th>
+              <th>Proveedor</th>
+              <th>Precio Unit.</th>
+            </tr>
+          </thead>
+          <tbody id="entradasBody">
+            <tr><td colspan="6" class="empty-row">Sin data cargada</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGE: SALIDAS -->
+    <section class="page" id="page-salidas">
+      <div class="page-header">
+        <h2 class="page-title">Salidas</h2>
+        <div class="page-actions">
+          <input type="date" class="date-input" id="salidaDesde" />
+          <input type="date" class="date-input" id="salidaHasta" />
+          <input type="text" class="search-input" placeholder="Buscar…" id="salidaSearch" />
+          <button class="btn-export" data-export="salidas" title="Descargar CSV">↓ CSV</button>
+          <button class="btn btn-primary btn-sm" id="btnNuevaSalida">+ Nueva Salida</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="salidasTable">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th>Cantidad</th>
+              <th>Cliente</th>
+              <th>Precio Unit.</th>
+            </tr>
+          </thead>
+          <tbody id="salidasBody">
+            <tr><td colspan="6" class="empty-row">Sin data cargada</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGE: TRANSFERENCIAS -->
+    <section class="page" id="page-transferencias">
+      <div class="page-header">
+        <h2 class="page-title">Transferencias entre Sedes</h2>
+        <div class="page-actions">
+          <button class="btn-primary" id="btnNuevaTransferencia">+ Nueva transferencia</button>
+          <button class="btn btn-ghost" id="btnFetchTransferencias">Actualizar</button>
+        </div>
+      </div>
+      <div id="transferenciasInfo" style="font-size:0.82rem;color:var(--text-2);padding:0 0 8px 2px"></div>
+      <div class="table-wrap">
+        <table class="data-table" id="transferenciasTable">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th>Origen</th>
+              <th>Destino</th>
+              <th>Cantidad</th>
+              <th>Estado</th>
+              <th>Obs.</th>
+            </tr>
+          </thead>
+          <tbody id="transferenciasBody">
+            <tr><td colspan="8" class="empty-row">Sin transferencias cargadas</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGE: LOTES -->
+    <section class="page" id="page-lotes">
+      <div class="page-header">
+        <h2 class="page-title">Lotes</h2>
+        <div class="page-actions">
+          <label style="display:flex;align-items:center;gap:6px;font-size:0.85rem;color:var(--text-2)">
+            <input type="checkbox" id="lotesSoloActivos" checked /> Solo activos
+          </label>
+          <button class="btn-primary" id="btnNuevoLote">+ Registrar lote</button>
+        </div>
+      </div>
+      <div id="lotesVencAlert" style="display:none;padding:6px 0 10px"></div>
+      <div class="table-wrap">
+        <table class="data-table" id="lotesTable">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th>Cantidad</th>
+              <th>Vencimiento</th>
+              <th>Estado</th>
+              <th>Activo</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="lotesBody">
+            <tr><td colspan="8" class="empty-row">Sin lotes cargados</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODAL: Nuevo lote -->
+    <div id="loteModalOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:center;justify-content:center">
+      <div style="background:var(--bg-3);border:1px solid var(--border);border-radius:12px;padding:28px;width:min(420px,90vw)">
+        <div style="font-size:1rem;font-weight:600;margin-bottom:18px">Registrar lote manualmente</div>
+        <form id="formNuevoLote">
+          <div class="field">
+            <label>ID de Producto <small style="color:var(--text-2)">(numérico)</small></label>
+            <input type="number" id="loteProductoId" required placeholder="Ej: 12" min="1" />
+          </div>
+          <div class="field">
+            <label>Cantidad</label>
+            <input type="number" id="loteCantidad" required placeholder="Ej: 24" min="1" />
+          </div>
+          <div class="field">
+            <label>Código de lote <small style="color:var(--text-2)">(opcional)</small></label>
+            <input type="text" id="loteCodigo" placeholder="Ej: L2026-03-A" />
+          </div>
+          <div class="field">
+            <label>Fecha de vencimiento <small style="color:var(--text-2)">(opcional)</small></label>
+            <input type="date" id="loteFechaVenc" />
+          </div>
+          <div id="loteFormError" style="color:var(--red,#f47067);font-size:0.85rem;min-height:18px;margin:4px 0"></div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">
+            <button type="button" id="btnCancelarLote" class="btn btn-ghost">Cancelar</button>
+            <button type="submit" id="btnGuardarLote" class="btn-primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: Nueva transferencia -->
+    <div id="transfModalOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:center;justify-content:center">
+      <div style="background:var(--bg-3);border:1px solid var(--border);border-radius:12px;padding:28px;width:min(460px,90vw)">
+        <div style="font-size:1rem;font-weight:600;margin-bottom:18px">Nueva transferencia entre sedes</div>
+        <form id="formNuevaTransferencia">
+          <div class="field">
+            <label>ID de Producto <small style="color:var(--text-2)">(numérico)</small></label>
+            <input type="number" id="transfProductoId" required placeholder="Ej: 12" min="1" />
+          </div>
+          <div class="field">
+            <label>Sede origen</label>
+            <select id="transfOrigen" required><option value="">— Seleccionar —</option></select>
+          </div>
+          <div class="field">
+            <label>Sede destino</label>
+            <select id="transfDestino" required><option value="">— Seleccionar —</option></select>
+          </div>
+          <div class="field">
+            <label>Cantidad</label>
+            <input type="number" id="transfCantidad" required placeholder="Ej: 50" min="1" />
+          </div>
+          <div class="field">
+            <label>Observación <small style="color:var(--text-2)">(opcional)</small></label>
+            <input type="text" id="transfObs" placeholder="Ej: Reabastecimiento almacén norte" />
+          </div>
+          <div id="transfFormError" style="color:var(--red,#f47067);font-size:0.85rem;min-height:18px;margin:4px 0"></div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">
+            <button type="button" id="btnCancelarTransf" class="btn btn-ghost">Cancelar</button>
+            <button type="submit" id="btnGuardarTransf" class="btn-primary">Registrar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- PAGE: REPORTES -->
+    <section class="page" id="page-reportes">
+      <div class="page-header">
+        <h2 class="page-title">Reportes</h2>
+        <div class="page-actions">
+          <select class="select-input" id="reporteTipo">
+            <option value="diario">Reporte Diario</option>
+            <option value="mensual">Reporte Mensual</option>
+            <option value="top">Top Productos</option>
+          </select>
+          <input type="date" class="date-input" id="reporteFecha" />
+          <input type="date" class="date-input" id="reporteFechaHasta" style="display:none" />
+          <select class="select-input" id="reporteSede" style="display:none">
+            <option value="">— Todas las sedes —</option>
+          </select>
+          <select class="select-input" id="reporteCategoria" style="display:none">
+            <option value="">— Todas las categorías —</option>
+          </select>
+          <button class="btn-primary" id="generarReporte">Generar</button>
+        </div>
+      </div>
+      <div class="reporte-output" id="reporteOutput">
+        <div class="empty-state">
+          <div class="empty-icon">◧</div>
+          <div class="empty-text">Selecciona un tipo de reporte y presiona Generar</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: HISTORIAL -->
+    <section class="page" id="page-historial">
+      <div class="page-header">
+        <h2 class="page-title">Historial de Chat</h2>
+        <div class="page-actions">
+          <select class="select-input" id="historialLimit">
+            <option value="30">Últimos 30</option>
+            <option value="60" selected>Últimos 60</option>
+            <option value="120">Últimos 120</option>
+          </select>
+          <button class="btn-primary" id="btnLoadHistory">Cargar</button>
+        </div>
+      </div>
+      <div class="history-wrap" id="historialWrap">
+        <div class="empty-state">
+          <div class="empty-icon">☰</div>
+          <div class="empty-text">Presiona Cargar para ver el historial de conversaciones</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Panel de perfil ── -->
+  <div id="profile-panel" class="profile-panel">
+    <div class="profile-overlay" id="profileOverlay"></div>
+    <div class="profile-drawer">
+
+      <div class="profile-header">
+        <span class="profile-title">Mi cuenta</span>
+        <button class="profile-close" id="profileClose">✕</button>
+      </div>
+
+      <div class="profile-avatar">
+        <div class="profile-avatar-icon">▦</div>
+        <div>
+          <div class="profile-username" id="prof-username">—</div>
+          <div class="profile-empresa"  id="prof-empresa">—</div>
+        </div>
+      </div>
+
+      <div class="profile-info-grid">
+        <div class="profile-info-row">
+          <span class="profile-info-label">Nombre</span>
+          <span class="profile-info-val" id="prof-nombre">—</span>
+        </div>
+        <div class="profile-info-row">
+          <span class="profile-info-label">Último acceso</span>
+          <span class="profile-info-val" id="prof-last-login">—</span>
+        </div>
+      </div>
+
+      <div class="profile-section-title">Cambiar contraseña</div>
+      <div class="field profile-field">
+        <label>Contraseña actual</label>
+        <input type="password" id="prof-pass-actual" placeholder="••••••••" />
+      </div>
+      <div class="field profile-field">
+        <label>Nueva contraseña</label>
+        <input type="password" id="prof-pass-nueva" placeholder="mínimo 8 caracteres" />
+      </div>
+      <div class="field profile-field">
+        <label>Confirmar nueva</label>
+        <input type="password" id="prof-pass-confirm" placeholder="••••••••" />
+      </div>
+      <div class="profile-field">
+        <button class="btn btn-primary profile-btn" id="prof-btn-save">Guardar contraseña</button>
+      </div>
+      <div class="error-box profile-field" id="prof-msg"></div>
+
+      <div class="profile-footer">
+        <button class="btn btn-danger profile-btn" id="prof-btn-logout">Cerrar sesión</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ONBOARDING WIZARD
+  ══════════════════════════════════════════ -->
+  <div id="onboarding" class="onboarding-overlay" style="display:none">
+    <div class="onboarding-card">
+      <div class="ob-steps-bar">
+        <div class="ob-step-dot ob-active" id="ob-dot-1"></div>
+        <div class="ob-step-line"></div>
+        <div class="ob-step-dot" id="ob-dot-2"></div>
+        <div class="ob-step-line"></div>
+        <div class="ob-step-dot" id="ob-dot-3"></div>
+      </div>
+
+      <div class="ob-panel" id="ob-1">
+        <div class="ob-icon">🎉</div>
+        <h2 class="ob-title">Bienvenido a DistriBot</h2>
+        <p class="ob-desc">El agente de sincronización aún no ha conectado. Te guiamos para configurarlo en 3 pasos y que tu inventario empiece a sincronizarse.</p>
+        <button class="btn btn-primary btn-block" data-ob-go="2">Empezar →</button>
+        <button class="ob-skip-btn" data-ob-close>Omitir por ahora</button>
+      </div>
+
+      <div class="ob-panel" id="ob-2" style="display:none">
+        <div class="ob-icon">🔑</div>
+        <h2 class="ob-title">Obtén tu API Key</h2>
+        <p class="ob-desc">El agente necesita una API Key para conectarse. Pídela a tu administrador o en el panel admin.</p>
+        <div class="ob-code-box">
+          <span class="ob-code-label">EN TU CONFIG.JSON</span>
+          <code>"api_key": "TU_API_KEY_AQUÍ"</code>
+        </div>
+        <div class="ob-actions">
+          <button class="btn btn-ghost"    data-ob-go="1">← Atrás</button>
+          <button class="btn btn-primary"  data-ob-go="3">Siguiente →</button>
+        </div>
+      </div>
+
+      <div class="ob-panel" id="ob-3" style="display:none">
+        <div class="ob-icon">⚙️</div>
+        <h2 class="ob-title">Instala y configura el agente</h2>
+        <p class="ob-desc">Crea tu <strong>config.json</strong> con estos datos y ejecútalo en la PC donde está tu inventario.</p>
+        <pre class="ob-pre">{
+  "api_url": "https://distribot.onrender.com",
+  "api_key": "TU_API_KEY",
+  "connector": {
+    "type": "excel",
+    "path": "inventario.xlsx"
+  },
+  "interval_minutes": 5
+}</pre>
+        <div class="ob-actions">
+          <button class="btn btn-ghost" data-ob-go="2">← Atrás</button>
+          <a href="https://wa.me/51999999999?text=Necesito+el+agente+DistriBot" target="_blank" class="btn btn-primary">Solicitar agente →</a>
+        </div>
+        <button class="ob-skip-btn" data-ob-close>Entendido, cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       COMMAND PALETTE  (Ctrl+K)
+  ══════════════════════════════════════════ -->
+  <div id="cmdPalette" class="cmd-palette" style="display:none">
+    <div class="cmd-inner">
+      <div class="cmd-search-row">
+        <svg class="cmd-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="cmdInput" class="cmd-input" placeholder="Buscar producto…" autocomplete="off" />
+        <kbd class="cmd-kbd">Esc</kbd>
+      </div>
+      <div id="cmdResults" class="cmd-results"></div>
+      <div class="cmd-footer">↑↓ navegar · Enter abrir en stock · Esc cerrar · Ctrl+K toggle</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script type="module" src="/static/js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "_industria": "ferreteria",
+  "_casos_de_uso": [
+    "Ferretería con Excel propio (el más común en Perú)",
+    "Ferretería con sistema Kontacom o similar exportando a Excel",
+    "Ferretería que lleva stock por categoría (gasfitería, eléctrico, herramientas)"
+  ],
+  "_comentario": "Template ferretería — columnas típicas de Perú. Ferreterías suelen tener encabezado en fila 1 directamente (skip_rows:0). Sin lotes — los productos no tienen vencimiento relevante.",
+
+  "tenant_id": "TENANT_ID_AQUI",
+  "api_key":   "dbk_XXXXXXXXXXXXXXXXXXXX",
+  "api_url":   "https://distribot.onrender.com",
+  "interval_minutes": 15,
+  "_interval_comentario": "15 min: ritmo moderado. Si es ferretería mayorista con mucho movimiento, bajar a 5.",
+
+  "connector": {
+    "type":      "excel",
+    "path":      "C:/Ferreteria/Inventario.xlsx",
+    "_path_alternativo": "C:/Ferreteria/stock_*.xlsx",
+    "skip_rows": 0,
+    "_skip_rows_comentario": "Ferreterías generalmente tienen el encabezado en fila 1. Si hay título encima, usar 1."
+  },
+
+  "tablas": {
+
+    "stock": {
+      "_comentario": "Maestro de artículos. 'FAMILIA' o 'RUBRO' es la categoría típica en ferreterías peruanas.",
+      "hoja": "Stock",
+      "_hoja_alternativas": "Otros nombres frecuentes: 'Inventario', 'Articulos', 'Productos', 'MAESTRO', 'Lista'",
+      "modo": "replace",
+      "mapping": {
+        "COD|CODIGO|REF|REFERENCIA|ITEM":              "producto_id",
+        "ARTICULO|DESCRIPCION|ITEM|PRODUCTO|NOMBRE":   "nombre",
+        "FAMILIA|RUBRO|CATEGORIA|GRUPO|LINEA|TIPO":    "categoria",
+        "STOCK|QTY|CANT|CANTIDAD|EXISTENCIA|SALDO":    "cantidad",
+        "COSTO|P.COMPRA|C.UNIT|COSTO_UNIT|PRECIO_C":  "precio_compra",
+        "PRECIO|P.VENTA|TARIFA|P.PUBLIC|PRECIO_V":    "precio_venta",
+        "UND|UNIDAD|MED|MEDIDA|PZA/MT/KG":            "unidad"
+      }
+    },
+
+    "entradas": {
+      "_comentario": "Compras a proveedores. 'referencia' = N° Factura o Guía de Remisión del proveedor.",
+      "hoja": "Entradas",
+      "_hoja_alternativas": "Otros nombres: 'Compras', 'Ingresos', 'Recepciones', 'Pedidos'",
+      "modo": "append",
+      "mapping": {
+        "FECHA|FECHA_ING|F.INGRESO|F.COMPRA":          "fecha",
+        "COD|CODIGO|REF":                              "producto_id",
+        "ARTICULO|DESCRIPCION|PRODUCTO":               "nombre",
+        "CANT|QTY|CANTIDAD|UNIDADES":                  "cantidad",
+        "C.UNIT|COSTO_UNIT|P.UNIT|PRECIO_UNIT":        "precio_unit",
+        "PROVEEDOR|DIST|DISTRIBUIDOR|FABRICANTE":      "proveedor",
+        "FACTURA|GUIA|DOC|NRO_FACT|ORDEN_C|NRO_OC":   "referencia"
+      }
+    },
+
+    "salidas": {
+      "_comentario": "Ventas al contado y crédito. 'cliente' puede ser 'VARIOS' para ventas mostrador sin registro.",
+      "hoja": "Salidas",
+      "_hoja_alternativas": "Otros nombres: 'Ventas', 'Despachos', 'Pedidos', 'Salidas_Alm'",
+      "modo": "append",
+      "mapping": {
+        "FECHA|FECHA_VTA|F.VENTA|F.SALIDA":            "fecha",
+        "COD|CODIGO|REF":                              "producto_id",
+        "ARTICULO|DESCRIPCION|PRODUCTO":               "nombre",
+        "CANT|QTY|CANTIDAD|UNIDADES":                  "cantidad",
+        "P.UNIT|PRECIO|TARIFA|P.VENTA_U":              "precio_unit",
+        "CLIENTE|COMPRADOR|RAZON_SOC|NOMBRE_CLI":      "cliente",
+        "BOLETA|FACTURA|DOC|NRO_DOC|TICKET":           "referencia"
+      }
+    }
+
+  }
+}

@@ -1,0 +1,39 @@
+version: 2
+updates:
+  # Dependencias Python (pip)
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "python"
+    ignore:
+      # anthropic SDK requiere test manual antes de actualizar (cambios de modelo)
+      - dependency-name: "anthropic"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # groq SDK idem
+      - dependency-name: "groq"
+        update-types: ["version-update:semver-major"]
+
+  # Dependencias JavaScript (npm) — frontend
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "javascript"
+
+  # GitHub Actions — actualización mensual para mantener actions vigentes
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    labels:
+      - "dependencies"
+      - "github-actions"

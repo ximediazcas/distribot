@@ -1,0 +1,144 @@
+==============================================================
+  DISTRIBOT — TEMPLATE FERRETERIA
+  Guía de instalación para técnicos
+==============================================================
+
+TIEMPO ESTIMADO DE INSTALACIÓN: 10-15 minutos
+
+
+--------------------------------------------------------------
+PASO 1 — ELEGIR EL TIPO DE CONECTOR
+--------------------------------------------------------------
+
+¿El cliente usa Excel?              → Usar config.excel.json
+¿El cliente usa Kontacom/SIIGO/
+  FactuSol con BD MySQL?            → Usar config.mysql.json
+¿El cliente usa Access (.mdb)?      → Usar agent/examples/config.access.json
+                                      como base (no hay template específico)
+
+Copia el archivo elegido como "config.json" en la carpeta del agente.
+
+
+--------------------------------------------------------------
+PASO 2 — IDENTIFICAR LAS HOJAS DEL EXCEL DEL CLIENTE
+--------------------------------------------------------------
+
+Abrir el Excel del cliente y buscar las pestañas:
+
+  STOCK    → Buscar: "Stock", "Inventario", "Articulos", "Productos",
+                     "MAESTRO", "Lista", "Precio_Costo"
+  ENTRADAS → Buscar: "Entradas", "Compras", "Ingresos", "Recepciones",
+                     "Pedidos_Prov"
+  SALIDAS  → Buscar: "Salidas", "Ventas", "Despachos", "Pedidos",
+                     "Salidas_Alm"
+
+  NOTA: Las ferreterías NO manejan lotes — borrar la sección "lotes"
+        del config.json si aparece.
+
+Ferreterías con Excel básico (muy común):
+  - Suelen tener una sola hoja con todo mezclado
+  - En ese caso, pedir al dueño que separe en 3 hojas o
+    usar el patrón de normalización ETL (ver docs/TECHNICAL_REFERENCE.md)
+
+
+--------------------------------------------------------------
+PASO 3 — VERIFICAR EL MAPPING DE COLUMNAS
+--------------------------------------------------------------
+
+COLUMNAS TÍPICAS EN FERRETERÍAS PERUANAS:
+
+  Hoja Stock:
+    COD, CODIGO, REF, REFERENCIA, ITEM    → producto_id
+    ARTICULO, DESCRIPCION, ITEM, PRODUCTO → nombre
+    FAMILIA, RUBRO, CATEGORIA, GRUPO      → categoria
+    STOCK, QTY, CANT, EXISTENCIA, SALDO   → cantidad
+    COSTO, P.COMPRA, C.UNIT               → precio_compra
+    PRECIO, P.VENTA, TARIFA, P.PUBLIC     → precio_venta
+    UND, UNIDAD, MED, PZA/MT/KG           → unidad
+
+  Hoja Entradas:
+    FECHA, F.INGRESO, F.COMPRA            → fecha
+    COD, CODIGO, REF                      → producto_id
+    CANT, QTY, CANTIDAD                   → cantidad
+    COSTO_UNIT, P.UNIT, C.UNIT            → precio_unit
+    PROVEEDOR, DIST, DISTRIBUIDOR         → proveedor
+    FACTURA, GUIA, DOC, NRO_OC            → referencia
+
+  Hoja Salidas:
+    FECHA, F.VENTA, F.SALIDA              → fecha
+    COD, CODIGO                           → producto_id
+    CANT, QTY                             → cantidad
+    P.UNIT, PRECIO, TARIFA                → precio_unit
+    CLIENTE, COMPRADOR                    → cliente
+    BOLETA, FACTURA, DOC, TICKET          → referencia
+
+CAMPOS MÍNIMOS REQUERIDOS:
+  stock:    producto_id, nombre, cantidad
+  entradas: fecha, producto_id, cantidad, referencia
+  salidas:  fecha, producto_id, cantidad, referencia
+
+CAMPOS OPCIONALES (si no existen, borrar esa línea del mapping):
+  stock:    categoria, precio_compra, precio_venta, unidad
+  entradas: nombre, precio_unit, proveedor
+  salidas:  nombre, precio_unit, cliente
+
+
+--------------------------------------------------------------
+PASO 4 — CONFIGURAR CREDENCIALES
+--------------------------------------------------------------
+
+En config.json, rellenar:
+  "tenant_id"  → ID del cliente en DistriBot
+  "api_key"    → Clave API del cliente
+  "path"       → Ruta completa al Excel
+
+IMPORTANTE - Rutas de archivo en Windows:
+  ✓ Correcto:  "C:/Ferreteria/Inventario.xlsx"
+  ✗ Incorrecto: "C:\Ferreteria\Inventario.xlsx"
+
+
+--------------------------------------------------------------
+ERRORES COMUNES Y SOLUCIONES
+--------------------------------------------------------------
+
+ERROR: "Hoja no encontrada"
+  FIX: Abrir Excel → ver nombre exacto de la pestaña →
+       actualizar "hoja": en config.json
+
+ERROR: "producto_id vacío o nulo"
+  CAUSA:  Hay filas en blanco al final del Excel, o filas de totales
+  FIX:    El agente salta filas con producto_id vacío automáticamente.
+          Si hay muchas filas basura, limpiar el Excel o agregar
+          un filtro en el mapping (contactar soporte DistriBot).
+
+ERROR: "precio_compra no numérico"
+  CAUSA:  El Excel tiene valores como "S/. 12.50" en vez de 12.50
+  FIX:    En Excel: seleccionar columna de precio → Buscar/Reemplazar
+          "S/. " por "" (vacío). Cambiar formato de celda a Número.
+
+ERROR: "UND/UNIDAD con valores inconsistentes"
+  CAUSA:  Mezclan "PZA", "Pza", "pieza", "PIEZA" en la misma columna
+  FIX:    Normalizar en Excel o dejar el campo y aceptar variantes.
+          No afecta al funcionamiento del agente.
+
+ERROR (MySQL): "tabla 'movimientos' no existe"
+  CAUSA:  Kontacom puede usar nombres distintos según versión
+  FIX:    En MySQL: SHOW TABLES; para ver las tablas disponibles.
+          Ajustar el nombre en la query del config.mysql.json
+
+
+--------------------------------------------------------------
+VERIFICACIÓN FINAL
+--------------------------------------------------------------
+
+  distribot-agent.exe --config config.json --dry-run
+
+Verificar:
+  ✓ "Hoja Stock: N filas leídas"
+  ✓ "Hoja Entradas: N filas leídas"
+  ✓ "Hoja Salidas: N filas leídas"
+  ✓ "Sync completado — sin errores"
+
+==============================================================
+  Soporte: contactar al equipo DistriBot
+==============================================================

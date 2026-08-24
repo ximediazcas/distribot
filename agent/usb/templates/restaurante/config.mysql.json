@@ -1,0 +1,76 @@
+{
+  "_industria": "restaurante",
+  "_sistemas_comunes": [
+    "Poster POS (muy usado en restaurantes Lima)",
+    "CUPOS / Restbar (Perú)",
+    "El Tenedor / TheFork (solo reservas, no inventario)",
+    "Sistema propio en MySQL (cadenas medianas)",
+    "Softrestaurant (cadenas internacionales)"
+  ],
+  "_comentario": "Template restaurante con conector MySQL. Las 'salidas' son consumos de cocina, no ventas. Si el sistema POS registra ventas por plato, se pueden mapear como salidas configurando la query de consumo por receta.",
+
+  "tenant_id": "TENANT_ID_AQUI",
+  "api_key":   "dbk_XXXXXXXXXXXXXXXXXXXX",
+  "api_url":   "https://distribot.onrender.com",
+  "interval_minutes": 60,
+
+  "connector": {
+    "type":     "mysql",
+    "host":     "localhost",
+    "port":     3306,
+    "database": "poster_db",
+    "_database_alternativas": "Poster: 'poster_[local]'. CUPOS: 'cupos_rest'. Sistema propio: preguntar al desarrollador.",
+    "user":     "distribot_reader",
+    "password": "CONTRASEÑA_AQUI",
+    "_nota_seguridad": "GRANT SELECT ON poster_db.* TO 'distribot_reader'@'localhost'; FLUSH PRIVILEGES;"
+  },
+
+  "tablas": {
+
+    "stock": {
+      "modo": "replace",
+      "_query_comentario": "Inventario de insumos/ingredientes activos. La unidad es crítica (kg, lt, und). Solo insumos con stock >= 0.",
+      "query": "SELECT cod_insumo AS producto_id, nombre_insumo AS nombre, categoria AS categoria, stock_actual AS cantidad, costo_unit AS precio_compra, NULL AS precio_venta, unidad_medida AS unidad FROM insumos WHERE activo = 1 ORDER BY categoria, nombre_insumo",
+      "mapping": {
+        "producto_id":  "producto_id",
+        "nombre":       "nombre",
+        "categoria":    "categoria",
+        "cantidad":     "cantidad",
+        "precio_compra":"precio_compra",
+        "unidad":       "unidad"
+      }
+    },
+
+    "entradas": {
+      "modo": "append",
+      "_query_comentario": "Compras a proveedores últimos 90 días. Incluye proveedor (mercado, distribuidora, etc.).",
+      "query": "SELECT c.fecha_compra AS fecha, d.cod_insumo AS producto_id, i.nombre_insumo AS nombre, d.cantidad, d.precio_unit, p.nombre_proveedor AS proveedor, c.nro_factura AS referencia FROM compras_cabecera c INNER JOIN compras_detalle d ON c.id_compra = d.id_compra INNER JOIN insumos i ON d.cod_insumo = i.cod_insumo LEFT JOIN proveedores p ON c.cod_proveedor = p.cod_proveedor WHERE c.fecha_compra >= DATE_SUB(NOW(), INTERVAL 90 DAY) ORDER BY c.fecha_compra DESC",
+      "mapping": {
+        "fecha":       "fecha",
+        "producto_id": "producto_id",
+        "nombre":      "nombre",
+        "cantidad":    "cantidad",
+        "precio_unit": "precio_unit",
+        "proveedor":   "proveedor",
+        "referencia":  "referencia"
+      }
+    },
+
+    "salidas": {
+      "modo": "append",
+      "_query_comentario": "Consumos de cocina últimos 90 días. El campo 'area_destino' indica qué área consumió (Cocina, Bar, Pastelería). 'referencia' = N° vale interno.",
+      "_query_alternativa": "Si el sistema no registra consumos por insumo sino por plato vendido, usar la vista de explosión de recetas: SELECT fecha, cod_insumo, cantidad_usada * ventas AS cantidad FROM vw_consumo_recetas WHERE fecha >= ...",
+      "query": "SELECT cs.fecha_consumo AS fecha, cd.cod_insumo AS producto_id, i.nombre_insumo AS nombre, cd.cantidad, cd.costo_unit AS precio_unit, cs.area_destino AS cliente, cs.nro_vale AS referencia FROM consumos_cabecera cs INNER JOIN consumos_detalle cd ON cs.id_consumo = cd.id_consumo INNER JOIN insumos i ON cd.cod_insumo = i.cod_insumo WHERE cs.fecha_consumo >= DATE_SUB(NOW(), INTERVAL 90 DAY) ORDER BY cs.fecha_consumo DESC",
+      "mapping": {
+        "fecha":       "fecha",
+        "producto_id": "producto_id",
+        "nombre":      "nombre",
+        "cantidad":    "cantidad",
+        "precio_unit": "precio_unit",
+        "cliente":     "cliente",
+        "referencia":  "referencia"
+      }
+    }
+
+  }
+}

@@ -1,0 +1,354 @@
+
+==============================================================================
+  DISTRIBOT AGENT v2.0 — GUIA DE INSTALACION Y USO
+  Sistema de sincronizacion de inventario en tiempo real
+==============================================================================
+
+
+CONTENIDO DE ESTA GUIA
+-----------------------
+  1. Que es DistriBot Agent
+  2. Requisitos previos
+  3. Instalacion paso a paso
+  4. El asistente de configuracion (--setup)
+  5. Configuracion manual del config.json
+  6. Tipos de conexion disponibles
+  7. Modos de sincronizacion
+  8. Actualizacion remota del config
+  9. Comandos manuales utiles
+ 10. Como ver los logs
+ 11. Desinstalacion
+ 12. Solucion de problemas frecuentes
+
+
+==============================================================================
+  1. QUE ES DISTRIBOT AGENT
+==============================================================================
+
+DistriBot Agent es un programa que se instala en la PC de la distribuidora y
+lee automaticamente los datos del sistema de inventario del cliente (Excel,
+CSV, MySQL, Access, SQL Server, Google Sheets) enviandolos al servidor cada
+ciertos minutos.
+
+Funciona en segundo plano como una tarea automatica de Windows. El cliente
+no necesita hacer nada despues de la instalacion.
+
+
+==============================================================================
+  2. REQUISITOS PREVIOS
+==============================================================================
+
+SISTEMA OPERATIVO:
+  - Windows 10 o Windows 11 (64 bits)
+  - No requiere instalar Python ni ningun programa adicional
+
+PERMISOS:
+  - Cuenta con permisos de Administrador para la instalacion inicial
+
+DATOS NECESARIOS (los provee DistriBot antes de instalar):
+  - tenant_id   → identificador del cliente (ej: "distribuidora_xyz")
+  - api_key     → clave secreta (ej: "dbk_xxxx...")
+  - api_url     → https://distribot.onrender.com
+
+REQUISITOS SEGUN CONECTOR (solo si aplica):
+  - Microsoft Access (.mdb / .accdb):
+      Instalar: "Microsoft Access Database Engine 2016"
+      https://www.microsoft.com/en-us/download/details.aspx?id=54920
+      IMPORTANTE: misma arquitectura (32 o 64 bits) que el agente.
+
+  - SQL Server:
+      Instalar: "ODBC Driver 17 for SQL Server"
+      https://docs.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server
+
+
+==============================================================================
+  3. INSTALACION PASO A PASO
+==============================================================================
+
+PASO 1 — Copiar los archivos
+  Copiar todos los archivos al Escritorio o carpeta Descargas de la PC.
+  Archivos necesarios:
+    - DistriBotAgent.exe
+    - instalar.bat
+    - INSTALACION_Y_USO.txt (este archivo)
+
+PASO 2 — Ejecutar el instalador
+  Hacer doble clic en: instalar.bat
+  Si Windows pide permiso de Administrador, hacer clic en "Si".
+
+PASO 3 — Asistente de configuracion
+  Si es la primera instalacion, se abre automaticamente el asistente.
+  Responder las preguntas sobre el sistema de inventario del cliente.
+  El asistente genera el config.json solo — no es necesario editarlo a mano.
+  (Ver seccion 4 para detalle del asistente)
+
+PASO 4 — Verificar la instalacion
+  Al finalizar se realiza una prueba de conexion automatica.
+  Si dice [OK] Prueba completada, la instalacion fue exitosa.
+  Si hay errores, revisar el log (ver seccion 10).
+
+El agente queda corriendo automaticamente. La proxima vez que se encienda
+la PC, el agente se iniciara solo.
+
+
+==============================================================================
+  4. EL ASISTENTE DE CONFIGURACION (--setup)
+==============================================================================
+
+El asistente guia la configuracion paso a paso y genera el config.json
+sin necesidad de editar archivos manualmente.
+
+Se ejecuta automaticamente en la primera instalacion, o manualmente:
+
+  DistriBotAgent.exe --setup
+
+O para sobreescribir un config existente:
+
+  DistriBotAgent.exe --setup --config "C:\DistriBot\config.json"
+
+EL ASISTENTE PREGUNTA:
+
+  1. Datos del tenant (tenant_id, api_key, api_url, intervalo)
+  2. Tipo de fuente (excel, mysql, sqlserver, csv, access, sheets)
+  3. Segun el tipo:
+       Excel → ruta al archivo, tipo de cabecera, hojas disponibles
+       MySQL/SQL Server → host, puerto, base de datos, usuario, contraseña
+  4. Si los datos estan en UN archivo o en ARCHIVOS SEPARADOS por tabla
+     (ej: SICOVI exporta stock, compras y ventas en Excel distintos)
+  5. Por cada tabla: hoja, columnas y su correspondencia con DistriBot
+  6. URL de config remoto (opcional — ver seccion 8)
+
+Para verificar el config generado sin enviar datos al servidor:
+  DistriBotAgent.exe --config "C:\DistriBot\config.json" --dry-run
+
+
+==============================================================================
+  5. CONFIGURACION MANUAL DEL CONFIG.JSON
+==============================================================================
+
+Si necesitas editar el config manualmente, abrirlo con el Bloc de notas.
+
+CAMPOS PRINCIPALES:
+
+  tenant_id           → Identificador del cliente (sin espacios)
+  api_key             → Clave secreta provista por DistriBot
+  api_url             → No cambiar: https://distribot.onrender.com
+  interval_minutes    → Cada cuantos minutos sincronizar (recomendado: 10)
+
+CONNECTOR (fuente de datos):
+  type                → excel | csv | mysql | sqlserver | access | sheets
+  path                → Ruta al archivo (excel, csv, access)
+  header_keyword      → Texto en la fila del encabezado para deteccion automatica
+                        Ejemplo: "Codigo" o "Producto"
+                        Recomendado para ERP como SICOVI con cabecera variable.
+  skip_rows           → Alternativa: numero fijo de filas a saltar (0 = encabezado en fila 1)
+
+RUTA CON FECHA AUTOMATICA:
+  "path": "C:/Inventarios/STOCK %d.%m.%y.xlsx"
+  Reemplaza %d (dia), %m (mes), %y (año corto), %Y (año largo) con la fecha de hoy.
+
+RUTA CON COMODIN:
+  "path": "C:/Inventarios/stock_*.xlsx"
+  Toma el archivo modificado mas recientemente que coincida con el patron.
+
+ALIAS EN MAPPING (cuando el nombre de columna puede variar):
+  "Cod.Prod|CODIGO|COD":   "producto_id"
+  Prueba las opciones en orden y usa la primera que encuentre.
+
+CAMPOS DISPONIBLES EN MAPPING:
+  Stock:     producto_id*, cantidad*, nombre, categoria, precio_compra, precio_venta, unidad
+  Entradas:  producto_id*, cantidad*, fecha, referencia, precio_unit, proveedor, nombre
+  Salidas:   cantidad*, fecha, producto_id, referencia, precio_unit, cliente, nombre
+  Lotes:     producto_id*, cantidad*, lote_codigo, fecha_venc, nombre
+  (* = obligatorio)
+
+MULTIPLES ARCHIVOS POR TABLA (ej: SICOVI):
+  Usar "sources" en lugar de "tablas":
+  {
+    "sources": [
+      { "label": "Stock",   "connector": { "path": "C:/stock_*.xlsx" },   "tablas": { "stock": {...} } },
+      { "label": "Compras", "connector": { "path": "C:/compras_*.xlsx" }, "tablas": { "entradas": {...} } },
+      { "label": "Ventas",  "connector": { "path": "C:/ventas_*.xlsx" },  "tablas": { "salidas": {...} } }
+    ]
+  }
+  El asistente (--setup) genera esta estructura automaticamente.
+
+
+==============================================================================
+  6. TIPOS DE CONEXION DISPONIBLES
+==============================================================================
+
+--- EXCEL ---
+  "connector": { "type": "excel", "path": "C:/Inv/stock.xlsx", "header_keyword": "Codigo" }
+
+--- CSV ---
+  "connector": { "type": "csv", "path": "C:/exports/stock.csv", "delimiter": ";" }
+
+--- MYSQL ---
+  "connector": { "type": "mysql", "host": "localhost", "port": 3306, "database": "bd", "user": "u", "password": "p" }
+
+--- SQL SERVER ---
+  "connector": { "type": "sqlserver", "host": "192.168.1.10", "port": 1433, "database": "ERP", "user": "u", "password": "p" }
+  Para instancia nombrada: "host": "SERVIDOR\\SQLEXPRESS" (sin port)
+  REQUISITO: ODBC Driver 17 for SQL Server
+
+--- MICROSOFT ACCESS ---
+  "connector": { "type": "access", "path": "C:/ERP/datos.mdb" }
+  REQUISITO: Microsoft Access Database Engine 2016
+
+--- GOOGLE SHEETS (publica) ---
+  "connector": { "type": "sheets", "sheet_id": "ID_de_la_hoja" }
+  La hoja debe estar en modo "Cualquier persona con el enlace puede ver".
+
+
+==============================================================================
+  7. MODOS DE SINCRONIZACION
+==============================================================================
+
+replace → Reemplaza todo el stock en cada sync. Usar para tabla "stock".
+append  → Solo agrega filas nuevas, nunca borra. Usar para entradas, salidas y lotes.
+
+Deduplicacion en modo append:
+  entradas / salidas → campo "referencia" (N° factura o pedido)
+  lotes              → campo "lote_codigo" + producto_id
+  Si "referencia" esta vacio, el registro SIEMPRE se inserta (riesgo de duplicados).
+
+
+==============================================================================
+  8. ACTUALIZACION REMOTA DEL CONFIG
+==============================================================================
+
+Para actualizar el config del agente sin ir fisicamente a la PC del cliente,
+agregar al config.json:
+
+  "remote_config_url":           "https://tu-servidor.com/configs/cliente.json",
+  "remote_config_check_minutes": 60
+
+Cada 60 minutos el agente descarga esa URL. Si el contenido cambio, reemplaza
+el config.json local y recarga la configuracion automaticamente.
+El config anterior se guarda como config.backup.json.
+
+La URL puede ser cualquier enlace que devuelva el JSON:
+  - Supabase Storage (publico o con token)
+  - Amazon S3 / Google Cloud Storage
+  - GitHub Gist raw
+  - Cualquier servidor web propio
+
+El asistente (--setup) puede configurar esta URL durante la instalacion.
+
+
+==============================================================================
+  9. COMANDOS MANUALES UTILES
+==============================================================================
+
+Abrir CMD en C:\DistriBot\ y ejecutar:
+
+ASISTENTE DE CONFIGURACION:
+  DistriBotAgent.exe --setup
+
+PROBAR UNA VEZ (sin loop, para verificar que funciona):
+  DistriBotAgent.exe --config config.json --once
+
+SIMULAR SIN ENVIAR DATOS (validar config y columnas):
+  DistriBotAgent.exe --config config.json --dry-run
+
+SUBIR ARCHIVOS HISTORICOS desde una carpeta:
+  DistriBotAgent.exe --config config.json --backfill --dir "C:\Historico\"
+
+EJECUTAR EN LOOP MANUAL:
+  DistriBotAgent.exe --config config.json --interval 10
+
+VER AYUDA:
+  DistriBotAgent.exe --help
+
+
+==============================================================================
+ 10. COMO VER LOS LOGS
+==============================================================================
+
+El agente escribe todo lo que hace en:
+  C:\DistriBot\distribot_agent.log
+
+Abrirlo con el Bloc de notas.
+
+Mensajes comunes:
+  [Excel] header_keyword 'Codigo' encontrado en fila 18  → Encabezado detectado OK
+  [RemoteConfig] Config actualizado                       → Config remoto aplicado
+  sin cambios, omitiendo                                  → Archivo no cambio, no se sincronizo
+  [OK] Heartbeat                                          → Servidor confirmo que el agente esta activo
+  [WARN]                                                  → Advertencia, revisar detalle
+  [ERROR]                                                 → Error, revisar detalle
+
+Errores frecuentes:
+  - Servidor dormido: Render Free Plan tarda ~30 seg en despertar
+  - Excel bloqueado: cerrar el archivo en Excel y reintentar
+  - api_key incorrecta: verificar en config.json
+  - Columnas no encontradas: revisar el mapping (copiar nombre exacto del Excel)
+
+
+==============================================================================
+ 11. DESINSTALACION
+==============================================================================
+
+1. Abrir CMD como Administrador
+2. Ejecutar:
+     schtasks /delete /tn "DistriBot Agent" /f
+3. Eliminar la carpeta: C:\DistriBot\
+
+O manualmente:
+  - Abrir "Programador de tareas" de Windows
+  - Buscar y eliminar la tarea "DistriBot Agent"
+  - Eliminar la carpeta C:\DistriBot\
+
+
+==============================================================================
+ 12. SOLUCION DE PROBLEMAS FRECUENTES
+==============================================================================
+
+PROBLEMA: El asistente no aparece durante la instalacion
+SOLUCION: Ejecutar manualmente: DistriBotAgent.exe --setup
+
+PROBLEMA: "header_keyword no encontrado en las primeras 60 filas"
+SOLUCION: Abrir el Excel y copiar el texto exacto de la celda que contiene
+          el nombre de la primera columna (ej: "Codigo", "Producto", "RUC").
+          Usarlo como header_keyword en el config.
+
+PROBLEMA: "Campos no encontrados tras mapping"
+SOLUCION: Los nombres en config.json no coinciden con el Excel.
+          Ejecutar --dry-run para ver las columnas disponibles en el log,
+          o volver a ejecutar --setup para re-mapear.
+
+PROBLEMA: El Excel no se lee (error "permission denied")
+SOLUCION: El archivo esta abierto por Excel. Cerrarlo y reintentar.
+
+PROBLEMA: Error de conexion al servidor (timeout)
+SOLUCION: El servidor puede tardar 30 seg si estuvo inactivo. Reintentar.
+
+PROBLEMA: La tarea programada no corre
+SOLUCION: Abrir "Programador de tareas", buscar "DistriBot Agent",
+          verificar que este habilitada. Si no existe, volver a correr instalar.bat.
+
+PROBLEMA: Los datos no se actualizan en el chatbot
+SOLUCION: 1. Ver log en C:\DistriBot\distribot_agent.log
+          2. Ejecutar: DistriBotAgent.exe --config config.json --once
+          3. Si hay error de autenticacion, verificar api_key
+
+PROBLEMA: El agente no funciona con Access (.mdb)
+SOLUCION: Instalar "Microsoft Access Database Engine 2016".
+          Si Office esta en 32 bits, instalar motor en 32 bits. Si no hay
+          Office o esta en 64 bits, instalar en 64 bits.
+
+
+==============================================================================
+  SOPORTE
+==============================================================================
+
+Para soporte tecnico o configuracion personalizada, contactar al proveedor
+del sistema DistriBot.
+
+Templates de configuracion por rubro disponibles en: C:\DistriBot\templates\
+
+
+==============================================================================
+  DistriBot Agent v2.0  |  distribot.onrender.com
+==============================================================================

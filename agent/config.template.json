@@ -1,0 +1,90 @@
+{
+  "_comentario": "Plantilla base del agente DistriBot. Generá tu config con: DistriBotAgent.exe --setup",
+
+  "tenant_id":        "TENANT_ID_AQUI",
+  "api_url":          "https://distribot.onrender.com",
+  "api_key":          "dbk_XXXXXXXXXXXXXXXXXXXX",
+  "interval_minutes": 10,
+
+  "_remote_config_ayuda": "Opcional — permite actualizar este config remotamente sin ir a la PC del cliente",
+  "remote_config_url":            "",
+  "remote_config_check_minutes":  60,
+
+  "connector": {
+    "type":  "excel",
+    "_tipos": "excel | csv | mysql | sqlserver | access | sheets",
+
+    "_opcion_1_ruta_fija": "C:/Inventarios/STOCK.xlsx",
+    "_opcion_2_fecha_dinamica": "C:/Inventarios/STOCK %d.%m.%y.xlsx",
+    "_opcion_3_glob": "C:/Inventarios/stock_*.xlsx",
+    "path": "C:/Ruta/al/archivo/Inventario.xlsx",
+
+    "_header_keyword_ayuda": "Reemplaza skip_rows: detecta la fila del encabezado buscando esta palabra. Recomendado para ERP como SICOVI que tienen cabecera variable.",
+    "header_keyword": "",
+
+    "_skip_rows_ayuda": "Alternativa a header_keyword: número fijo de filas a saltar. 0 = encabezado en fila 1.",
+    "skip_rows": 0
+  },
+
+  "tablas": {
+
+    "stock": {
+      "_comentario": "Inventario actual — se reemplaza completo en cada sync",
+      "hoja": "Stock",
+      "modo": "replace",
+      "mapping": {
+        "Cod.Prod|CODIGO|COD":          "producto_id",
+        "Descripcion|DESCRIPCION|DESC": "nombre",
+        "Categoria|CATEGORIA":          "categoria",
+        "Stock Actual|STOCK|CANTIDAD":  "cantidad",
+        "Precio Compra|P.COMPRA":       "precio_compra",
+        "Precio Venta|PRECIO|P.VENTA":  "precio_venta",
+        "Unidad|UND":                   "unidad"
+      }
+    },
+
+    "entradas": {
+      "_comentario": "Ingresos/compras — solo agrega registros nuevos (dedup por referencia)",
+      "hoja": "Entradas",
+      "modo": "append",
+      "mapping": {
+        "Fecha":             "fecha",
+        "Cod.Prod|CODIGO":   "producto_id",
+        "Descripcion":       "nombre",
+        "Cantidad":          "cantidad",
+        "Precio Unit":       "precio_unit",
+        "Proveedor":         "proveedor",
+        "N° Factura|Factura|Guia": "referencia"
+      }
+    },
+
+    "salidas": {
+      "_comentario": "Ventas/despachos — solo agrega registros nuevos (dedup por referencia)",
+      "hoja": "Salidas",
+      "modo": "append",
+      "mapping": {
+        "Fecha":             "fecha",
+        "Cod.Prod|CODIGO":   "producto_id",
+        "Descripcion":       "nombre",
+        "Cantidad":          "cantidad",
+        "Precio Unit":       "precio_unit",
+        "Cliente":           "cliente",
+        "N° Pedido|Pedido|Guia": "referencia"
+      }
+    },
+
+    "_lotes_ayuda": "Eliminar esta sección si el cliente no maneja lotes con fecha de vencimiento",
+    "lotes": {
+      "hoja": "Lotes",
+      "modo": "append",
+      "mapping": {
+        "Cod.Prod|CODIGO": "producto_id",
+        "Descripcion":     "nombre",
+        "N° Lote":         "lote_codigo",
+        "Cantidad":        "cantidad",
+        "Vencimiento":     "fecha_venc"
+      }
+    }
+
+  }
+}

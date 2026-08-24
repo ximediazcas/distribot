@@ -1,0 +1,78 @@
+{
+  "_industria": "distribuidora",
+  "_sistemas_comunes": [
+    "Defontana ERP (muy usado en distribuidoras medianas Perú/Chile)",
+    "SIGA / SIAF (distribuidoras con contratos estado)",
+    "StarSoft / Visual ERP",
+    "SAP Business One (distribuidoras grandes)",
+    "Sistema propio en MySQL/MariaDB (muy frecuente)"
+  ],
+  "_comentario": "Template distribuidora con conector MySQL. Las distribuidoras tienen mayor volumen — las queries incluyen filtros por sede/almacén. Si la distribuidora tiene múltiples almacenes, agregar WHERE almacen_id = 'LIMA' o el que corresponda.",
+
+  "tenant_id": "TENANT_ID_AQUI",
+  "api_key":   "dbk_XXXXXXXXXXXXXXXXXXXX",
+  "api_url":   "https://distribot.onrender.com",
+  "interval_minutes": 10,
+
+  "connector": {
+    "type":     "mysql",
+    "host":     "localhost",
+    "port":     3306,
+    "database": "erp_distribuidora",
+    "_database_alternativas": "Defontana: 'defontana_[empresa]'. StarSoft: 'starsoft_erp'. Sistema propio: preguntar al desarrollador.",
+    "user":     "distribot_reader",
+    "password": "CONTRASEÑA_AQUI",
+    "_nota_seguridad": "GRANT SELECT ON erp_distribuidora.* TO 'distribot_reader'@'localhost'; FLUSH PRIVILEGES;",
+    "_nota_remoto":    "Si la BD está en servidor central, cambiar 'host' por IP del servidor. Abrir puerto 3306 solo para la IP del agente."
+  },
+
+  "tablas": {
+
+    "stock": {
+      "modo": "replace",
+      "_query_comentario": "SKUs activos con stock. Filtrar por almacén si hay múltiples sedes — cambiar '01' por el código de almacén real.",
+      "_query_multisede":  "Para múltiples sedes: remover el WHERE cod_almacen y agregar cod_almacen como campo extra en el SELECT.",
+      "query": "SELECT p.codigo AS producto_id, p.descripcion AS nombre, p.linea AS categoria, i.stock_actual AS cantidad, p.precio_compra, p.precio_venta AS precio_venta, p.unidad FROM productos p INNER JOIN inventario i ON p.codigo = i.cod_producto WHERE p.activo = 1 AND i.cod_almacen = '01' ORDER BY p.codigo",
+      "mapping": {
+        "producto_id":  "producto_id",
+        "nombre":       "nombre",
+        "categoria":    "categoria",
+        "cantidad":     "cantidad",
+        "precio_compra":"precio_compra",
+        "precio_venta": "precio_venta",
+        "unidad":       "unidad"
+      }
+    },
+
+    "entradas": {
+      "modo": "append",
+      "_query_comentario": "Órdenes de compra recibidas últimos 90 días. Incluye JOIN con proveedor para nombre completo.",
+      "query": "SELECT oc.fecha_recepcion AS fecha, od.cod_producto AS producto_id, p.descripcion AS nombre, od.cantidad_recibida AS cantidad, od.precio_unit, pr.razon_social AS proveedor, oc.nro_orden AS referencia FROM ordenes_compra oc INNER JOIN ordenes_compra_det od ON oc.id_orden = od.id_orden INNER JOIN productos p ON od.cod_producto = p.codigo INNER JOIN proveedores pr ON oc.cod_proveedor = pr.codigo WHERE oc.fecha_recepcion >= DATE_SUB(NOW(), INTERVAL 90 DAY) AND oc.estado = 'RECIBIDA' ORDER BY oc.fecha_recepcion DESC",
+      "mapping": {
+        "fecha":       "fecha",
+        "producto_id": "producto_id",
+        "nombre":      "nombre",
+        "cantidad":    "cantidad",
+        "precio_unit": "precio_unit",
+        "proveedor":   "proveedor",
+        "referencia":  "referencia"
+      }
+    },
+
+    "salidas": {
+      "modo": "append",
+      "_query_comentario": "Pedidos despachados últimos 90 días. Incluye JOIN con cliente para razón social.",
+      "query": "SELECT g.fecha_emision AS fecha, gd.cod_producto AS producto_id, p.descripcion AS nombre, gd.cantidad AS cantidad, gd.precio_unit, c.razon_social AS cliente, g.nro_guia AS referencia FROM guias_remision g INNER JOIN guias_remision_det gd ON g.id_guia = gd.id_guia INNER JOIN productos p ON gd.cod_producto = p.codigo INNER JOIN clientes c ON g.cod_cliente = c.codigo WHERE g.fecha_emision >= DATE_SUB(NOW(), INTERVAL 90 DAY) AND g.estado = 'EMITIDA' ORDER BY g.fecha_emision DESC",
+      "mapping": {
+        "fecha":       "fecha",
+        "producto_id": "producto_id",
+        "nombre":      "nombre",
+        "cantidad":    "cantidad",
+        "precio_unit": "precio_unit",
+        "cliente":     "cliente",
+        "referencia":  "referencia"
+      }
+    }
+
+  }
+}

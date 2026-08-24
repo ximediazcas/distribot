@@ -1,0 +1,19 @@
+target-version = "py311"
+line-length = 120
+
+[lint]
+# Set de reglas explícito. Sin esto se hereda el default de la versión de ruff
+# instalada, y el CI hace `pip install ruff` sin pin: ruff 0.16 amplió ese
+# default (I, UP, BLE, DTZ, PIE, G, RUF) y tumbó el lint de golpe con ~2000
+# hallazgos en código que nadie había tocado. Ampliar aquí a propósito, no por
+# actualización de la herramienta.
+select = ["E4", "E7", "E9", "F"]
+ignore = [
+    # E402 — import no al tope del archivo: intencional en FastAPI/main.py
+    # (load_dotenv() debe correr antes de importar módulos que leen env vars)
+    "E402",
+    # E741 — nombre de variable ambiguo (l, O, I): legacy code, no crítico
+    "E741",
+    # E731 — lambda asignada a variable: legacy code
+    "E731",
+]

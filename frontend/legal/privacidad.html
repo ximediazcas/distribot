@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — DistriBot</title>
+  <meta name="description" content="Política de privacidad y tratamiento de datos personales de DistriBot, conforme a la Ley 29733 de la República del Perú." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ─── Reset ─────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#f6f1e8;color:#0b1f3a;font-size:16px;line-height:1.6;overflow-x:hidden}
+img,svg{display:block}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+
+/* ─── Variables ──────────────────────────── */
+:root{
+  --green:#c47c1a;
+  --green-dim:rgba(244,163,64,.10);
+  --dark:#f6f1e8;
+  --dark2:#ede7db;
+  --surface:#ffffff;
+  --surface2:#ede7db;
+  --border:rgba(11,31,58,.10);
+  --border-strong:rgba(11,31,58,.18);
+  --text:#0b1f3a;
+  --text-dim:#334155;
+  --text-muted:#64748b;
+  --font-head:'Sora',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+  --r:12px;
+}
+
+/* ─── Scrollbar ──────────────────────────── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(11,31,58,.15);border-radius:2px}
+
+/* ─── Scroll Reveal ──────────────────────── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+.reveal.up{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.08s}
+.reveal-d2{transition-delay:.16s}
+.reveal-d3{transition-delay:.24s}
+
+/* ─── Nav ────────────────────────────────── */
+.lp-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:68px;
+  transition:background .3s,border-bottom .3s,backdrop-filter .3s;
+}
+.lp-nav.scrolled{
+  background:rgba(246,241,232,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-size:20px;font-weight:700}
+.nav-icon{color:var(--green);font-size:24px;line-height:1}
+.nav-brand em{color:var(--green);font-style:normal}
+.nav-back{
+  font-family:var(--font-head);font-size:14px;font-weight:600;
+  color:var(--text-dim);
+  display:flex;align-items:center;gap:6px;
+  transition:color .15s;
+}
+.nav-back:hover{color:var(--green)}
+
+/* ─── Page Hero ──────────────────────────── */
+.page-hero{
+  position:relative;z-index:1;
+  padding:140px 5% 80px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+}
+.page-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green-dim);border:1px solid rgba(196,124,26,.25);
+  border-radius:999px;padding:6px 16px;
+  font-size:12px;font-weight:500;font-family:var(--font-head);color:var(--green);
+  letter-spacing:.3px;margin-bottom:24px;
+  animation:badgeIn .6s cubic-bezier(.22,.68,0,1.05) both;
+}
+.page-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+@keyframes badgeIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+.page-title{
+  font-family:var(--font-head);font-size:clamp(36px,5vw,60px);
+  font-weight:800;line-height:1.05;letter-spacing:-1.5px;
+  color:var(--text);margin-bottom:16px;
+  animation:titleIn .7s cubic-bezier(.22,.68,0,1.05) .1s both;
+}
+@keyframes titleIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.page-title em{color:var(--green);font-style:normal}
+
+.page-meta{
+  font-family:var(--font-mono);font-size:13px;color:var(--text-muted);
+  animation:titleIn .7s cubic-bezier(.22,.68,0,1.05) .2s both;
+  margin-top:8px;
+}
+
+/* ─── Legal Content ──────────────────────── */
+.legal-wrap{
+  position:relative;z-index:1;
+  padding:72px 5% 80px;
+}
+.legal-content{
+  max-width:760px;
+  margin:0 auto;
+}
+
+.legal-section{
+  margin-bottom:56px;
+  animation:titleIn .6s cubic-bezier(.22,.68,0,1.05) both;
+}
+
+.legal-section h2{
+  font-family:var(--font-head);font-size:20px;font-weight:700;
+  color:var(--text);margin-bottom:16px;
+  padding-left:16px;
+  border-left:3px solid var(--green);
+  line-height:1.3;
+}
+
+.legal-section h3{
+  font-family:var(--font-head);font-size:15px;font-weight:700;
+  color:var(--text-dim);margin-bottom:10px;margin-top:20px;
+  text-transform:uppercase;letter-spacing:.5px;
+}
+
+.legal-section p{
+  color:var(--text-dim);font-size:15px;line-height:1.75;font-weight:300;
+  margin-bottom:14px;
+}
+.legal-section p:last-child{margin-bottom:0}
+
+.legal-section strong{color:var(--text);font-weight:500}
+
+.legal-section a{
+  color:var(--green);text-decoration:underline;text-underline-offset:3px;
+  opacity:.85;transition:opacity .15s;
+}
+.legal-section a:hover{opacity:1}
+
+/* Lists */
+.legal-list{
+  list-style:none;display:flex;flex-direction:column;gap:10px;
+  margin-top:10px;margin-bottom:14px;padding:0;
+}
+.legal-list li{
+  display:flex;align-items:flex-start;gap:10px;
+  color:var(--text-dim);font-size:15px;line-height:1.7;font-weight:300;
+  padding-left:4px;
+}
+.legal-list li::before{
+  content:'✓';
+  color:var(--green);font-size:13px;font-weight:700;
+  flex-shrink:0;margin-top:3px;
+}
+
+/* Data cards grid */
+.data-cards{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0;
+}
+.data-card{
+  background:var(--surface);border:1px solid var(--border-strong);
+  border-radius:var(--r);padding:18px 20px;
+}
+.data-card-label{
+  font-family:var(--font-head);font-size:11px;font-weight:700;
+  color:var(--green);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;
+}
+.data-card-items{
+  display:flex;flex-direction:column;gap:5px;
+}
+.data-card-item{
+  font-size:13px;color:var(--text-dim);font-weight:300;line-height:1.5;
+  display:flex;align-items:flex-start;gap:7px;
+}
+.data-card-item::before{
+  content:'·';color:var(--green);flex-shrink:0;font-size:16px;line-height:1.2;
+}
+
+/* Retention table */
+.retention-table{
+  background:var(--surface);border:1px solid var(--border-strong);
+  border-radius:var(--r);overflow:hidden;margin:20px 0;
+}
+.ret-row{
+  display:grid;grid-template-columns:2fr 1fr;
+  padding:11px 20px;border-bottom:1px solid var(--border);
+  font-size:14px;align-items:center;gap:12px;
+}
+.ret-row:last-child{border-bottom:none}
+.ret-row.header{
+  background:rgba(11,31,58,.03);
+  font-family:var(--font-head);font-size:11px;font-weight:700;
+  color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;
+}
+.ret-row .ret-type{color:var(--text-dim);font-weight:300}
+.ret-row .ret-period{font-family:var(--font-mono);font-size:13px;color:var(--green)}
+
+/* Callout box */
+.legal-callout{
+  background:var(--green-dim);border:1px solid rgba(196,124,26,.20);
+  border-radius:var(--r);padding:18px 22px;margin:20px 0;
+  display:flex;align-items:flex-start;gap:12px;
+}
+.legal-callout-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.legal-callout p{margin:0;font-size:14px;color:var(--text-dim);font-weight:300}
+.legal-callout strong{color:var(--green)}
+
+/* Rights grid */
+.rights-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;
+}
+.right-item{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:14px 16px;
+}
+.right-item-title{font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px}
+.right-item-desc{font-size:13px;color:var(--text-dim);font-weight:300;line-height:1.55}
+
+/* ─── Footer ─────────────────────────────── */
+.legal-footer{
+  position:relative;z-index:1;
+  border-top:1px solid var(--border);
+  padding:32px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.footer-copy{font-size:13px;color:var(--text-muted);font-family:var(--font-head);font-weight:500}
+.footer-copy em{color:var(--green);font-style:normal}
+.footer-legal-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-legal-links a{
+  font-size:13px;color:var(--text-muted);font-family:var(--font-head);font-weight:500;
+  transition:color .15s;
+}
+.footer-legal-links a:hover{color:var(--green)}
+
+@media(max-width:640px){
+  .legal-footer{flex-direction:column;align-items:flex-start}
+  .data-cards{grid-template-columns:1fr}
+  .rights-grid{grid-template-columns:1fr}
+  .ret-row{grid-template-columns:1fr}
+  .ret-row .ret-period{margin-top:4px}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="lp-nav" id="nav">
+  <a href="/" class="nav-brand">
+    <span class="nav-icon">◈</span>
+    Distri<em>Bot</em>
+  </a>
+  <a href="/" class="nav-back">← Inicio</a>
+</nav>
+
+<!-- Hero -->
+<section class="page-hero">
+  <div class="page-badge">
+    <span class="page-badge-dot"></span>
+    Documento Legal
+  </div>
+  <h1 class="page-title">Política de <em>Privacidad</em></h1>
+  <p class="page-meta">Última actualización: agosto 2026 &nbsp;·&nbsp; Versión 1.1 &nbsp;·&nbsp; Ley 29733 Perú</p>
+</section>
+
+<!-- Content -->
+<main class="legal-wrap">
+  <div class="legal-content">
+
+    <div class="legal-section reveal">
+      <p>En DistriBot nos tomamos en serio la privacidad de tus datos. Esta política explica qué información recopilamos, para qué la usamos y cómo la protegemos, en cumplimiento de la <strong>Ley N.° 29733 — Ley de Protección de Datos Personales</strong> de la República del Perú y su reglamento aprobado por D.S. 003-2013-JUS.</p>
+      <p>Esta política forma parte del conjunto documental que regula el servicio. En caso de discrepancia entre documentos prevalece, en este orden: el contrato firmado, el <a href="/sla">SLA</a>, los <a href="/terminos">Términos y Condiciones</a>, esta política y, en último lugar, el material comercial.</p>
+    </div>
+
+    <div class="legal-section reveal reveal-d1">
+      <h2>1. Responsable del Tratamiento</h2>
+      <p>El responsable del banco de datos personales es <strong>DistriBot</strong>, servicio operado en la República del Perú. Para consultas sobre el tratamiento de tus datos personales puedes contactarnos a través de los canales de soporte disponibles en la plataforma.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>2. Datos que Recopilamos</h2>
+      <p>Recopilamos únicamente la información necesaria para prestar el Servicio:</p>
+
+      <div class="data-cards">
+        <div class="data-card">
+          <div class="data-card-label">Datos de cuenta</div>
+          <div class="data-card-items">
+            <span class="data-card-item">Nombre de la empresa (tenant)</span>
+            <span class="data-card-item">Nombre de usuario</span>
+            <span class="data-card-item">Contraseña (hasheada con bcrypt — nunca en texto claro)</span>
+            <span class="data-card-item">Correo electrónico de contacto</span>
+          </div>
+        </div>
+        <div class="data-card">
+          <div class="data-card-label">Datos de inventario</div>
+          <div class="data-card-items">
+            <span class="data-card-item">Stock y catálogo de productos</span>
+            <span class="data-card-item">Movimientos de entradas y salidas</span>
+            <span class="data-card-item">Precios y unidades</span>
+            <span class="data-card-item">Información de sedes</span>
+          </div>
+        </div>
+        <div class="data-card">
+          <div class="data-card-label">Datos de uso</div>
+          <div class="data-card-items">
+            <span class="data-card-item">Logs de acceso (365 días)</span>
+            <span class="data-card-item">Historial de conversaciones con el chat IA (vigencia del contrato)</span>
+          </div>
+        </div>
+        <div class="data-card">
+          <div class="data-card-label">Datos técnicos</div>
+          <div class="data-card-items">
+            <span class="data-card-item">Dirección IP de acceso</span>
+            <span class="data-card-item">User-agent del navegador</span>
+            <span class="data-card-item">Timestamps de operaciones</span>
+          </div>
+        </div>
+      </div>
+
+      <p><strong>No recopilamos</strong> datos de tarjetas de crédito directamente (el procesamiento de pagos lo gestiona un proveedor externo certificado), ni datos sensibles de categoría especial según la Ley 29733.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>3. Finalidad y Base Legal del Tratamiento</h2>
+      <p>Utilizamos tus datos exclusivamente para:</p>
+      <ul class="legal-list">
+        <li>Operar y mantener el Servicio de gestión de inventario.</li>
+        <li>Autenticar el acceso y garantizar el aislamiento entre tenants (multi-tenant).</li>
+        <li>Enviar alertas automáticas de stock crítico y notificaciones de servicio.</li>
+        <li>Brindar soporte técnico cuando lo solicites.</li>
+        <li>Mejorar la estabilidad y rendimiento de la plataforma mediante análisis de logs agregados.</li>
+        <li>Cumplir obligaciones legales y regulatorias aplicables.</li>
+      </ul>
+      <p>No utilizamos tus datos para publicidad, perfilado comercial ni los cedemos a terceros con fines distintos a los indicados en esta política.</p>
+
+      <p><strong>Base legal.</strong> Conforme a la Ley N.° 29733 y su reglamento, el tratamiento se ampara en:</p>
+      <ul class="legal-list">
+        <li>La <strong>ejecución del contrato</strong> de prestación de servicios celebrado con tu empresa, para todo lo necesario para prestar el Servicio.</li>
+        <li>El <strong>consentimiento</strong> del titular, prestado al crear su cuenta de usuario, revocable en cualquier momento conforme a la sección 8.</li>
+        <li>El <strong>cumplimiento de obligaciones legales</strong> que resulten exigibles a DistriBot.</li>
+      </ul>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>4. Inteligencia Artificial</h2>
+      <p>DistriBot incorpora asistentes de IA que funcionan sobre modelos de lenguaje operados por proveedores externos. Cuando realizas una consulta al chat, el mensaje y el contexto necesario de tu inventario se envían a los servidores de dichos proveedores para generar la respuesta.</p>
+
+      <p>Utilizamos <strong>dos proveedores de IA</strong>, ambos con servidores en Estados Unidos:</p>
+      <ul class="legal-list">
+        <li><strong>Anthropic</strong> (modelo Claude) — proveedor primario.</li>
+        <li><strong>Groq</strong> (modelo Llama 3.3) — proveedor de respaldo. Se activa de forma automática cuando la llamada a Anthropic falla o no hay credenciales de Anthropic configuradas, de modo que el servicio no se interrumpa.</li>
+      </ul>
+
+      <div class="legal-callout">
+        <span class="legal-callout-icon">🤖</span>
+        <p><strong>Importante sobre la IA:</strong> El respaldo es automático, por lo que una consulta concreta puede ser procesada por cualquiera de los dos proveedores sin aviso previo. Según sus respectivas políticas de uso de API, los datos enviados no se emplean para entrenar modelos. Consulta la <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Política de Privacidad de Anthropic</a> y la <a href="https://groq.com/privacy-policy/" target="_blank" rel="noopener">Política de Privacidad de Groq</a>.</p>
+      </div>
+
+      <p>Recomendamos no incluir información personal sensible (DNI, datos bancarios, datos de salud) en los mensajes del chat, ya que no son necesarios para la operación del inventario.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>5. Almacenamiento y Ubicación de los Datos</h2>
+      <p>Los datos del Servicio se alojan en la siguiente infraestructura:</p>
+      <ul class="legal-list">
+        <li><strong>Base de datos:</strong> Supabase (PostgreSQL) en servidores de Amazon Web Services (AWS), región São Paulo, Brasil.</li>
+        <li><strong>Servidor backend:</strong> Render.com, con servidores en Estados Unidos.</li>
+        <li><strong>Transmisión:</strong> Todos los datos en tránsito están cifrados con TLS 1.2 o superior (HTTPS obligatorio).</li>
+      </ul>
+      <p>Al aceptar estos términos, reconoces que tus datos pueden ser procesados en los países mencionados, los cuales cuentan con niveles de protección adecuados para la prestación del Servicio.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>6. Compartición de Datos con Terceros</h2>
+      <p>DistriBot <strong>no vende, alquila ni comercializa</strong> tus datos personales. Compartimos información únicamente con los siguientes proveedores de infraestructura, estrictamente necesarios para operar el Servicio:</p>
+      <ul class="legal-list">
+        <li><strong>Anthropic</strong> (EE.UU.): Para procesar las consultas del asistente de IA.</li>
+        <li><strong>Groq</strong> (EE.UU.): Para procesar las consultas del asistente de IA cuando actúa el respaldo automático descrito en la sección 4.</li>
+        <li><strong>Supabase</strong> (AWS, Brasil): Para el almacenamiento y gestión de la base de datos.</li>
+        <li><strong>Render.com</strong> (EE.UU.): Para el alojamiento y ejecución del backend.</li>
+      </ul>
+      <p>Todos estos proveedores actúan como encargados del tratamiento y están sujetos a obligaciones de confidencialidad y seguridad. No realizamos transferencias adicionales sin informarte previamente.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>7. Retención de Datos</h2>
+      <p>Conservamos los datos el tiempo mínimo necesario para cumplir con las finalidades descritas:</p>
+
+      <div class="retention-table">
+        <div class="ret-row header">
+          <span>Tipo de dato</span>
+          <span>Período de retención</span>
+        </div>
+        <div class="ret-row">
+          <span class="ret-type">Logs de autenticación y acceso</span>
+          <span class="ret-period">365 días</span>
+        </div>
+        <div class="ret-row">
+          <span class="ret-type">Historial de conversaciones IA</span>
+          <span class="ret-period">Vigencia del contrato</span>
+        </div>
+        <div class="ret-row">
+          <span class="ret-type">Datos de inventario (stock, movimientos)</span>
+          <span class="ret-period">Vigencia del contrato</span>
+        </div>
+        <div class="ret-row">
+          <span class="ret-type">Datos de cuenta (usuario, empresa)</span>
+          <span class="ret-period">Vigencia del contrato</span>
+        </div>
+        <div class="ret-row">
+          <span class="ret-type">Datos tras la terminación del servicio</span>
+          <span class="ret-period">30 días de gracia para exportación</span>
+        </div>
+        <div class="ret-row">
+          <span class="ret-type">Copias de seguridad</span>
+          <span class="ret-period">7 días</span>
+        </div>
+      </div>
+
+      <p>Durante los 30 días de gracia posteriores a la terminación puedes solicitar la exportación de tus datos. Vencido ese plazo, los datos se eliminan a tu solicitud y, en su defecto, dentro de los 30 días siguientes. La limpieza de los registros de autenticación es un procedimiento que ejecutamos de forma periódica, no un borrado instantáneo al cumplirse el día 365.</p>
+
+      <div class="legal-callout">
+        <span class="legal-callout-icon">💾</span>
+        <p><strong>Sobre las copias de seguridad:</strong> el borrado de datos no es instantáneo en todas las capas. Nuestra base de datos genera copias de seguridad diarias con una retención de <strong>7 días</strong>, por lo que un dato eliminado puede subsistir en una copia hasta 7 días adicionales antes de desaparecer por rotación automática. Transcurrido ese plazo la eliminación es irreversible.</p>
+      </div>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>8. Derechos del Titular</h2>
+      <p>Conforme a la <strong>Ley N.° 29733</strong> de Protección de Datos Personales del Perú, tienes derecho a:</p>
+
+      <div class="rights-grid">
+        <div class="right-item">
+          <div class="right-item-title">Derecho de Acceso</div>
+          <div class="right-item-desc">Conocer qué datos personales tuyos tenemos almacenados y cómo los usamos.</div>
+        </div>
+        <div class="right-item">
+          <div class="right-item-title">Derecho de Rectificación</div>
+          <div class="right-item-desc">Solicitar la corrección de datos inexactos o incompletos.</div>
+        </div>
+        <div class="right-item">
+          <div class="right-item-title">Derecho de Cancelación</div>
+          <div class="right-item-desc">Pedir la eliminación de tus datos cuando ya no sean necesarios para la finalidad del tratamiento.</div>
+        </div>
+        <div class="right-item">
+          <div class="right-item-title">Derecho de Oposición</div>
+          <div class="right-item-desc">Oponerte al tratamiento de tus datos en situaciones justificadas.</div>
+        </div>
+      </div>
+
+      <p>Para ejercer cualquiera de estos derechos, comunícate con nosotros a través del soporte de la plataforma. Los plazos máximos de atención son los que fija el Reglamento de la Ley N.° 29733 (D.S. 003-2013-JUS):</p>
+      <ul class="legal-list">
+        <li><strong>Acceso:</strong> 20 días hábiles desde la recepción de la solicitud.</li>
+        <li><strong>Rectificación, cancelación y oposición:</strong> 10 días hábiles desde la recepción de la solicitud.</li>
+      </ul>
+      <p>Si no atendemos tu solicitud dentro de estos plazos, o si consideras que la respuesta no es satisfactoria, puedes acudir a la <strong>Autoridad Nacional de Protección de Datos Personales (ANPDP)</strong> del Ministerio de Justicia y Derechos Humanos.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>9. Seguridad de los Datos</h2>
+      <p>Implementamos medidas técnicas y organizativas razonables para proteger tus datos:</p>
+      <ul class="legal-list">
+        <li><strong>Autenticación:</strong> JWT (JSON Web Tokens) con expiración controlada para cada sesión.</li>
+        <li><strong>Contraseñas:</strong> Hasheadas con bcrypt, nunca almacenadas en texto plano.</li>
+        <li><strong>Cifrado en tránsito:</strong> HTTPS/TLS 1.2+ en todas las comunicaciones.</li>
+        <li><strong>Aislamiento multi-tenant:</strong> Cada empresa opera en un espacio de datos completamente separado a nivel de base de datos.</li>
+        <li><strong>Control de acceso:</strong> Permisos por rol y verificación del estado activo del tenant en cada petición.</li>
+      </ul>
+      <p>Ante cualquier incidente de seguridad que afecte tus datos, te notificaremos en los plazos establecidos por la legislación peruana.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>10. Cambios a esta Política</h2>
+      <p>Podemos actualizar esta Política de Privacidad para reflejar cambios en el Servicio, en la legislación aplicable o en nuestras prácticas internas. Te notificaremos los cambios relevantes por correo electrónico o mediante un aviso en la plataforma con al menos <strong>30 días calendario de anticipación</strong>, el mismo plazo de preaviso que aplica a los cambios de tarifas y de funcionalidades.</p>
+      <p>La versión vigente siempre estará disponible en esta página con la fecha de última actualización claramente indicada.</p>
+    </div>
+
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="legal-footer">
+  <span class="footer-copy">© 2026 Distri<em>Bot</em> &nbsp;·&nbsp; Hecho en Perú 🇵🇪</span>
+  <nav class="footer-legal-links">
+    <a href="/terminos">Términos y Condiciones</a>
+    <a href="/sla">SLA</a>
+    <a href="/cookies">Política de Cookies</a>
+    <a href="/">Inicio</a>
+  </nav>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('up'); io.unobserve(e.target); } });
+}, { threshold: 0.08 });
+reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>

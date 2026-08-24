@@ -1,0 +1,100 @@
+{
+  "_erp": "SICOVI",
+  "_descripcion": "Distribuidora de bebidas con SICOVI. 3 archivos Excel separados: stock, entradas (compras) y salidas (ventas). Los archivos tienen cabecera larga con RUC y Razón Social antes de los datos.",
+  "_notas": [
+    "SICOVI no incluye producto_id en el reporte de ventas (salidas). Se mapea RUC como referencia para dedup, pero RUC=0 (Varios) nunca deduplica — considerá dejar referencia vacía si no hay ID de factura.",
+    "Los archivos tienen fecha en el nombre: inventario_18032026.xlsx → usar glob * o patrón strftime.",
+    "header_keyword reemplaza skip_rows fijo: detecta automáticamente la fila del encabezado aunque cambie entre exportes.",
+    "Si SICOVI agrega o quita filas de cabecera en distintas versiones, header_keyword lo resuelve sin tocar el config."
+  ],
+
+  "tenant_id": "TENANT_ID_AQUI",
+  "api_key":   "dbk_XXXXXXXXXXXXXXXXXXXX",
+  "api_url":   "https://distribot.onrender.com",
+  "interval_minutes": 15,
+
+  "connector": {
+    "type":           "excel",
+    "_path_glob":     "C:/SICOVI/inventario_*.xlsx",
+    "_path_fecha":    "C:/SICOVI/inventario_%d%m%Y.xlsx",
+    "path":           "C:/SICOVI/inventario_*.xlsx",
+    "header_keyword": "Código"
+  },
+
+  "_estructura": "SICOVI exporta 3 archivos distintos — uno por tabla. Usar multi-source (ver abajo) si están en la misma carpeta.",
+
+  "sources": [
+
+    {
+      "label": "Stock",
+      "connector": {
+        "path":           "C:/SICOVI/stock_*.xlsx",
+        "header_keyword": "Código"
+      },
+      "tablas": {
+        "stock": {
+          "hoja": "Hoja1",
+          "modo": "replace",
+          "mapping": {
+            "Código|CODIGO|Cod.Prod|COD.PROD":           "producto_id",
+            "Descripción|DESCRIPCION|Producto|PRODUCTO": "nombre",
+            "Línea|LINEA|Categoría|CATEGORIA|Familia":   "categoria",
+            "Stock|STOCK|Existencia|Saldo|SALDO":        "cantidad",
+            "P.Costo|Costo|COSTO|P.Compra":              "precio_compra",
+            "P.Venta|Precio|PRECIO|P.Dist":              "precio_venta",
+            "Unidad|UND|Presentación":                   "unidad"
+          }
+        }
+      }
+    },
+
+    {
+      "label": "Entradas (Compras)",
+      "connector": {
+        "path":           "C:/SICOVI/compras_*.xlsx",
+        "header_keyword": "Código"
+      },
+      "tablas": {
+        "entradas": {
+          "hoja": "Hoja1",
+          "modo": "append",
+          "_referencia_nota": "Usar N° de factura/guía como referencia para evitar duplicados en re-sync",
+          "mapping": {
+            "Fecha|FECHA|F.Ingreso|Fec.Ingreso":                 "fecha",
+            "Código|CODIGO|Cod.Prod":                            "producto_id",
+            "Descripción|DESCRIPCION|Producto":                  "nombre",
+            "Cantidad|CANTIDAD|Cant.|Unidades":                  "cantidad",
+            "Costo Unit.|P.Unit|P.Costo|Costo Unitario":         "precio_unit",
+            "Proveedor|PROVEEDOR|Razón Social Prov.":            "proveedor",
+            "N°Factura|Factura|N°Guia|Guía|Serie|Nro.Comprobante": "referencia"
+          }
+        }
+      }
+    },
+
+    {
+      "label": "Salidas (Ventas)",
+      "connector": {
+        "path":           "C:/SICOVI/ventas_*.xlsx",
+        "header_keyword": "RUC"
+      },
+      "tablas": {
+        "salidas": {
+          "hoja": "Hoja1",
+          "modo": "append",
+          "_producto_id_nota": "SICOVI no exporta código de producto en ventas. Sin producto_id el chatbot no puede cruzar stock con salidas por código. Pedirle a SICOVI que exporte con código si es posible.",
+          "_referencia_nota": "RUC del cliente como referencia — OJO: RUC=0 o 'Varios' no deduplica. Si no hay RUC único, dejar referencia vacía (siempre inserta).",
+          "mapping": {
+            "Fecha|FECHA|F.Venta|Fec.Venta":               "fecha",
+            "Descripción|DESCRIPCION|Producto|PRODUCTO":   "nombre",
+            "Cantidad|CANTIDAD|Cant.|Unidades":             "cantidad",
+            "P.Venta|Precio|P.Unit|Precio Unit.":          "precio_unit",
+            "Cliente|CLIENTE|Razón Social|Nombre Cliente": "cliente",
+            "RUC|Ruc|N°RUC":                               "referencia"
+          }
+        }
+      }
+    }
+
+  ]
+}

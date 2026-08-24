@@ -1,0 +1,76 @@
+{
+  "_industria": "restaurante",
+  "_casos_de_uso": [
+    "Restaurante con control de insumos de cocina",
+    "Cafetería o pollerìa con almacén centralizado",
+    "Cadena de food service con hoja de inventario diario"
+  ],
+  "_comentario": "Template restaurante — columnas típicas de Perú. Los restaurantes controlan INSUMOS (ingredientes), no productos de venta. Las 'salidas' representan consumo de cocina, no ventas al cliente. Suelen tener fila de título antes del encabezado → skip_rows:1. Sin lotes (salvo casos específicos como carnes con guía sanitaria).",
+
+  "tenant_id": "TENANT_ID_AQUI",
+  "api_key":   "dbk_XXXXXXXXXXXXXXXXXXXX",
+  "api_url":   "https://distribot.onrender.com",
+  "interval_minutes": 60,
+  "_interval_comentario": "60 min: restaurantes actualizan inventario una vez por turno. Para cadenas con muchos locales, bajar a 30.",
+
+  "connector": {
+    "type":      "excel",
+    "path":      "C:/Restaurante/Inventario_Almacen.xlsx",
+    "_path_alternativo": "C:/Restaurante/INV_COCINA_*.xlsx",
+    "skip_rows": 1,
+    "_skip_rows_comentario": "Restaurantes suelen tener nombre del local o fecha en fila 1. El encabezado real empieza en fila 2. Si no hay título, cambiar a 0."
+  },
+
+  "tablas": {
+
+    "stock": {
+      "_comentario": "Inventario de insumos. La unidad es CRÍTICA aquí: kg, lt, und, docena. Revisar bien el campo 'UND'.",
+      "hoja": "INVENTARIO",
+      "_hoja_alternativas": "Otros nombres frecuentes: 'Almacen', 'Insumos', 'Stock_Cocina', 'Ingredientes', 'INVENTARIO'",
+      "modo": "replace",
+      "skip_rows": 1,
+      "mapping": {
+        "COD|CODIGO|ID_PROD|N°":                       "producto_id",
+        "INSUMO|PRODUCTO|INGREDIENTE|DESCRIPCION":     "nombre",
+        "GRUPO|CATEGORIA|AREA|TIPO|FAMILIA":           "categoria",
+        "STOCK|CANT_ACT|INVENTARIO|SALDO|EXISTENCIA":  "cantidad",
+        "P.COMPRA|COSTO|C.UNIT|PRECIO_COMPRA":        "precio_compra",
+        "P.UNIT|PRECIO_VENTA|PRECIO|P.VENTA":         "precio_venta",
+        "UND|MEDIDA|UNIDAD|KG|LT|UND_MED":            "unidad"
+      }
+    },
+
+    "entradas": {
+      "_comentario": "Compras a proveedores de alimentos. 'referencia' = N° Factura o Guía del proveedor.",
+      "hoja": "COMPRAS",
+      "_hoja_alternativas": "Otros nombres: 'Ingresos', 'Recepciones', 'Compras_Alm', 'Pedidos_Prov'",
+      "modo": "append",
+      "mapping": {
+        "FECHA|FECHA_ING|F.COMPRA|F.RECEP":            "fecha",
+        "COD|CODIGO|ID_PROD":                          "producto_id",
+        "INSUMO|PRODUCTO|INGREDIENTE|DESCRIPCION":     "nombre",
+        "CANT|CANTIDAD|KG|LT|UNIDADES":                "cantidad",
+        "C.UNIT|COSTO_UNIT|P.UNIT|PRECIO_UNIT":        "precio_unit",
+        "PROVEEDOR|DISTRIBUIDORA|MERCADO|ABASTECEDOR": "proveedor",
+        "FACTURA|GUIA|DOC|NRO_DOC|REFERENCIA":        "referencia"
+      }
+    },
+
+    "salidas": {
+      "_comentario": "Consumo de cocina — NO son ventas al cliente. 'cliente' = área que consume (Cocina, Bar, Pastelería). 'referencia' = N° Vale o Ticket interno.",
+      "hoja": "CONSUMOS",
+      "_hoja_alternativas": "Otros nombres: 'Salidas', 'Despachos_Coc', 'Consumo_Diario', 'Mermas', 'Uso_Cocina'",
+      "modo": "append",
+      "mapping": {
+        "FECHA|FECHA_CON|F.CONSUMO|F.USO":             "fecha",
+        "COD|CODIGO|ID_PROD":                          "producto_id",
+        "INSUMO|PRODUCTO|INGREDIENTE":                 "nombre",
+        "CANT|CANTIDAD|KG|LT|USADO":                   "cantidad",
+        "C.UNIT|COSTO_UNIT|P.UNIT":                    "precio_unit",
+        "AREA_CONSUMO|DESTINO|COCINA|AREA|SECCION":    "cliente",
+        "VALE|TICKET|REF|NRO_VALE|REFERENCIA|ORDEN":  "referencia"
+      }
+    }
+
+  }
+}

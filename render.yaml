@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: distribot-backend
+    runtime: docker
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      # Dominios reales separados por coma, p.ej. "https://distribot.pe,https://www.distribot.pe".
+      # Se define en el dashboard (sync: false) a proposito: con "*" el backend desactiva
+      # allow_credentials y la sesion por cookie deja de funcionar cross-origin. Si queda sin
+      # definir en produccion, la app falla al arrancar (backend/main.py) en vez de servir
+      # con CORS abierto.
+      - key: ALLOWED_ORIGINS
+        sync: false
+      # El codigo lee ENVIRONMENT, no ENV. Con el nombre equivocado is_prod era False en
+      # produccion y la cookie de sesion se emitia sin el flag Secure.
+      - key: ENVIRONMENT
+        value: production

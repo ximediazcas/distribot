@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DistriBot — Generador de config.json</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/wizard.css">
+</head>
+<body>
+  <div class="wz-container">
+
+    <!-- ── Header ── -->
+    <header class="wz-header">
+      <div class="wz-brand">
+        <div class="brand">
+          <span class="brand-mark">▦</span>
+          Distri<em>Bot</em>
+        </div>
+        <span class="wz-subtitle">/ Generador de config.json</span>
+      </div>
+      <nav class="wz-steps-ind">
+        <div class="wz-step-ind active" data-step="1">
+          <span class="step-num">1</span>
+          <span class="step-label">Fuente</span>
+        </div>
+        <div class="wz-connector"></div>
+        <div class="wz-step-ind" data-step="2">
+          <span class="step-num">2</span>
+          <span class="step-label">Mapeo</span>
+        </div>
+        <div class="wz-connector"></div>
+        <div class="wz-step-ind" data-step="3">
+          <span class="step-num">3</span>
+          <span class="step-label">Descarga</span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ── Barra de error global ── -->
+    <div id="wz-error" class="wz-error-bar" style="display:none"></div>
+
+    <!-- ══════════════════════════════════════════
+         PASO 1 — Fuente de datos
+    ══════════════════════════════════════════ -->
+    <section class="wz-panel active" data-step="1">
+      <h2 class="wz-panel-title">Conectá tu fuente de datos</h2>
+
+      <!-- Tipo de fuente -->
+      <div class="wz-source-tabs">
+        <button class="wz-tab active" data-source="file">Archivo CSV / Excel</button>
+        <button class="wz-tab" data-source="db">Base de datos</button>
+        <button class="wz-tab" data-source="api">API REST</button>
+        <button class="wz-tab" data-source="googlesheets">Google Sheets</button>
+      </div>
+
+      <!-- ── Panel: Archivo CSV / Excel ── -->
+      <div id="src-file" class="src-panel active">
+        <div id="drop-zone" class="drop-zone" role="button" tabindex="0" aria-label="Zona de carga de archivo">
+          <div class="drop-icon">↑</div>
+          <p>Arrastrá un CSV o Excel aquí</p>
+          <p class="drop-hint">o hacé clic para seleccionar</p>
+          <span id="file-name" class="file-chosen"></span>
+          <input id="file-input" type="file" accept=".csv,.xls,.xlsx" hidden aria-hidden="true">
+        </div>
+        <div class="wz-actions">
+          <button id="btn-detect" class="btn-primary">Analizar archivo →</button>
+        </div>
+      </div>
+
+      <!-- ── Panel: Base de datos ── -->
+      <div id="src-db" class="src-panel">
+        <div class="wz-field-row">
+          <label for="db-engine">Motor de base de datos</label>
+          <select id="db-engine" class="wz-select">
+            <option value="postgres">PostgreSQL</option>
+            <option value="mysql">MySQL</option>
+            <option value="sqlserver">SQL Server</option>
+          </select>
+        </div>
+        <div class="wz-field-grid">
+          <div class="wz-field-row">
+            <label for="db-host">Host</label>
+            <input id="db-host" type="text" class="wz-input" value="localhost" placeholder="localhost">
+          </div>
+          <div class="wz-field-row">
+            <label for="db-port">Puerto</label>
+            <input id="db-port" type="text" class="wz-input" value="5432" placeholder="5432">
+          </div>
+        </div>
+        <div class="wz-field-grid">
+          <div class="wz-field-row">
+            <label for="db-name">Base de datos</label>
+            <input id="db-name" type="text" class="wz-input" placeholder="mi_base">
+          </div>
+          <div class="wz-field-row">
+            <label for="db-user">Usuario</label>
+            <input id="db-user" type="text" class="wz-input" placeholder="usuario">
+          </div>
+        </div>
+        <div class="wz-field-row">
+          <label for="db-pass">Contraseña</label>
+          <input id="db-pass" type="password" class="wz-input" placeholder="••••••••">
+        </div>
+        <div class="wz-actions">
+          <button id="btn-db-config" class="btn-primary">Configurar mapeo →</button>
+        </div>
+      </div>
+
+      <!-- ── Panel: API REST ── -->
+      <div id="src-api" class="src-panel">
+        <div class="wz-field-row">
+          <label for="api-base-url">URL base de la API</label>
+          <input id="api-base-url" type="text" class="wz-input" placeholder="https://api.tuservidor.com">
+        </div>
+        <div class="wz-field-grid">
+          <div class="wz-field-row">
+            <label for="api-auth-type">Autenticación</label>
+            <select id="api-auth-type" class="wz-select">
+              <option value="bearer">Bearer Token</option>
+              <option value="apikey">API Key (header)</option>
+              <option value="none">Sin autenticación</option>
+            </select>
+          </div>
+          <div class="wz-field-row">
+            <label for="api-token">Token / API Key</label>
+            <input id="api-token" type="text" class="wz-input" placeholder="tu_token_aqui">
+          </div>
+        </div>
+        <div class="wz-actions">
+          <button id="btn-api-config" class="btn-primary">Configurar mapeo →</button>
+        </div>
+      </div>
+
+      <!-- ── Panel: Google Sheets ── -->
+      <div id="src-gs" class="src-panel">
+        <div class="wz-field-row">
+          <label for="gs-url">URL de la hoja de cálculo</label>
+          <input id="gs-url" type="text" class="wz-input" placeholder="https://docs.google.com/spreadsheets/d/...">
+        </div>
+        <div class="wz-field-row">
+          <label for="gs-cred">Ruta del archivo de credenciales (Service Account JSON)</label>
+          <input id="gs-cred" type="text" class="wz-input" placeholder="C:/credentials/google-sa.json">
+        </div>
+        <div class="wz-actions">
+          <button id="btn-gs-config" class="btn-primary">Configurar mapeo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PASO 2 — Mapeo de columnas
+    ══════════════════════════════════════════ -->
+    <section class="wz-panel" data-step="2">
+      <h2 class="wz-panel-title">Mapeá las columnas</h2>
+      <p class="wz-hint">
+        Indicá qué columna de tu fuente corresponde a cada campo de DistriBot.
+        Los campos marcados con <span class="req-badge">*</span> son obligatorios.
+      </p>
+
+      <div id="mapping-table"></div>
+
+      <div class="wz-actions">
+        <button id="btn-back-2" class="btn-ghost">← Volver</button>
+        <button id="btn-next-2" class="btn-primary">Configurar →</button>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PASO 3 — Config final y descarga
+    ══════════════════════════════════════════ -->
+    <section class="wz-panel" data-step="3">
+      <h2 class="wz-panel-title">Configuración final</h2>
+
+      <!-- Resumen de tablas configuradas -->
+      <div id="tablas-summary"></div>
+
+      <div class="wz-config-grid">
+        <!-- Formulario de ajustes -->
+        <div class="wz-config-form" id="wz-config-form">
+
+          <!-- Campos comunes -->
+          <div class="wz-field-row">
+            <label for="cfg-tenant">Tenant ID</label>
+            <input id="cfg-tenant" type="text" class="wz-input" placeholder="distribuidora_leo">
+          </div>
+          <div class="wz-field-row">
+            <label for="cfg-apikey">API Key del agente</label>
+            <input id="cfg-apikey" type="text" class="wz-input" placeholder="db_xxxxxxxxxxxxxxxx">
+          </div>
+          <div class="wz-field-row">
+            <label for="cfg-url">URL del servidor DistriBot</label>
+            <input id="cfg-url" type="text" class="wz-input" value="https://distribot.onrender.com">
+          </div>
+          <div class="wz-field-row">
+            <label for="cfg-sede">Sede ID</label>
+            <input id="cfg-sede" type="number" class="wz-input" value="1" min="1">
+          </div>
+          <div class="wz-field-row">
+            <label for="cfg-interval">Intervalo de sincronización (minutos)</label>
+            <input id="cfg-interval" type="number" class="wz-input" value="5" min="1">
+          </div>
+
+          <!-- Campos según tipo de conector (inyectados por JS) -->
+          <div id="connector-fields"></div>
+
+        </div>
+
+        <!-- Preview del JSON generado -->
+        <div class="wz-config-preview-wrap">
+          <span class="preview-label">Vista previa del config.json</span>
+          <pre id="config-preview" class="config-preview"></pre>
+        </div>
+      </div>
+
+      <div id="wz-error-3" class="wz-error-bar" style="display:none"></div>
+
+      <div class="wz-actions">
+        <button id="btn-back-3" class="btn-ghost">← Volver</button>
+        <button id="btn-add-tabla" class="btn-secondary">+ Agregar tabla</button>
+        <button id="btn-download" class="btn-primary btn-download">⬇ Descargar config.json</button>
+      </div>
+    </section>
+
+  </div><!-- /wz-container -->
+
+  <script type="module" src="/static/js/pages/wizard.js"></script>
+</body>
+</html>

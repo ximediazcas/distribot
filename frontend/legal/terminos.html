@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Términos y Condiciones — DistriBot</title>
+  <meta name="description" content="Términos y condiciones de uso del servicio DistriBot, plataforma SaaS de gestión de inventario con IA para distribuidoras peruanas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ─── Reset ─────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#f6f1e8;color:#0b1f3a;font-size:16px;line-height:1.6;overflow-x:hidden}
+img,svg{display:block}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+
+/* ─── Variables ──────────────────────────── */
+:root{
+  --green:#c47c1a;
+  --green-dim:rgba(244,163,64,.10);
+  --dark:#f6f1e8;
+  --dark2:#ede7db;
+  --surface:#ffffff;
+  --surface2:#ede7db;
+  --border:rgba(11,31,58,.10);
+  --border-strong:rgba(11,31,58,.18);
+  --text:#0b1f3a;
+  --text-dim:#334155;
+  --text-muted:#64748b;
+  --font-head:'Sora',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+  --r:12px;
+}
+
+/* ─── Scrollbar ──────────────────────────── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(11,31,58,.15);border-radius:2px}
+
+/* ─── Scroll Reveal ──────────────────────── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+.reveal.up{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.08s}
+.reveal-d2{transition-delay:.16s}
+.reveal-d3{transition-delay:.24s}
+
+/* ─── Nav ────────────────────────────────── */
+.lp-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:68px;
+  transition:background .3s,border-bottom .3s,backdrop-filter .3s;
+}
+.lp-nav.scrolled{
+  background:rgba(246,241,232,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-size:20px;font-weight:700}
+.nav-icon{color:var(--green);font-size:24px;line-height:1}
+.nav-brand em{color:var(--green);font-style:normal}
+.nav-back{
+  font-family:var(--font-head);font-size:14px;font-weight:600;
+  color:var(--text-dim);
+  display:flex;align-items:center;gap:6px;
+  transition:color .15s;
+}
+.nav-back:hover{color:var(--green)}
+
+/* ─── Page Hero ──────────────────────────── */
+.page-hero{
+  position:relative;z-index:1;
+  padding:140px 5% 80px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+}
+.page-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green-dim);border:1px solid rgba(196,124,26,.25);
+  border-radius:999px;padding:6px 16px;
+  font-size:12px;font-weight:500;font-family:var(--font-head);color:var(--green);
+  letter-spacing:.3px;margin-bottom:24px;
+  animation:badgeIn .6s cubic-bezier(.22,.68,0,1.05) both;
+}
+.page-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+@keyframes badgeIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+.page-title{
+  font-family:var(--font-head);font-size:clamp(36px,5vw,60px);
+  font-weight:800;line-height:1.05;letter-spacing:-1.5px;
+  color:var(--text);margin-bottom:16px;
+  animation:titleIn .7s cubic-bezier(.22,.68,0,1.05) .1s both;
+}
+@keyframes titleIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.page-title em{color:var(--green);font-style:normal}
+
+.page-meta{
+  font-family:var(--font-mono);font-size:13px;color:var(--text-muted);
+  animation:titleIn .7s cubic-bezier(.22,.68,0,1.05) .2s both;
+  margin-top:8px;
+}
+
+/* ─── Legal Content ──────────────────────── */
+.legal-wrap{
+  position:relative;z-index:1;
+  padding:72px 5% 80px;
+}
+.legal-content{
+  max-width:760px;
+  margin:0 auto;
+}
+
+.legal-section{
+  margin-bottom:56px;
+  animation:titleIn .6s cubic-bezier(.22,.68,0,1.05) both;
+}
+
+.legal-section h2{
+  font-family:var(--font-head);font-size:20px;font-weight:700;
+  color:var(--text);margin-bottom:16px;
+  padding-left:16px;
+  border-left:3px solid var(--green);
+  line-height:1.3;
+}
+
+.legal-section p{
+  color:var(--text-dim);font-size:15px;line-height:1.75;font-weight:300;
+  margin-bottom:14px;
+}
+.legal-section p:last-child{margin-bottom:0}
+
+.legal-section strong{color:var(--text);font-weight:500}
+
+.legal-section a{
+  color:var(--green);text-decoration:underline;text-underline-offset:3px;
+  opacity:.85;transition:opacity .15s;
+}
+.legal-section a:hover{opacity:1}
+
+/* Lists */
+.legal-list{
+  list-style:none;display:flex;flex-direction:column;gap:10px;
+  margin-top:10px;margin-bottom:14px;padding:0;
+}
+.legal-list li{
+  display:flex;align-items:flex-start;gap:10px;
+  color:var(--text-dim);font-size:15px;line-height:1.7;font-weight:300;
+  padding-left:4px;
+}
+.legal-list li::before{
+  content:'✓';
+  color:var(--green);font-size:13px;font-weight:700;
+  flex-shrink:0;margin-top:3px;
+}
+
+/* Price table */
+.price-table{
+  background:var(--surface);border:1px solid var(--border-strong);
+  border-radius:var(--r);overflow:hidden;margin:20px 0;
+}
+.price-row{
+  display:grid;grid-template-columns:1fr 1fr 2fr;
+  padding:12px 20px;border-bottom:1px solid var(--border);
+  font-size:14px;align-items:center;gap:12px;
+}
+.price-row:last-child{border-bottom:none}
+.price-row.header{
+  background:rgba(11,31,58,.03);
+  font-family:var(--font-head);font-size:11px;font-weight:700;
+  color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;
+}
+.price-row .plan-name{font-family:var(--font-head);font-weight:700;color:var(--text);font-size:15px}
+.price-row .plan-price{font-family:var(--font-mono);color:var(--green);font-size:15px}
+.price-row .plan-desc{color:var(--text-dim);font-size:13px;font-weight:300}
+
+/* Callout box */
+.legal-callout{
+  background:var(--green-dim);border:1px solid rgba(196,124,26,.20);
+  border-radius:var(--r);padding:18px 22px;margin:20px 0;
+  display:flex;align-items:flex-start;gap:12px;
+}
+.legal-callout-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.legal-callout p{margin:0;font-size:14px;color:var(--text-dim);font-weight:300}
+.legal-callout strong{color:var(--green)}
+
+/* ─── Footer ─────────────────────────────── */
+.legal-footer{
+  position:relative;z-index:1;
+  border-top:1px solid var(--border);
+  padding:32px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.footer-copy{font-size:13px;color:var(--text-muted);font-family:var(--font-head);font-weight:500}
+.footer-copy em{color:var(--green);font-style:normal}
+.footer-legal-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-legal-links a{
+  font-size:13px;color:var(--text-muted);font-family:var(--font-head);font-weight:500;
+  transition:color .15s;
+}
+.footer-legal-links a:hover{color:var(--green)}
+
+@media(max-width:640px){
+  .legal-footer{flex-direction:column;align-items:flex-start}
+  .price-row{grid-template-columns:1fr 1fr;font-size:13px}
+  .price-row .plan-desc{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="lp-nav" id="nav">
+  <a href="/" class="nav-brand">
+    <span class="nav-icon">◈</span>
+    Distri<em>Bot</em>
+  </a>
+  <a href="/" class="nav-back">← Inicio</a>
+</nav>
+
+<!-- Hero -->
+<section class="page-hero">
+  <div class="page-badge">
+    <span class="page-badge-dot"></span>
+    Documento Legal
+  </div>
+  <h1 class="page-title">Términos y <em>Condiciones</em></h1>
+  <p class="page-meta">Última actualización: agosto 2026 &nbsp;·&nbsp; Versión 2.1</p>
+</section>
+
+<!-- Content -->
+<main class="legal-wrap">
+  <div class="legal-content">
+
+    <div class="legal-section reveal">
+      <p>Bienvenido a DistriBot. Al acceder o utilizar nuestro servicio aceptas los presentes Términos y Condiciones en su totalidad. Te pedimos que los leas con atención antes de comenzar a usar la plataforma.</p>
+    </div>
+
+    <div class="legal-section reveal reveal-d1">
+      <h2>1. Aceptación de los Términos</h2>
+      <p>Al registrarte, acceder o utilizar DistriBot (en adelante "el Servicio"), confirmas que has leído, entendido y aceptado estos Términos y Condiciones. Si actúas en nombre de una empresa, declaras tener la autorización necesaria para obligar a dicha organización.</p>
+      <p>Si no estás de acuerdo con alguna parte de estos términos, debes abstenerte de utilizar el Servicio.</p>
+
+      <p><strong>Documentos aplicables y orden de prelación.</strong> El servicio se rige por varios documentos que se complementan entre sí. Si alguno contradice a otro, prevalece el de orden superior según esta lista:</p>
+      <ul class="legal-list">
+        <li><strong>1.º</strong> El contrato de prestación de servicios firmado por ambas partes y sus anexos.</li>
+        <li><strong>2.º</strong> El <a href="/sla">Acuerdo de Nivel de Servicio (SLA)</a>, que se incorpora a estos Términos por referencia.</li>
+        <li><strong>3.º</strong> Los presentes Términos y Condiciones.</li>
+        <li><strong>4.º</strong> La <a href="/privacidad">Política de Privacidad</a> y la <a href="/cookies">Política de Cookies</a>.</li>
+        <li><strong>5.º</strong> La <a href="/#precios">página de precios</a> y el resto del material comercial.</li>
+      </ul>
+      <p>Las cifras de disponibilidad, tiempos de respuesta de soporte, plazos de retención de datos, plazos de preaviso y límites de responsabilidad son <strong>únicas para todo el conjunto documental</strong>. Si un documento de orden inferior contuviera una cifra distinta, se entiende sustituida por la del documento de orden superior. Estos Términos, junto con los documentos anteriores, constituyen el acuerdo íntegro sobre su objeto y dejan sin efecto cualquier propuesta o comunicación previa sobre la misma materia.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>2. Descripción del Servicio</h2>
+      <p>DistriBot es una plataforma SaaS (Software como Servicio) de gestión de inventario diseñada para distribuidoras peruanas. El Servicio incluye:</p>
+      <ul class="legal-list">
+        <li>Panel web multi-sede para gestión de stock en tiempo real.</li>
+        <li>Carga de inventario mediante archivos Excel o CSV, y ingreso manual de datos (entradas, salidas, pedidos, facturas) directamente desde el sistema web, disponible en todos los planes.</li>
+        <li>Facturación electrónica SUNAT, incluida en todos los planes con la cuota de comprobantes que corresponda al plan contratado.</li>
+        <li>Asistentes de inteligencia artificial (IA) especializados por área (comercial, financiero, logístico, analítico y orquestador) con capacidad de responder en español sobre tu inventario y negocio. La cantidad de asistentes disponibles depende del plan contratado.</li>
+        <li>Alertas automáticas de stock crítico y reportes de movimientos.</li>
+        <li>Acceso multi-usuario con control de permisos por tenant.</li>
+      </ul>
+      <p>El Servicio se presta de manera continua salvo mantenimientos programados, los cuales se comunicarán con anticipación razonable.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>3. Registro y Cuenta</h2>
+      <p>Para acceder al Servicio es necesario crear una cuenta. Al hacerlo te comprometes a:</p>
+      <ul class="legal-list">
+        <li>Proporcionar información veraz, completa y actualizada sobre tu empresa y persona de contacto.</li>
+        <li>Mantener la confidencialidad de tus credenciales de acceso (usuario y contraseña).</li>
+        <li>Notificarnos de inmediato ante cualquier uso no autorizado de tu cuenta.</li>
+        <li>No compartir tu acceso con personas externas a tu organización.</li>
+      </ul>
+      <p>Eres responsable de todas las acciones realizadas bajo tu cuenta. DistriBot no se responsabiliza por pérdidas derivadas del uso no autorizado de credenciales que no hayan sido reportadas oportunamente.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>4. Planes y Pagos</h2>
+      <p>DistriBot ofrece planes de suscripción mensual en Soles peruanos (S/). Los planes vigentes, sus límites de uso, el cargo único por migración de datos y los servicios complementarios se detallan en la <a href="/#precios">página de precios</a>, cuyo contenido forma parte integral de estos Términos y Condiciones.</p>
+
+      <p>El plan contratado, su precio y su periodicidad son los que consten en la orden de suscripción o comprobante de pago aceptado por el cliente. Cualquier modificación de tarifas se comunicará con al menos 30 días calendario de anticipación y no afectará el período ya pagado.</p>
+
+      <p>Todos los precios están expresados en Soles peruanos (S/) e <strong>incluyen el IGV del 18%</strong>. Ello comprende las tarifas de los planes, los servicios complementarios (ADD-ONS), el cargo único de migración de datos y el precio por comprobante SUNAT excedente. No se añade ningún impuesto adicional sobre los importes publicados.</p>
+
+      <div class="legal-callout">
+        <span class="legal-callout-icon">⚠</span>
+        <p><strong>Política de reembolsos:</strong> Ofrecemos un período de prueba de <strong>14 días calendario</strong> desde la activación del servicio, en todos los planes. Transcurrido dicho plazo no se realizan reembolsos, salvo interrupción del servicio imputable directamente a DistriBot por más de 72 horas continuas.</p>
+      </div>
+
+      <p>Los pagos se procesan mensualmente, salvo en las modalidades anuales prepagadas. Transcurridos <strong>30 días calendario</strong> desde el vencimiento sin registrarse el pago, podemos suspender el acceso al Servicio previo aviso por escrito con 3 días de anticipación. Transcurridos <strong>60 días calendario</strong> de impago, el contrato queda resuelto; los datos se conservan durante el plazo de gracia indicado en la <a href="/privacidad">Política de Privacidad</a>.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>5. Uso Aceptable</h2>
+      <p>Al usar DistriBot te comprometes a no realizar ninguna de las siguientes acciones:</p>
+      <ul class="legal-list">
+        <li>Realizar ingeniería inversa, descompilar o intentar extraer el código fuente del Servicio.</li>
+        <li>Compartir tus credenciales de acceso con terceros fuera de tu organización.</li>
+        <li>Usar el Servicio para actividades ilícitas, fraudulentas o que infrinjan derechos de terceros.</li>
+        <li>Intentar acceder a datos de otras empresas (tenants) o a zonas restringidas del sistema.</li>
+        <li>Enviar contenido dañino, spam o código malicioso a través de cualquier funcionalidad del Servicio.</li>
+        <li>Sobrecargar deliberadamente la infraestructura mediante solicitudes automatizadas masivas.</li>
+      </ul>
+      <p>El incumplimiento de estas condiciones puede resultar en la cancelación inmediata de tu cuenta sin derecho a reembolso.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>6. Propiedad Intelectual</h2>
+      <p>Todo el software, diseño, marca, logotipos, textos y funcionalidades de DistriBot son propiedad exclusiva de sus titulares y están protegidos por las leyes de propiedad intelectual de la República del Perú.</p>
+      <p>Queda expresamente prohibido reproducir, distribuir, modificar o crear obras derivadas de cualquier parte del Servicio sin autorización escrita previa.</p>
+      <p><strong>Datos del cliente:</strong> Los datos de inventario, productos, movimientos y cualquier información ingresada por el cliente son de su exclusiva propiedad. DistriBot no reclama ningún derecho sobre dichos datos y no los utiliza con fines distintos a la prestación del Servicio.</p>
+      <p><strong>Única excepción — datos agregados:</strong> DistriBot puede elaborar estadísticas agregadas y no reidentificables sobre el uso de la plataforma, con la única finalidad de mejorar el Servicio. Esta facultad no alcanza a los datos del cliente en forma identificable ni a los datos personales de sus clientes finales, y no habilita ninguna cesión a terceros.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>7. Privacidad y Datos</h2>
+      <p>El tratamiento de datos personales se rige por nuestra <a href="/privacidad">Política de Privacidad</a>, la cual forma parte integral de estos Términos y Condiciones. Te recomendamos leerla para conocer cómo recopilamos, usamos y protegemos tu información.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>8. Limitación de Responsabilidad</h2>
+      <p>DistriBot se presta "tal como está" y "según disponibilidad". En la máxima medida permitida por la ley:</p>
+      <ul class="legal-list">
+        <li>No garantizamos que las respuestas del asistente de IA sean completamente exactas o exhaustivas. Las decisiones de negocio deben basarse en la verificación directa de tu inventario.</li>
+        <li>No somos responsables por pérdidas de beneficios, interrupciones de negocio ni daños indirectos derivados del uso o imposibilidad de uso del Servicio.</li>
+        <li>En ningún caso nuestra responsabilidad total excederá el monto pagado por el cliente durante los <strong>3 meses</strong> anteriores al evento que generó el daño. Este mismo límite figura en el contrato de servicio.</li>
+      </ul>
+      <p>Los incumplimientos del nivel de disponibilidad comprometido se compensan conforme al régimen del <a href="/sla">SLA</a>. Nada de lo previsto en esta sección excluye ni limita la responsabilidad de DistriBot por dolo o culpa inexcusable.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>9. Modificaciones del Servicio</h2>
+      <p>Nos reservamos el derecho de modificar, actualizar o descontinuar funcionalidades del Servicio. Las modificaciones que afecten materialmente el servicio serán comunicadas con al menos <strong>30 días calendario de anticipación</strong> por correo electrónico o mediante un aviso visible en la plataforma. Es el mismo plazo de preaviso que aplica a los cambios de tarifas, al SLA y a la Política de Privacidad.</p>
+      <p>Asimismo, podemos actualizar estos Términos. Si no aceptas las nuevas condiciones, puedes resolver el contrato sin penalidad antes de su entrada en vigor. Continuando con el uso del Servicio después de la fecha de vigencia, aceptas los cambios realizados.</p>
+    </div>
+
+    <div class="legal-section reveal">
+      <h2>10. Ley Aplicable</h2>
+      <p>Estos Términos y Condiciones se rigen por las leyes de la <strong>República del Perú</strong>. DistriBot es un servicio dirigido exclusivamente a empresas y profesionales que lo contratan en el marco de su actividad económica; no es un servicio de consumo dirigido a consumidores finales.</p>
+      <p>Para cualquier controversia o disputa derivada del Servicio, las partes se someten a la competencia de los <strong>Juzgados y Tribunales de Lima, Perú</strong>, renunciando a cualquier otro fuero.</p>
+      <p>Si tienes alguna consulta sobre estos términos puedes contactarnos a través de los canales indicados en nuestra plataforma.</p>
+    </div>
+
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="legal-footer">
+  <span class="footer-copy">© 2026 Distri<em>Bot</em> &nbsp;·&nbsp; Hecho en Perú 🇵🇪</span>
+  <nav class="footer-legal-links">
+    <a href="/privacidad">Política de Privacidad</a>
+    <a href="/sla">SLA</a>
+    <a href="/cookies">Política de Cookies</a>
+    <a href="/">Inicio</a>
+  </nav>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('up'); io.unobserve(e.target); } });
+}, { threshold: 0.08 });
+reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
